@@ -21,6 +21,8 @@ import Mathlib.Data.Real.CompleteField
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.Quaternion
 import Meanings
+import Meanings.Order
+import Meanings.TheEighthTurn
 
 namespace Calibrate
 open Meanings

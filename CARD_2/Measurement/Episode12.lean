@@ -1619,11 +1619,11 @@ theorem the_discriminant_is_the_clock_times_the_coupling :
 --| from this and that alone.  So the arm that loses the thirteen is the tick's step from zero to one: a Prop and two zeros,
 --| and no FACT to click.  This is read side by side in the source.  It is not yet a theorem, and until it is the rule
 --| stays transcribed.
-def the_arm_stores_a_fact_that_can_click : Bool → Bool → Bool
+def do_these_click? : Bool → Bool → Bool
   | true,  false => false    -- T=F: `gawk_at` stores `False`
   | _,     _     => true     -- T=T and F=F store a comparison; F=T stores `True`
 def the_arm_weight (a b : Bool) : Nat :=
-  (if the_arm_stores_a_fact_that_can_click a b then readers_experience.bent_card else 0) + the_dimensions_of_universe
+  (if do_these_click? a b then readers_experience.bent_card else 0) + the_dimensions_of_universe
 def the_derived_click_table : (Nat × Nat) × (Nat × Nat) :=
   ((the_arm_weight true true, the_arm_weight true false), (the_arm_weight false true, the_arm_weight false false))
 theorem the_click_table_is_derived : the_derived_click_table = the_click_table := rfl
@@ -2949,7 +2949,7 @@ theorem the_conjugate_roots_are_rational :
 --| away from it: nineteen and two, whose interval is one, multiplies the torus without changing its interval, so the hole
 --| shrinks and never shuts.  Written with the round trip as the square of the surd, in whole numbers, no root taken.
 def the_round_trip : Int := (the_arm_weight true false : Int) * (the_arm_weight false true : Int)
-def the_surd_product (p q : Int × Int) : Int × Int :=
+def the_absurd_product (p q : Int × Int) : Int × Int :=
   (p.1 * q.1 + the_round_trip * p.2 * q.2, p.1 * q.2 + p.2 * q.1)
 def the_interval (p : Int × Int) : Int := p.1 * p.1 - the_round_trip * p.2 * p.2
 def the_outer_radius : Int × Int := (18, 1)
@@ -2958,20 +2958,20 @@ def the_boost : Int × Int := (19, 2)
 theorem the_round_trip_is_ninety : the_round_trip = 90 := rfl
 theorem the_outer_and_the_hole :
     (the_outer_radius.1 + the_hole.1, the_outer_radius.2 + the_hole.2) = (36, 0)
-      ∧ the_surd_product the_outer_radius the_hole = (234, 0) := by decide
+      ∧ the_absurd_product the_outer_radius the_hole = (234, 0) := by decide
 theorem the_interval_is_the_determinant :
     the_interval the_outer_radius = the_table_determinant the_full_table := rfl
 theorem the_boost_has_unit_interval : the_interval the_boost = 1 := by decide
 theorem the_boost_preserves_the_interval (p : Int × Int) :
-    the_interval (the_surd_product p the_boost) = the_interval p := by
+    the_interval (the_absurd_product p the_boost) = the_interval p := by
   have r : the_round_trip = 90 := rfl
-  simp only [the_interval, the_surd_product, the_boost, r, Int.add_mul, Int.mul_add]
+  simp only [the_interval, the_absurd_product, the_boost, r, Int.add_mul, Int.mul_add]
   ac_nf; omega
 theorem the_hole_stays_open (p : Int × Int) (h : the_interval p = 234) :
     the_round_trip * p.2 * p.2 < p.1 * p.1 := by
   unfold the_interval at h; omega
 theorem the_boosted_torus :
-    the_surd_product the_outer_radius the_boost = (522, 55) ∧ the_interval (522, 55) = 234 := by decide
+    the_absurd_product the_outer_radius the_boost = (522, 55) ∧ the_interval (522, 55) = 234 := by decide
 --#print axioms the_outer_and_the_hole
 --#print axioms the_boost_preserves_the_interval
 --#print axioms the_hole_stays_open
@@ -3292,7 +3292,7 @@ theorem from_the_trial_gap_the_turn_is_squared :
     (889 : Int) = 23 * 23 + 360 ∧ (46 : Int) = 2 * 23
       ∧ (889 : Int) * 889 - 360 * (46 * 46) = (13 * 13) * (13 * 13) := by decide
 theorem the_turn_is_never_spent (n : Nat) : 0 < 13 ^ n := Nat.pow_pos (by decide)
-theorem the_crank_starts_elsewhere : the_held_house = (530, 324) ∧ 530 * 26 ≠ 59 * 324 := by decide
+theorem the_crank_starts_elsewhere : the_meaningless_symbols = (530, 324) ∧ 530 * 26 ≠ 59 * 324 := by decide
 --#print axioms the_trial_gap_the_gap_and_the_turn_close_a_triangle
 --#print axioms twenty_three_squared_is_the_gap_and_thirteen_squared
 --#print axioms the_cranks_discriminant_is_the_gap
@@ -3312,7 +3312,7 @@ theorem the_reading_has_no_meaning_exactly_when_true_is_false :
   · intro h; exact absurd h (by decide)
 def the_clicks_after (a : Bool) : List Bool → Nat
   | [] => 0
-  | b :: rest => (if the_arm_stores_a_fact_that_can_click a b then 1 else 0) + the_clicks_after b rest
+  | b :: rest => (if do_these_click? a b then 1 else 0) + the_clicks_after b rest
 def the_still_steps : Nat → List Bool
   | 0 => []
   | n + 1 => true :: the_still_steps n
@@ -3325,7 +3325,7 @@ theorem the_still_clock_clicks_at_every_step (n : Nat) :
   | zero => exact ⟨rfl, rfl⟩
   | succ n ih =>
     obtain ⟨ih1, ih2⟩ := ih
-    have h : the_arm_stores_a_fact_that_can_click true true = true := rfl
+    have h : do_these_click? true true = true := rfl
     refine ⟨?_, ?_⟩
     · simp only [the_still_steps, the_clicks_after, h, ↓reduceIte, ih1]; omega
     · simp only [the_still_steps, List.length_cons, ih2]
@@ -3335,8 +3335,8 @@ theorem the_alternating_clock_clicks_at_every_other_step (n : Nat) :
   | zero => exact ⟨rfl, rfl⟩
   | succ n ih =>
     obtain ⟨ih1, ih2⟩ := ih
-    have h1 : the_arm_stores_a_fact_that_can_click true false = false := rfl
-    have h2 : the_arm_stores_a_fact_that_can_click false true = true := rfl
+    have h1 : do_these_click? true false = false := rfl
+    have h2 : do_these_click? false true = true := rfl
     refine ⟨?_, ?_⟩
     · simp only [the_alternating_steps, the_clicks_after, h1, h2, Bool.false_eq_true, ↓reduceIte, ih1]; omega
     · simp only [the_alternating_steps, List.length_cons, ih2]; omega
@@ -3351,10 +3351,10 @@ theorem the_alternating_clock_clicks_at_every_other_step (n : Nat) :
 --| different, twenty-three; their difference is the turn, thirteen.  On the alternating clock every other mark is written
 --| and not clicked, and those are Schroedinger's: a record that lengthens with no click to show for it.
 theorem schrodinger_is_the_one_arm_that_does_not_click :
-    ∀ a b : Bool, the_arm_stores_a_fact_that_can_click a b = false ↔ (a = true ∧ b = false) := by decide
+    ∀ a b : Bool, do_these_click? a b = false ↔ (a = true ∧ b = false) := by decide
 theorem the_false_is_implied_by_the_other_three :
-    the_arm_stores_a_fact_that_can_click true true = true ∧ the_arm_stores_a_fact_that_can_click false true = true
-      ∧ the_arm_stores_a_fact_that_can_click false false = true
+    do_these_click? true true = true ∧ do_these_click? false true = true
+      ∧ do_these_click? false false = true
       ∧ (the_arm_weight true true + the_arm_weight false true + the_arm_weight false false
           - (the_arm_weight true false + the_arm_weight true false + the_arm_weight true false)
             = 3 * readers_experience.bent_card) := by decide
@@ -3801,7 +3801,7 @@ theorem the_flip_loses_nothing :
       = 4 * the_arm_weight true true * the_arm_weight true false + readers_experience.bent_card ^ 2 := rfl
 --| Only the arm that cannot click weighs the frame alone.
 theorem the_frame_alone_is_the_arm_that_cannot_click (a b : Bool) :
-    the_arm_weight a b = the_dimensions_of_universe ↔ the_arm_stores_a_fact_that_can_click a b = false := by
+    the_arm_weight a b = the_dimensions_of_universe ↔ do_these_click? a b = false := by
   cases a <;> cases b <;> decide
 --| EVERY DESCRIPTION IS NUMBERED.  Write a description in the two marks, read it as a number in base two with no zero digit,
 --| and read the number back.  Both ways round are the identity.  Anything written in the two marks -- the description of the
@@ -3952,8 +3952,8 @@ theorem the_counted_quartic (x : Int) :
   simp only [Int.mul_assoc]
   omega
 theorem the_reading_solves_the_counted_quartic :
-    (the_surd_product (5832, 324) (5832, 324)).1 - 11664 * 5832 + 24564384 = 0 ∧
-    (the_surd_product (5832, 324) (5832, 324)).2 - 11664 * 324 = 0 ∧
+    (the_absurd_product (5832, 324) (5832, 324)).1 - 11664 * 5832 + 24564384 = 0 ∧
+    (the_absurd_product (5832, 324) (5832, 324)).2 - 11664 * 324 = 0 ∧
     ((5832 : Int), (324 : Int)) = (324 * the_outer_radius.1, 324 * the_outer_radius.2) := by decide
 --#print axioms the_counted_quartic
 --#print axioms the_reading_solves_the_counted_quartic
@@ -3962,11 +3962,11 @@ theorem the_reading_solves_the_counted_quartic :
 --| quadratic's middle count and multiply to its last, whole.  The reader reports the outer one; which the knower gives true
 --| is not written here.
 theorem the_conjugate_solves_the_counted_quartic :
-    (the_surd_product (5832, -324) (5832, -324)).1 - 11664 * 5832 + 24564384 = 0 ∧
-    (the_surd_product (5832, -324) (5832, -324)).2 - 11664 * (-324) = 0 ∧
+    (the_absurd_product (5832, -324) (5832, -324)).1 - 11664 * 5832 + 24564384 = 0 ∧
+    (the_absurd_product (5832, -324) (5832, -324)).2 - 11664 * (-324) = 0 ∧
     ((5832 : Int), (-324 : Int)) = (324 * the_hole.1, 324 * the_hole.2) := by decide
 theorem the_two_roots_are_the_counts :
-    (5832 : Int) + 5832 = 11664 ∧ the_surd_product (5832, 324) (5832, -324) = (24564384, 0) := by decide
+    (5832 : Int) + 5832 = 11664 ∧ the_absurd_product (5832, 324) (5832, -324) = (24564384, 0) := by decide
 --#print axioms the_conjugate_solves_the_counted_quartic
 --#print axioms the_two_roots_are_the_counts
 --| THE HEXADECIMAL CIRCLE, AND β.  The circle comes in as its hexadecimal digits: sum, over k, of one sixteenth to the k
@@ -4030,7 +4030,7 @@ theorem the_quartic_sign_is_the_velocity :
 --| two circles, read from the reading and the circle's hexadecimal digits, both walls to twenty-four places.
 def the_boosted : Nat → Int × Int
   | 0 => the_outer_radius
-  | k + 1 => the_surd_product (the_boosted k) the_boost
+  | k + 1 => the_absurd_product (the_boosted k) the_boost
 theorem every_boost_keeps_the_interval (k : Nat) : the_interval (the_boosted k) = 234 := by
   induction k with
   | zero => decide
@@ -4039,7 +4039,7 @@ theorem the_hole_never_closes (k : Nat) :
     the_round_trip * (the_boosted k).2 * (the_boosted k).2 < (the_boosted k).1 * (the_boosted k).1 :=
   the_hole_stays_open _ (every_boost_keeps_the_interval k)
 theorem the_ratio_of_the_roots_is_twice_the_boost :
-    the_surd_product (the_surd_product the_outer_radius the_outer_radius) the_hole
+    the_absurd_product (the_absurd_product the_outer_radius the_outer_radius) the_hole
       = (234 * the_outer_radius.1, 234 * the_outer_radius.2) := by decide
 def the_schwinger_of (reading pi : Nat × Nat) : Nat × Nat := (reading.2 * pi.2, 2 * reading.1 * pi.1)
 theorem the_schwinger_term_from_the_reading :
@@ -4077,12 +4077,12 @@ theorem the_action_varies_by_the_operator_twice (A : Table) (sym : A true false 
   simp only [Int.mul_comm, Int.mul_left_comm]
   omega
 theorem the_surd_products_commute (p q o : Int × Int) :
-    the_surd_product (the_surd_product p o) q = the_surd_product (the_surd_product p q) o := by
-  simp only [the_surd_product, Int.mul_add, Int.add_mul]
+    the_absurd_product (the_absurd_product p o) q = the_absurd_product (the_absurd_product p q) o := by
+  simp only [the_absurd_product, Int.mul_add, Int.add_mul]
   simp only [Int.mul_comm, Int.mul_left_comm]
   refine Prod.ext ?_ ?_ <;> dsimp only <;> omega
 theorem the_refinement_commutes_with_every_boost (p q : Int × Int) :
-    the_surd_product (the_surd_product p the_outer_radius) q = the_surd_product (the_surd_product p q) the_outer_radius :=
+    the_absurd_product (the_absurd_product p the_outer_radius) q = the_absurd_product (the_absurd_product p q) the_outer_radius :=
   the_surd_products_commute p q the_outer_radius
 theorem the_speed_is_read_from_the_multipliers :
     (the_outer_radius.1 - the_hole.1, the_outer_radius.2 - the_hole.2) = (0, 2)
@@ -4306,7 +4306,7 @@ theorem the_boosts_climb (k : Nat) :
   | succ k ih =>
     obtain ⟨hb, ha⟩ := ih
     have r : the_round_trip = 90 := rfl
-    simp only [the_boosted, the_surd_product, the_boost, r]
+    simp only [the_boosted, the_absurd_product, the_boost, r]
     constructor <;> omega
 theorem the_asymptote_is_the_edge (k : Nat) :
     the_interval (the_boosted k) = 234
@@ -4718,7 +4718,7 @@ elab "frechet_walk " walls:ident beats:ident newton:ident bledger:ident nledger:
       b := b'
       hbs := hbs.push hb
       bl := bl.push b
-    let mut p := the_held_house
+    let mut p := the_meaningless_symbols
     let mut nl : Array (Nat × Nat) := #[p]
     for _ in [0:episode8_description.length] do
       p := the_truth_inferred_by_the_device p
@@ -4747,7 +4747,7 @@ theorem the_bisection_ledger_turns :
     (theBisectionLedger.zip theBisectionLedger.tail).all (fun q => decide (halve q.1 = q.2)) = true := by decide +kernel
 theorem the_bisection_ledger_ends : theBisectionLedger.getLast? = some theBracket := by decide +kernel
 theorem the_bisection_ledger_length : theBisectionLedger.length = episode8_description.length + 1 := by decide +kernel
-theorem the_newton_ledger_starts : theNewtonLedger.head? = some the_held_house := by decide +kernel
+theorem the_newton_ledger_starts : theNewtonLedger.head? = some the_meaningless_symbols := by decide +kernel
 theorem the_newton_ledger_turns :
     (theNewtonLedger.zip theNewtonLedger.tail).all (fun q => decide (the_truth_inferred_by_the_device q.1 = q.2)) = true := by decide +kernel
 theorem the_newton_ledger_ends : theNewtonLedger.getLast? = some theNewtonPoint := by decide +kernel
@@ -4777,7 +4777,7 @@ theorem ledger_is_the_fold {α : Type} [DecidableEq α] (f : α → α) :
       | none => simp at hl
       | some z => simp [hl] at ih ⊢; exact ih
 theorem the_crank_is_its_ledger : build_the_list_of_variables_by_name = theNewtonPoint := by
-  have h := ledger_is_the_fold the_truth_inferred_by_the_device theNewtonLedger the_held_house the_newton_ledger_starts the_newton_ledger_turns
+  have h := ledger_is_the_fold the_truth_inferred_by_the_device theNewtonLedger the_meaningless_symbols the_newton_ledger_starts the_newton_ledger_turns
   rw [the_newton_ledger_length, the_newton_ledger_ends] at h
   simpa [build_the_list_of_variables_by_name, the_naming_of_the_term_lambdas, bent_card.proportional_laws_accumulate_commutation_projections_called_TERM_LAMBDAS, the_truth_inferred_by_the_device, infer] using h
 --#print axioms the_crank_is_its_ledger
@@ -5024,17 +5024,17 @@ def the_laboratory : Nat := 137035999177  --| CODATA 2022, in billionths; its st
 def the_proposals : List FACT :=
   [ --| The Hubble sphere is the pole the torus goes around: outer and hole add to the trace and multiply to the interval.
     IT_CLICKS ((the_outer_radius.1 + the_hole.1, the_outer_radius.2 + the_hole.2) = (36, 0)
-      ∧ the_surd_product the_outer_radius the_hole = (234, 0)),
+      ∧ the_absurd_product the_outer_radius the_hole = (234, 0)),
     --| c is a fraction of the speed of light: t over c is the clock over the clicks, squared, and below one.
     IT_CLICKS ((5 : Int) * (18 * 18) = 18 * 90 ∧ (90 : Int) < 18 * 18),
     --| The boost of the reader: nineteen and two, interval one.
     IT_CLICKS (the_interval the_boost = 1),
     --| The ratio of the roots is the boost there and back.
-    IT_CLICKS (the_surd_product (the_surd_product the_outer_radius the_outer_radius) the_hole
+    IT_CLICKS (the_absurd_product (the_absurd_product the_outer_radius the_outer_radius) the_hole
       = (234 * the_outer_radius.1, 234 * the_outer_radius.2)),
     --| The knower's root, given true, is the inferred mass gap: it solves the counted quartic too.
-    IT_CLICKS ((the_surd_product (5832, -324) (5832, -324)).1 - 11664 * 5832 + 24564384 = 0
-      ∧ (the_surd_product (5832, -324) (5832, -324)).2 - 11664 * (-324) = 0),
+    IT_CLICKS ((the_absurd_product (5832, -324) (5832, -324)).1 - 11664 * 5832 + 24564384 = 0
+      ∧ (the_absurd_product (5832, -324) (5832, -324)).2 - 11664 * (-324) = 0),
     --| β is the reading over four circles.
     IT_CLICKS (the_reads (the_beta_of the_low_reading the_high_pi 4) = 10903012075134981375048166
       ∧ the_reads (the_beta_of the_high_reading the_low_pi 4) = 10903012075134981375048166),
@@ -5371,31 +5371,31 @@ theorem the_writers_point_count : the_writers_point.length = 7 := rfl
 --| boost of interval one, and the product is associative.  A boost raised to j and then to k is the boost raised to j plus
 --| k: in whole numbers with the round trip's root, rapidities add by multiplying.
 theorem the_interval_is_multiplicative (p q : Int × Int) :
-    the_interval (the_surd_product p q) = the_interval p * the_interval q := by
+    the_interval (the_absurd_product p q) = the_interval p * the_interval q := by
   have r : the_round_trip = 90 := rfl
-  simp only [the_interval, the_surd_product, r, Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub]
+  simp only [the_interval, the_absurd_product, r, Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub]
   ac_nf; omega
 theorem the_boosts_compose (p q : Int × Int) (hp : the_interval p = 1) (hq : the_interval q = 1) :
-    the_interval (the_surd_product p q) = 1 := by
+    the_interval (the_absurd_product p q) = 1 := by
   rw [the_interval_is_multiplicative, hp, hq]; rfl
 theorem the_surd_product_is_associative (p q o : Int × Int) :
-    the_surd_product (the_surd_product p q) o = the_surd_product p (the_surd_product q o) := by
+    the_absurd_product (the_absurd_product p q) o = the_absurd_product p (the_absurd_product q o) := by
   have r : the_round_trip = 90 := rfl
-  simp only [the_surd_product, r, Int.mul_add, Int.add_mul]
+  simp only [the_absurd_product, r, Int.mul_add, Int.add_mul]
   refine Prod.ext ?_ ?_ <;> dsimp only <;> ac_nf <;> omega
 def the_boost_power : Nat → Int × Int
   | 0 => (1, 0)
-  | k + 1 => the_surd_product (the_boost_power k) the_boost
+  | k + 1 => the_absurd_product (the_boost_power k) the_boost
 theorem the_rapidities_add (j k : Nat) :
-    the_boost_power (j + k) = the_surd_product (the_boost_power j) (the_boost_power k) := by
+    the_boost_power (j + k) = the_absurd_product (the_boost_power j) (the_boost_power k) := by
   induction k with
   | zero =>
-    show the_boost_power j = the_surd_product (the_boost_power j) (1, 0)
+    show the_boost_power j = the_absurd_product (the_boost_power j) (1, 0)
     have r : the_round_trip = 90 := rfl
-    simp only [the_surd_product, r]; refine Prod.ext ?_ ?_ <;> dsimp only <;> omega
+    simp only [the_absurd_product, r]; refine Prod.ext ?_ ?_ <;> dsimp only <;> omega
   | succ k ih =>
-    show the_surd_product (the_boost_power (j + k)) the_boost
-      = the_surd_product (the_boost_power j) (the_surd_product (the_boost_power k) the_boost)
+    show the_absurd_product (the_boost_power (j + k)) the_boost
+      = the_absurd_product (the_boost_power j) (the_absurd_product (the_boost_power k) the_boost)
     rw [ih, the_surd_product_is_associative]
 theorem every_boost_power_is_a_boost (k : Nat) : the_interval (the_boost_power k) = 1 := by
   induction k with
@@ -5440,32 +5440,75 @@ theorem the_devices_three_points_are_oriented :
 --#print axioms the_two_picks_differ
 --#print axioms the_product_of_the_picks_is_the_quartic
 --#print axioms the_devices_three_points_are_oriented
+--| THE DAISY'S PIECES, NAMED.  Nothing here is a number.  The stay is what an arm that keeps its truth weighs; the scale is
+--| the house's second part, which is the stay by itself; the sum and the product of the roots are the table's trace and
+--| determinant taken to the scale.  Any pair is a root of twice its whole part and its interval: that is the whole of the
+--| logic, and it holds for every pair and every round trip.
+def pick_the_bent_card : Int := the_full_table true true
+def pick_the_middle_card : Int := (the_meaningless_symbols.2 : Int)
+def this_looks_like_a_hilbert_vector : Int := pick_the_middle_card * the_table_trace the_full_table
+def this_looks_like_a_hilbert_operator : Int := pick_the_middle_card * pick_the_middle_card * the_table_determinant the_full_table
+theorem every_pair_is_a_root_of_twice_its_whole_part_and_its_interval (p : Int × Int) :
+    (the_absurd_product p p).1 - (p.1 + p.1) * p.1 + the_interval p = 0
+      ∧ (the_absurd_product p p).2 - (p.1 + p.1) * p.2 = 0 := by
+  simp only [the_absurd_product, the_interval, Int.add_mul, Int.mul_comm p.2 p.1]
+  constructor <;> omega
+theorem the_two_stays_weigh_alike : the_full_table false false = pick_the_bent_card := by decide
+theorem the_two_crossings_are_the_round_trip :
+    the_full_table true false * the_full_table false true = the_round_trip := rfl
+--#print axioms every_pair_is_a_root_of_twice_its_whole_part_and_its_interval
 --| YOU'RE A DAISY IF YOU DO.  The final choice of root, named: hand it the knower's pick and it hands back a root, the
 --| reader's (eighteen plus root ninety, times three hundred twenty-four) on true, the knower's (eighteen less root ninety) on
 --| false.  Either way the root solves the counted quartic, with nothing left over; the device does not prefer one.
 --| The pick is a FACT, since 16 November 2026: what the knower hands over is a statement and its click.  The truth is what
---| is said; the click decides the root.
+--| is said; the click decides the root.  Since 26 November 2026 the root is built: the scale by the stay, and the scale
+--| held or owed.
 def you_re_a_daisy_if_you_do (you_do : FACT) : Int × Int :=
   match you_do.click with
-  | isTrue _  => (5832, 324)
-  | isFalse _ => (5832, -324)
-theorem you_re_a_daisy_either_way (you_do : FACT) :
-    (the_surd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).1
+  | isTrue _  => (pick_the_middle_card * pick_the_bent_card, pick_the_middle_card)
+  | isFalse _ => (pick_the_middle_card * pick_the_bent_card, - pick_the_middle_card)
+theorem card_2_or_card_3 (you_do : FACT) :
+    (the_absurd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).1
         - 11664 * (you_re_a_daisy_if_you_do you_do).1 + 24564384 = 0
-      ∧ (the_surd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).2
+      ∧ (the_absurd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).2
         - 11664 * (you_re_a_daisy_if_you_do you_do).2 = 0
       ∧ (you_re_a_daisy_if_you_do (bitFACT true)).2 = - (you_re_a_daisy_if_you_do (bitFACT false)).2 := by
   obtain ⟨truth, click⟩ := you_do
   cases click <;> (simp only [you_re_a_daisy_if_you_do]; decide)
---#print axioms you_re_a_daisy_either_way
+--#print axioms card_2_or_card_3
+--| THE DAISY, IN WORDS.  The same receipt with no number in it.  The sum of the roots is twice the root's whole part, because
+--| the two arms that keep their truth weigh alike; the product is the root's interval, because the two crossings multiply to
+--| the round trip.  Then every pair is a root of those two, whichever way the knower's fact clicks.
+theorem the_sum_is_twice_the_whole_part (you_do : FACT) :
+    this_looks_like_a_hilbert_vector = (you_re_a_daisy_if_you_do you_do).1 + (you_re_a_daisy_if_you_do you_do).1 := by
+  obtain ⟨t, c⟩ := you_do
+  cases c <;>
+  · simp only [you_re_a_daisy_if_you_do, this_looks_like_a_hilbert_vector, the_table_trace, the_two_stays_weigh_alike]
+    rw [show the_full_table true true = pick_the_bent_card from rfl, Int.mul_add]
+theorem the_product_is_the_interval (you_do : FACT) :
+    this_looks_like_a_hilbert_operator = the_interval (you_re_a_daisy_if_you_do you_do) := by
+  obtain ⟨t, c⟩ := you_do
+  cases c <;>
+  · simp only [you_re_a_daisy_if_you_do, this_looks_like_a_hilbert_operator, the_table_determinant, the_interval,
+      the_two_stays_weigh_alike, the_two_crossings_are_the_round_trip, Int.mul_neg, Int.neg_mul]
+    rw [show the_full_table true true = pick_the_bent_card from rfl, Int.mul_sub]
+    simp only [Int.mul_comm, Int.mul_left_comm, Int.neg_neg]
+theorem you_re_a_daisy_either_way_in_words (you_do : FACT) :
+    (the_absurd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).1
+        - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do you_do).1 + this_looks_like_a_hilbert_operator = 0
+      ∧ (the_absurd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).2
+        - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do you_do).2 = 0 := by
+  rw [the_sum_is_twice_the_whole_part you_do, the_product_is_the_interval you_do]
+  exact every_pair_is_a_root_of_twice_its_whole_part_and_its_interval _
+--#print axioms you_re_a_daisy_either_way_in_words
 --| PICK A ROOT.  The knower's one choice, restated: not whether the electron is represented, but which root.  Both roots solve
 --| the counted quartic, each is carried through to its β and its charge, the polynomial does not prefer either, and an
 --| oriented triangle of three readings picks one factor where two readings cannot.  Either root is a complete account; which
 --| the knower picks goes through you_re_a_daisy_if_you_do, and is what the triangle's sign would point to, once there are
 --| three readings to take it from.
 theorem the_knower_may_pick_either_root :
-    ((the_surd_product (5832, 324) (5832, 324)).1 - 11664 * 5832 + 24564384 = 0
-        ∧ (the_surd_product (5832, -324) (5832, -324)).1 - 11664 * 5832 + 24564384 = 0)
+    ((the_absurd_product (5832, 324) (5832, 324)).1 - 11664 * 5832 + 24564384 = 0
+        ∧ (the_absurd_product (5832, -324) (5832, -324)).1 - 11664 * 5832 + 24564384 = 0)
       ∧ (the_reads (the_beta_of the_low_reading the_high_pi 4) = 10903012075134981375048166
         ∧ the_reads (the_beta_of the_low_conjugate the_high_pi 4) = 3376859126587073981938450)
       ∧ (∀ c t x r s : Int, c * the_closing_factor t x r s * the_closing_factor t x r (-s)
@@ -5473,12 +5516,12 @@ theorem the_knower_may_pick_either_root :
       ∧ (∀ (a b c : Int × Int) (t x r s : Int), the_picked_factor a b c t x r s - the_picked_factor b a c t x r s
           = 2 * (t * x * ((the_orientation a b c).sign * s)))
       ∧ the_writers_point.all the_representation.the_click = true
-      ∧ (∀ you_do : FACT, (the_surd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).1
+      ∧ (∀ you_do : FACT, (the_absurd_product (you_re_a_daisy_if_you_do you_do) (you_re_a_daisy_if_you_do you_do)).1
           - 11664 * (you_re_a_daisy_if_you_do you_do).1 + 24564384 = 0) :=
   ⟨⟨the_reading_solves_the_counted_quartic.1, the_conjugate_solves_the_counted_quartic.1⟩,
    ⟨the_readers_beta.1, the_knowers_beta.1⟩,
    the_quartic_does_not_read_the_sign, the_two_picks_differ, the_writers_point_clicks,
-   fun you_do => (you_re_a_daisy_either_way you_do).1⟩
+   fun you_do => (card_2_or_card_3 you_do).1⟩
 --#print axioms the_knower_may_pick_either_root
 --| THE ORIENTATION POINTS TO THE READER'S ROOT.  The device's own three points, the outer root, the hole and the boost, read
 --| in the order the record runs, have signed area two: positive.  A positive sign picks the factor r squared less t x times
@@ -5488,10 +5531,10 @@ theorem the_knower_may_pick_either_root :
 --| the final choice returns on yes; the order of the three points is the theory of yarns'.
 theorem the_orientation_points_to_the_readers_root :
     0 < the_orientation the_outer_radius the_hole the_boost
-      ∧ 5 * (the_surd_product (5832, 324) (18, -1)).1 = 65 * (18 * (18 * 18))
-      ∧ (the_surd_product (5832, 324) (18, -1)).2 = 0
-      ∧ 5 * (the_surd_product (5832, -324) (18, 1)).1 = 65 * (18 * (18 * 18))
-      ∧ (the_surd_product (5832, -324) (18, 1)).2 = 0
+      ∧ 5 * (the_absurd_product (5832, 324) (18, -1)).1 = 65 * (18 * (18 * 18))
+      ∧ (the_absurd_product (5832, 324) (18, -1)).2 = 0
+      ∧ 5 * (the_absurd_product (5832, -324) (18, 1)).1 = 65 * (18 * (18 * 18))
+      ∧ (the_absurd_product (5832, -324) (18, 1)).2 = 0
       ∧ you_re_a_daisy_if_you_do (IT_CLICKS (0 < the_orientation the_outer_radius the_hole the_boost)) = (5832, 324) := by
   decide
 --#print axioms the_orientation_points_to_the_readers_root
@@ -5638,11 +5681,11 @@ theorem the_counted_gap (r : Int) : the_fourth_difference (fun y => the_closing_
 --| reader's over the mass the gain over the hole; the ratio of the roots is the reader's root squared over the mass.
 theorem the_gap_ratios_are_exact :
     12 * (the_outer_radius.1 + the_hole.1) = 432 ∧ the_outer_radius.2 + the_hole.2 = 0
-      ∧ the_surd_product the_outer_radius the_hole = (234, 0)
+      ∧ the_absurd_product the_outer_radius the_hole = (234, 0)
       ∧ 13 * 432 = 24 * 234
-      ∧ the_surd_product (5832, -324) the_outer_radius = (324 * 234, 0)
-      ∧ the_surd_product (5832, 324) the_hole = (324 * 234, 0)
-      ∧ the_surd_product (the_surd_product the_outer_radius the_outer_radius) the_hole
+      ∧ the_absurd_product (5832, -324) the_outer_radius = (324 * 234, 0)
+      ∧ the_absurd_product (5832, 324) the_hole = (324 * 234, 0)
+      ∧ the_absurd_product (the_absurd_product the_outer_radius the_outer_radius) the_hole
           = (234 * the_outer_radius.1, 234 * the_outer_radius.2) := by
   decide
 --| THE BAKER'S TRANSFORM.  Two tapes: move the first bit of one onto the front of the other.  The move undoes, and the
@@ -5763,13 +5806,13 @@ theorem the_potentials_superpose (ρ σ : Nat → Int) (n : Nat) :
 --| meet in the mixed difference.  Where they are joined is the convective term: twice the velocity times its own
 --| difference is the difference of its square less the square of its difference.
 theorem a_boost_keeps_the_kind (p b : Int × Int) (hb : the_interval b = 1) :
-    the_interval (the_surd_product p b) = the_interval p := by
+    the_interval (the_absurd_product p b) = the_interval p := by
   rw [the_interval_is_multiplicative, hb, Int.mul_one]
 theorem time_like_stays_time_like (p b : Int × Int) (hb : the_interval b = 1) (h : 0 < the_interval p) :
-    0 < the_interval (the_surd_product p b) := by
+    0 < the_interval (the_absurd_product p b) := by
   rw [a_boost_keeps_the_kind p b hb]; exact h
 theorem space_like_stays_space_like (p b : Int × Int) (hb : the_interval b = 1) (h : the_interval p < 0) :
-    the_interval (the_surd_product p b) < 0 := by
+    the_interval (the_absurd_product p b) < 0 := by
   rw [a_boost_keeps_the_kind p b hb]; exact h
 def the_time_like_variation (u : Nat → Nat → Int) (n k : Nat) : Int := u (n + 1) k - u n k
 def the_space_like_variation (u : Nat → Nat → Int) (n k : Nat) : Int := u n (k + 1) - u n k
@@ -6455,7 +6498,7 @@ theorem how_is_that_for_a_daisy : light_it_up.all the_representation.the_click =
 theorem six_of_the_eight_click_on_true_on_false :
     ((the_eight_schedules.map the_row_under).filter fun r => r.getD 1 false).length = 6
       ∧ xorTarget.getD 1 false = true
-      ∧ the_arm_stores_a_fact_that_can_click true false = false := by decide
+      ∧ do_these_click? true false = false := by decide
 theorem the_square_on_the_sum_is_at_least_four_rectangles (x y : Nat) : 4 * (x * y) ≤ (x + y) * (x + y) := by
   rcases Nat.le_total x y with h | h
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
@@ -6523,7 +6566,7 @@ theorem at_every_turn_the_crank_is_not_below_the_low_wall (c m n : Nat) (s : Nat
 --| the laboratory's.  The slip is on the arm false on true.  Of the four, this is the one that names an arm.
 def the_order_of_the_coins (a b : Bool) : Bool := !a || b
 theorem the_click_table_is_the_order_of_the_coins :
-    ∀ a b : Bool, the_arm_stores_a_fact_that_can_click a b = the_order_of_the_coins a b := by decide
+    ∀ a b : Bool, do_these_click? a b = the_order_of_the_coins a b := by decide
 theorem the_order_is_the_same_and_one_way :
     ∀ a b : Bool, (if the_order_of_the_coins a b then (1 : Int) else 0)
       = the_scaled_identity 1 a b + the_order_that_goes_one_way a b := by decide
@@ -6553,7 +6596,7 @@ theorem against_the_world_the_order_runs_one_way :
 theorem both_stays_are_closed_by_rfl : (true = true) ∧ (false = false) := ⟨rfl, rfl⟩
 theorem the_device_cannot_tell_the_stays_apart :
     the_arm_weight true true = the_arm_weight false false
-      ∧ the_arm_stores_a_fact_that_can_click true true = the_arm_stores_a_fact_that_can_click false false
+      ∧ do_these_click? true true = do_these_click? false false
       ∧ the_table_dot the_full_table the_sign_table = 0
       ∧ the_order_of_the_coins true true = the_order_of_the_coins false false := by decide
 theorem neither_crossing_is_closed_by_rfl : ¬ (true = false) ∧ ¬ (false = true) := by decide
@@ -6598,8 +6641,8 @@ theorem the_arm_without_the_thirteen_is_the_action_without_the_cube :
 theorem the_length_does_not_read_the_meaning {α β : Type} (meaning : α → β) (tape : List α) :
     (tape.map meaning).length = tape.length := List.length_map ..
 theorem the_crank_starts_at_the_boot :
-    the_held_house = (the_dimensions_of_universe * episode8_description.length, the_arm_weight true true * the_arm_weight true true)
-      ∧ the_held_house = (530, 324) ∧ episode8_description.length = 106 := by decide
+    the_meaningless_symbols = (the_dimensions_of_universe * episode8_description.length, the_arm_weight true true * the_arm_weight true true)
+      ∧ the_meaningless_symbols = (530, 324) ∧ episode8_description.length = 106 := by decide
 --#print axioms the_length_does_not_read_the_meaning
 --#print axioms the_crank_starts_at_the_boot
 --| THE DESCENT.  Sixteen, eight, four, two, one.  The step is two clauses, a before and an after.  The after reads two
@@ -6627,8 +6670,8 @@ theorem every_interpretation_is_a_before_and_an_after :
       the_row_under s == List.zipWith (· && ·) (the_clause_at 0 s.1) (the_clause_at 2 s.2)) = true := by decide
 theorem the_click_table_is_the_before_clause_under_east :
     the_clause_at 0 .east
-      = [the_arm_stores_a_fact_that_can_click true true, the_arm_stores_a_fact_that_can_click true false,
-         the_arm_stores_a_fact_that_can_click false true, the_arm_stores_a_fact_that_can_click false false] := by decide
+      = [do_these_click? true true, do_these_click? true false,
+         do_these_click? false true, do_these_click? false false] := by decide
 theorem sixteen_eight_four_two :
     the_sixteen_schedules.length = 16
       ∧ ((the_sixteen_schedules.map fun s => (the_clause_at 0 s.1, the_clause_at 2 s.2)).eraseDups).length = 8
@@ -6882,7 +6925,7 @@ theorem the_walk_out_from_the_length :
       ∧ the_trace_of_truth_in_the_device = the_basis.the_reading.length * the_memory_tape.length
       ∧ the_first_step_of_the_proof_is_to_eschew_the_naturals_unless_proven_to_exist_without_peano
           = (the_epsilon_tape.length * the_epsilon_tape.length, the_coordinate_system.gauss.length)
-      ∧ the_held_house = (episode8_description.length * the_coordinate_system.gauss.length,
+      ∧ the_meaningless_symbols = (episode8_description.length * the_coordinate_system.gauss.length,
                           the_epsilon_tape.length * the_epsilon_tape.length) := ⟨rfl, rfl, rfl, rfl, rfl⟩
 theorem the_lengths_on_the_walk :
     (the_nowtrino_path.stokes.length, the_coordinate_system.gauss.length, the_basis.the_reading.length,

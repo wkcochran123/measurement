@@ -1293,7 +1293,7 @@ def the_trace_of_truth_in_the_device := bent_card.the_measurement_degrees_of_fre
 --| Those that _multiply_:
 def the_number_of_symbols_that_must_be_written_to_express_this := bent_card.the_length_of_the_path_from_here_to_there Nat List.length
 --| Some way to compare them.
-def the_held_house := bent_card.the_device_as_linear_operator_mapped_identity Nat List.length
+def the_meaningless_symbols := bent_card.the_device_as_linear_operator_mapped_identity Nat List.length
 --| These correspond to _three_ different counting methods and _four_ 2x2-way relations, keeping either the sign or the identity both ways. These
 --| compute relations compute _tape lengths_ based on how much _bullshit_ had to be _minted_ by _scaling_ in order to have enough _room_ to _store_
 --| the _data_. Each number/process is assumed _orthogonal_ to each other through a _very generous_ definition of _orthogonal_.

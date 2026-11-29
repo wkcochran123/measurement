@@ -160,7 +160,7 @@ def the_state_moved {n : Nat} (state dstate : Site4 n → Turns) (t : Int) : Sit
 --| along every link; and the whole part of the state against itself at every site, taken by a number called the mass.
 def the_common_action {n : Nat} (mass : Int) (state : Site4 n → Turns) (U : Torus4 n) : Int :=
   the_action4 U
-    + the_sum (the_directions.map fun way => the_sum ((the_sites4 n).map fun x => (the_state_carried_back state U way x).1))
+    + the_sum (the_directions.map fun way => the_sum ((the_sites4 n).map fun x => (boom_shakalaka state U way x).1))
     + mass * the_sum ((the_sites4 n).map fun x => (the_state_against_itself state x).1)
 
 --| A turn of length one at every site, of the links and the state together, leaves it.
@@ -233,15 +233,15 @@ theorem the_common_action_moves_by_its_first_variation {n : Nat} (mass : Int) (s
               (a_line_moves_by_its_move _ _) (a_line_moves_by_its_move _ _))
   have the_carrying : the_count_moves_from
       (fun t => the_sum (the_directions.map fun way => the_sum ((the_sites4 n).map fun x =>
-        (the_state_carried_back (the_state_moved state dstate t) (the_links_moved U dU t) way x).1)))
-      (the_sum (the_directions.map fun way => the_sum ((the_sites4 n).map fun x => (the_state_carried_back state U way x).1)))
+        (boom_shakalaka (the_state_moved state dstate t) (the_links_moved U dU t) way x).1)))
+      (the_sum (the_directions.map fun way => the_sum ((the_sites4 n).map fun x => (boom_shakalaka state U way x).1)))
       (the_sum (the_directions.map fun way => the_sum ((the_sites4 n).map fun x =>
         (the_carried_back_moved_by state dstate U dU way x).1))) :=
     the_sums_move the_directions
       (fun way t => the_sum ((the_sites4 n).map fun x =>
-        (the_state_carried_back (the_state_moved state dstate t) (the_links_moved U dU t) way x).1)) _ _
+        (boom_shakalaka (the_state_moved state dstate t) (the_links_moved U dU t) way x).1)) _ _
       fun way => the_sums_move (the_sites4 n)
-        (fun x t => (the_state_carried_back (the_state_moved state dstate t) (the_links_moved U dU t) way x).1) _ _
+        (fun x t => (boom_shakalaka (the_state_moved state dstate t) (the_links_moved U dU t) way x).1) _ _
         fun x => the_whole_part_moves _ _ _
           (a_product_moves _ _ _ _ _ _ (a_conjugate_moves _ _ _ (a_line_moves_by_its_move _ _))
             (a_product_moves _ _ _ _ _ _ (a_line_moves_by_its_move _ _) (a_line_moves_by_its_move _ _)))

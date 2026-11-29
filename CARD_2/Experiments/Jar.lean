@@ -17,6 +17,7 @@ What is checked here is the arithmetic of the jar.  That the two naturals are th
 and the differential equations is the author's, and by the author's word it is proposed, not shown.
 -/
 import Measurement.Episode13
+import Meanings.Device
 
 namespace Measurement
 open readers_experience
@@ -26,9 +27,9 @@ set_option maxRecDepth 100000 in
 theorem the_natural_read_and_the_natural_inferred :
     the_giant_list.length = 137
       ∧ what_is_left_of_the_sum = 42
-      ∧ the_giant_list.length + what_is_left_of_the_sum = the_sum_of_the_roots_in_cells / the_frame_by_the_coefficient
-      ∧ the_sum_of_the_roots_in_cells % the_frame_by_the_coefficient = 29
-      ∧ the_frame_by_the_coefficient = 65 := by decide
+      ∧ the_giant_list.length + what_is_left_of_the_sum = the_sum_of_the_roots_in_cells / the_frame_by_an_exclusive_choice
+      ∧ the_sum_of_the_roots_in_cells % the_frame_by_an_exclusive_choice = 29
+      ∧ the_frame_by_an_exclusive_choice = 65 := by decide
 
 --| THE JAR.  The number Episode 8 prints, over its scale, is not under the natural read, and is not over that natural and the
 --| twenty-nine sixty-fifths.  Said without division: the natural by the scale is not over the number; and sixty-five of the
@@ -36,36 +37,36 @@ theorem the_natural_read_and_the_natural_inferred :
 set_option maxRecDepth 100000 in
 theorem the_number_is_in_the_jar_the_two_naturals_make :
     the_giant_list.length * all_possible_variables ≤ the_constant_factor_of_scaling_bullshit
-      ∧ the_frame_by_the_coefficient * the_constant_factor_of_scaling_bullshit
-          ≤ (the_frame_by_the_coefficient * the_giant_list.length
-              + the_sum_of_the_roots_in_cells % the_frame_by_the_coefficient) * all_possible_variables := by decide
+      ∧ the_frame_by_an_exclusive_choice * the_constant_factor_of_scaling_bullshit
+          ≤ (the_frame_by_an_exclusive_choice * the_giant_list.length
+              + the_sum_of_the_roots_in_cells % the_frame_by_an_exclusive_choice) * all_possible_variables := by decide
 
 --| The walls, as two ratios over sixty-five: eight thousand nine hundred and five, and eight thousand nine hundred and
 --| thirty-four.
 set_option maxRecDepth 100000 in
 theorem the_walls_of_the_jar :
-    the_frame_by_the_coefficient * the_giant_list.length = 8905
-      ∧ the_frame_by_the_coefficient * the_giant_list.length
-          + the_sum_of_the_roots_in_cells % the_frame_by_the_coefficient = 8934 := by decide
+    the_frame_by_an_exclusive_choice * the_giant_list.length = 8905
+      ∧ the_frame_by_an_exclusive_choice * the_giant_list.length
+          + the_sum_of_the_roots_in_cells % the_frame_by_an_exclusive_choice = 8934 := by decide
 
 --| THE OTHER ROOT'S JAR.  The same twenty-nine sixty-fifths over the natural inferred.  The other root's digits past its
 --| natural, with the number's digits past its own, are the twenty-nine sixty-fifths, by Episode 13.
 set_option maxRecDepth 100000 in
 theorem the_other_roots_walls :
-    the_frame_by_the_coefficient * what_is_left_of_the_sum = 2730
-      ∧ the_frame_by_the_coefficient * what_is_left_of_the_sum
-          + the_sum_of_the_roots_in_cells % the_frame_by_the_coefficient = 2759 := by decide
+    the_frame_by_an_exclusive_choice * what_is_left_of_the_sum = 2730
+      ∧ the_frame_by_an_exclusive_choice * what_is_left_of_the_sum
+          + the_sum_of_the_roots_in_cells % the_frame_by_an_exclusive_choice = 2759 := by decide
 
 --| THE PRINTED NUMBER, AS A REAL, IN THIS JAR.  Episode 13 makes the printed number a real with no choice and shows both
 --| walls inside two fractions over sixty-five at every stage (`the_printed_number_is_in_the_jar_and_narrows`).  Those two
 --| fractions are this jar's walls: sixty-five naturals read, and that and the twenty-nine, over the sixty-five.
 set_option maxRecDepth 100000 in
 theorem the_reals_walls_are_this_jars :
-    the_jars_low_wall.over = the_frame_by_the_coefficient * the_giant_list.length
-      ∧ the_jars_low_wall.under = the_frame_by_the_coefficient
-      ∧ the_jars_high_wall.over = the_frame_by_the_coefficient * the_giant_list.length
-          + the_sum_of_the_roots_in_cells % the_frame_by_the_coefficient
-      ∧ the_jars_high_wall.under = the_frame_by_the_coefficient := by decide
+    the_jars_low_wall.over = the_frame_by_an_exclusive_choice * the_giant_list.length
+      ∧ the_jars_low_wall.under = the_frame_by_an_exclusive_choice
+      ∧ the_jars_high_wall.over = the_frame_by_an_exclusive_choice * the_giant_list.length
+          + the_sum_of_the_roots_in_cells % the_frame_by_an_exclusive_choice
+      ∧ the_jars_high_wall.under = the_frame_by_an_exclusive_choice := by decide
 
 --| THE OTHER ROOT, AS A REAL, IN ITS JAR.  Episode 13 writes the lower root as the determinant over the norm, with no
 --| choice, and shows three hundred and twenty-four sixty-fifths of it inside two fractions over sixty-five at every stage
@@ -73,11 +74,11 @@ theorem the_reals_walls_are_this_jars :
 --| walls: sixty-five naturals inferred, and that and the twenty-nine, over the sixty-five.
 set_option maxRecDepth 100000 in
 theorem the_other_reals_walls_are_this_jars :
-    the_other_jars_low_wall.over = the_frame_by_the_coefficient * what_is_left_of_the_sum
-      ∧ the_other_jars_low_wall.under = the_frame_by_the_coefficient
-      ∧ the_other_jars_high_wall.over = the_frame_by_the_coefficient * what_is_left_of_the_sum
-          + the_sum_of_the_roots_in_cells % the_frame_by_the_coefficient
-      ∧ the_other_jars_high_wall.under = the_frame_by_the_coefficient := by decide
+    the_other_jars_low_wall.over = the_frame_by_an_exclusive_choice * what_is_left_of_the_sum
+      ∧ the_other_jars_low_wall.under = the_frame_by_an_exclusive_choice
+      ∧ the_other_jars_high_wall.over = the_frame_by_an_exclusive_choice * what_is_left_of_the_sum
+          + the_sum_of_the_roots_in_cells % the_frame_by_an_exclusive_choice
+      ∧ the_other_jars_high_wall.under = the_frame_by_an_exclusive_choice := by decide
 
 section for_the_reader
 open readers_interpretation_of_the_experience
@@ -95,8 +96,8 @@ theorem the_reader_is_handed_one_first_part_whatever_the_knower_called (you_do :
 set_option maxRecDepth 100000 in
 theorem the_readers_fraction_is_eighty_nine_and_forty_seven_sixty_fifths :
     2 * 5832 = the_sum_of_the_roots_in_cells
-      ∧ 5832 = the_frame_by_the_coefficient * 89 + 47
-      ∧ 47 < the_frame_by_the_coefficient := by decide
+      ∧ 5832 = the_frame_by_an_exclusive_choice * 89 + 47
+      ∧ 47 < the_frame_by_an_exclusive_choice := by decide
 
 --| It is the middle of the two roots, and the two naturals stand round it one apart: the natural read is forty-eight above
 --| the reader's natural and the natural inferred is forty-seven below.
@@ -108,7 +109,7 @@ theorem the_two_naturals_stand_round_the_readers_one_apart :
 --| And the twenty-nine of the jar is twice the forty-seven, less the sixty-five.
 set_option maxRecDepth 100000 in
 theorem the_jars_twenty_nine_is_twice_the_forty_seven_less_the_sixty_five :
-    2 * 47 = the_frame_by_the_coefficient + the_sum_of_the_roots_in_cells % the_frame_by_the_coefficient := by decide
+    2 * 47 = the_frame_by_an_exclusive_choice + the_sum_of_the_roots_in_cells % the_frame_by_an_exclusive_choice := by decide
 
 end for_the_reader
 

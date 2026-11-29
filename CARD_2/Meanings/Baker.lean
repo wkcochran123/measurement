@@ -8,7 +8,7 @@ two records that differ only there double to one.  The baker keeps it: it stretc
 read on top of a second, which it halves.  Run backward, the baker takes the bit back off the second record and lays it
 under the first.  So the pair goes there and back exactly; the first record alone does not.
 -/
-import Meanings.Correspondence
+import Meanings
 import Meanings.Real
 
 namespace Meanings

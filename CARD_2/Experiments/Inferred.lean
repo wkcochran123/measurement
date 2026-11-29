@@ -27,7 +27,7 @@ theorem one_round_trip_and_many_pairs : (18 : Int) * 5 = 90 ∧ (9 : Int) * 10 =
 
 --| THE TABLE OF THREE AND ONE.  A weight on the three arms that can click and another on the one that cannot.
 def the_table_of_three_and_one (on_the_three on_the_one : Int) : Table :=
-  fun a b => if the_arm_stores_a_fact_that_can_click a b then on_the_three else on_the_one
+  fun a b => if do_these_click? a b then on_the_three else on_the_one
 
 --| The device's table is one of these.
 theorem the_devices_table_is_a_table_of_three_and_one :

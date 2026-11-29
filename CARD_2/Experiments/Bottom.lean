@@ -23,7 +23,7 @@ namespace Measurement
 section the_bottom_of_the_last_machine
 open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
 
 --| WHAT THE LOWEST PROCESSES CARRY, IN FACTS.  Read all the way down.  The carrier's quarter, two.  The count, three.  The
 --| origin, five.  The limit, five, and its sequence, seven.  The Cauchy process's value, nine, and its accumulation, nine.
@@ -75,7 +75,7 @@ end the_bottom_of_the_last_machine
 section the_table_beside_it
 open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
 
 --| EPISODE 8'S THREE NUMBERS, AND THESE.  The arm that clicks is the bracket.  The frame on every arm is the limit.  The bent
 --| card is the one less the other.  Each by rfl: one number, reached two ways.
@@ -94,7 +94,7 @@ theorem the_three_arms_that_click_weigh_the_bracket_and_the_one_that_does_not_we
 
 theorem an_arm_weighs_the_bracket_where_it_can_click_and_the_limit_where_it_cannot (this that : Bool) :
     the_arm_weight this that
-      = if the_arm_stores_a_fact_that_can_click this that then the_bracket_at_the_bottom else the_limit_at_the_bottom := by
+      = if do_these_click? this that then the_bracket_at_the_bottom else the_limit_at_the_bottom := by
   cases this <;> cases that <;> rfl
 
 --| THE TABLE.  Episode 12's table of the four arms is the bracket and the limit over the bracket and the bracket.

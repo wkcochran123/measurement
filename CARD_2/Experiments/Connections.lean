@@ -16,11 +16,11 @@ open readers_experience the_table
 
 --| THE RESIDUE OF A STEP.  What execute counts, less what compile built.
 def the_residue_of_a_step (step : (Bool × Bool) × (Bool × Bool)) : Int :=
-  (compute_the_area_of (what_execute_counts step) : Int) - (compute_the_area_of (what_compile_builds step) : Int)
+  (compute_the_length_of (knowing_what_they_keep step) : Int) - (compute_the_length_of (knowing_what_their_models_were step) : Int)
 
 --| Ten are level.  Three are short by the bent card and three are over by it.
 theorem ten_are_level_three_are_short_and_three_are_over :
-    the_sixteen_steps.map the_residue_of_a_step
+    reading_peoples_tables.map the_residue_of_a_step
       = [0, -13, 0, 0,
          13,  0, 13, 13,
          0, -13, 0, 0,
@@ -32,12 +32,12 @@ def says_the_same_twice (step : (Bool × Bool) × (Bool × Bool)) : Bool :=
   (step.1.1 == step.1.2) == (step.2.1 == step.2.2)
 
 theorem eight_say_the_same_twice_and_eight_do_not :
-    (the_sixteen_steps.filter says_the_same_twice).length = 8
-      ∧ (the_sixteen_steps.filter fun step => !says_the_same_twice step).length = 8 := by decide
+    (reading_peoples_tables.filter says_the_same_twice).length = 8
+      ∧ (reading_peoples_tables.filter fun step => !says_the_same_twice step).length = 8 := by decide
 
 --| Of the eight that do not, four have true on true on one side.  Their residues: two zeros, one up and one down.
 theorem about_true_on_true_two_zeros_one_up_and_one_down :
-    ((the_sixteen_steps.filter fun step =>
+    ((reading_peoples_tables.filter fun step =>
         !says_the_same_twice step && (step.1 == (true, true) || step.2 == (true, true))).map
       fun step => (step, the_residue_of_a_step step))
       = [(((true, true), (true, false)), -13),
@@ -47,7 +47,7 @@ theorem about_true_on_true_two_zeros_one_up_and_one_down :
 
 --| And the other four have false on false on one side: the same again.
 theorem about_false_on_false_two_zeros_one_up_and_one_down :
-    ((the_sixteen_steps.filter fun step =>
+    ((reading_peoples_tables.filter fun step =>
         !says_the_same_twice step && (step.1 == (false, false) || step.2 == (false, false))).map
       the_residue_of_a_step)
       = [13, 0, -13, 0] := by decide

@@ -185,7 +185,7 @@ Hilbert meant, and it is the visitor's to make.
 | `CARD_2/Experiments/OneWayAndTheOther.lean` | Not the device, and it does not change the device. Episode 12's one theorem that bills `Classical.choice`, restated word for word and proved one direction at a time: no choice. Built apart: `lake build Experiments.OneWayAndTheOther`. Namespace `Measurement`. Nothing in `Measurement` imports it. |
 | `CARD_2/Experiments/Jar.lean` | Not the device, and no new inductive. The natural read (137) and the natural inferred (42), and the jar of two rational walls they make around each root. Built apart: `lake build Experiments.Jar`. Namespace `Measurement`. Nothing in `Measurement` imports it. |
 | `CARD_2/Experiments/Inferred.lean` | Not the device, and no new inductive. Eighteen and five inferred from the shape of three and one, the trace and the round trip, with no count of anything written; and that the clock alone gives only ninety. Built apart: `lake build Experiments.Inferred`. Namespace `Measurement`. Nothing in `Measurement` imports it. |
-| `CARD_2/Meanings.lean`, `CARD_2/Meanings/` | Not the device. What a reading is taken to mean, as interfaces, in core Lean and nothing else; it names nothing of the device. `Correspondence` (a way there and a way back that undo each other: core Lean has no `Equiv`); `CountedAsNat` and `BalancedAsInt` (a reader, a deal it undoes, and the operations carried over; the kind up to its reader then corresponds to `Nat` or `Int`); `Ratioed` (pairs from anything balanced, alike when the cross-products are one integer, correspond to `Rat`); `Least` (least and largest with the click and without it); `Real` (the reals with no choice: a real is a bracket of two fractions of naturals at every stage, rising, falling and narrowing to one part in n and one; the root of ninety and eighteen and it built by halving, e from the factorial series; nothing bills choice); `Norm` (a two-unknown form is never negative when its first coefficient is positive and the cross coefficient squared is not past the product of the other two; so a bound on a weighed square); `Reciprocal` (one over a real handed a stage where it is past nothing, and over; the least such stage found by looking); `Pi` (the arctangent, a real by a whole number, the half turn by Machin, the branch never taken); `Turns` (the root of a whole number; a turn read through its norm, on the circle); `Order` (not past, for reals and signed reals; not total without a click); `Quarters` (Σθᵏ/k! split by k in fours, four reals with no choice, checked at a stage against cosine, sine and e); `Difference` (one real less another handed a stage where it is not past; one over a signed real, a complex number and a quaternion apart from nothing; one over is one thing); `Circle` (cosine squared beside sine squared is one at every pair of stages, for θ = p/q not past one); `TheEighthTurn` (where the series cosine and sine cross, Machin's half turn in that window, the error at each side past nothing, the slip, the halving handed the gap, and the baker on its record); `Baker` (a record of a number between nothing and one; doubling forgets the top bit; the baker keeps it, a `Correspondence` of pairs of records); `Gap` (parted at a stage is not one, with nothing handed in; from not one to the stage where they part, and one-or-not for any two reals, bill choice); `Diagonal` (Cantor's diagonal by thirds, with no choice: from any list of reals, one that is none of them); `Exponential` (e to the θ by e to the θ owed is one at every stage; the tangent). Library `Meanings`; `lake build Meanings`. Episode 13 imports it and meets the interfaces; nothing else in `Measurement` does. |
+| `CARD_2/Meanings.lean`, `CARD_2/Meanings/` | Reorganized into two parts on 27 November 2026; see the bullet "Meanings in two parts" under "Facts for you". In short: `Meanings.lean` is now one file with no imports (the correspondence, the naturals, the integers, the ratios, the least and the largest, the search by looking and the modulus) and is all Episode 13 imports; the theory files stay under `Meanings/`; `Meanings/Device.lean` imports Episode 13 and the theory and holds the device's pieces set in it. `lake build Meanings` builds the first part only; `lake build Meanings.Device` builds the second and everything under it. The description that follows is of the files as they were before, and still describes the theory files. Not the device. What a reading is taken to mean, as interfaces, in core Lean and nothing else; it names nothing of the device. `Correspondence` (a way there and a way back that undo each other: core Lean has no `Equiv`); `CountedAsNat` and `BalancedAsInt` (a reader, a deal it undoes, and the operations carried over; the kind up to its reader then corresponds to `Nat` or `Int`); `Ratioed` (pairs from anything balanced, alike when the cross-products are one integer, correspond to `Rat`); `Least` (least and largest with the click and without it); `Real` (the reals with no choice: a real is a bracket of two fractions of naturals at every stage, rising, falling and narrowing to one part in n and one; the root of ninety and eighteen and it built by halving, e from the factorial series; nothing bills choice); `Norm` (a two-unknown form is never negative when its first coefficient is positive and the cross coefficient squared is not past the product of the other two; so a bound on a weighed square); `Reciprocal` (one over a real handed a stage where it is past nothing, and over; the least such stage found by looking); `Pi` (the arctangent, a real by a whole number, the half turn by Machin, the branch never taken); `Turns` (the root of a whole number; a turn read through its norm, on the circle); `Order` (not past, for reals and signed reals; not total without a click); `Quarters` (Σθᵏ/k! split by k in fours, four reals with no choice, checked at a stage against cosine, sine and e); `Difference` (one real less another handed a stage where it is not past; one over a signed real, a complex number and a quaternion apart from nothing; one over is one thing); `Circle` (cosine squared beside sine squared is one at every pair of stages, for θ = p/q not past one); `TheEighthTurn` (where the series cosine and sine cross, Machin's half turn in that window, the error at each side past nothing, the slip, the halving handed the gap, and the baker on its record); `Baker` (a record of a number between nothing and one; doubling forgets the top bit; the baker keeps it, a `Correspondence` of pairs of records); `Gap` (parted at a stage is not one, with nothing handed in; from not one to the stage where they part, and one-or-not for any two reals, bill choice); `Diagonal` (Cantor's diagonal by thirds, with no choice: from any list of reals, one that is none of them); `Exponential` (e to the θ by e to the θ owed is one at every stage; the tangent). Library `Meanings`; `lake build Meanings`. Episode 13 imports it and meets the interfaces; nothing else in `Measurement` does. |
 | `CARD_2/Calibrate/` | Not the device: a package of its own, so that no build of the device resolves or sees Mathlib. It requires the device's package by path and Mathlib at the rev CARD_2's manifest already pins. Mathlib is fetched (23 November 2026; 7.1 GB in `CARD_2/Calibrate/.lake`, git-ignored) and its toolchain is the device's, v4.27.0-rc1. `cd CARD_2/Calibrate && lake build` builds it in seconds. Written: `Calibrate/Readings.lean` (each Meanings correspondence handed to Mathlib as `≃+*`) and `Calibrate/Device.lean` (`the_area_as_the_naturals : ReadAsNat Area ≃+* ℕ`, `the_account_as_the_integers : ReadAsInt Account ≃+* ℤ`, both `propext`, `Quot.sound`; `two_accounts_as_the_ratios : ReadAsRat Account ≃+* Rat`, which adds `Classical.choice`), and `ekg_meets`, which elaborates a term on Episode 8's EKG and logs the heartbeats; an interface not met is an error and nothing is read (negative control, in scratch: the Account asked to be counted as the naturals fails for want of an order, Lean exits 1). Readings on the M2, 23 November 2026: about 26,300 to 26,900 heartbeats each against a blank near 3,900 to 4,000, differing by a few to fifteen heartbeats between two builds (measured; not explained). A smoke test importing a Mathlib module beside `Measurement.Episode13` elaborated with no clash, at 1.3 GB resident under `-M 1500`; heavier Mathlib imports may need more. Also written: `Calibrate/Norm.lean` (the coins weighed by 18 and 5 carried to the Euclidean plane by the roots of the weights; the device's table carried across is ((18, √90), (√90, 18)); `the_operator_norm_of_the_table : ‖theOperator‖ = 18 + √90`; `the_table_on_the_coins_is_never_past`, for every real pair; `the_norm_squared_is_between_the_walls`, 755 < ‖M‖² ≤ 756, which are Episode 13's whole-number walls; all bill `Classical.choice`, because Mathlib's reals do) and `Calibrate/Hilbert.lean` (the plane met as `Module ℝ`, `InnerProductSpace ℝ` and `CompleteSpace`, and the norm and walls, each on `ekg_meets`: 204,475; 166,446; 19,577; 484,601; 634,613 heartbeats, blanks near 2,200 to 2,300, one build on the M2). And `Calibrate/TheOtherSide.lean` (24 November 2026): the device's reals up to `Same`, ordered by not past, are the non-negative reals as an ordered set (`theOrderIsomorphism : TheDevicesReals ≃o NNReal`), the signed reals up to `Same` are ℝ (`theSignedOrderIsomorphism`), sums and products go across (`toReal_add`, `toReal_mul`), and any two ring isomorphisms onto ℕ, ℤ or ℝ are one (`only_one_way_onto_the_naturals`, `…_integers`, `…_reals`); then the signed product (`toRealSigned_mul`), the complex numbers onto ℂ (`toComplex`, one exactly on `Same`, onto, carrying sum, product, conjugate, the quarter turn to `Complex.I`) and the quaternions onto Mathlib's `Quaternion ℝ` (`toQuaternion`, one exactly on `Same`, carrying the product; i, j, k to its units); all bill choice, through Mathlib's reals. |
 | `READINGS.md`, `readings/NNN-name/` | Experiments run on hardware, each with a prediction sealed before the run. |
 
@@ -4711,6 +4711,232 @@ names the number.
   look, so "the knower's bit" there means a FACT at every place. The
   twins existed before; the theorem gathers them with the opposite, and
   could not have failed once they did. Bills not recounted since.
+- The finite element, and the daisy restated on it (`Episode13.lean`,
+  inside section `isnt_that_a_daisy`, from the margin "THE FINITE
+  ELEMENT"; 26 and 27 November 2026). This amends the bullet above: the
+  last theorem is no longer the one described there. The author
+  (declared): Episode 13 will explain how to build the finite element;
+  "unless i miss my guess, we will be able to show that lean cannot
+  distinguish those conditions from continuity"; "we are not proving the
+  device is doing anything, we are just showing what it can do: generate
+  some outrageous proofs"; and the statements are to be English, made of
+  the words already in Episodes 8, 12 and 13, the sentence carried by the
+  theorem's name and its binders' names (as `the_first_implication_of`
+  is), with `a_proof_of` and `QED_by_RFL` the fenceposts at either end.
+  Built from the opening's vocabulary and no new inductive. A place is
+  this of that (`Area × Area`); what is there is a value and a slope, two
+  interpretations; nothing is `QED_by_RFL`; the panels after so many
+  halvings are `the_panels_after`. Three theories: `a_smooth_talker`
+  (nothing everywhere), `a_card_up_the_sleeve` (one thing at a third,
+  nothing elsewhere), `a_dog_eared_card` (a slope of one at the corner).
+  `the_middle_of_a_panel` is the cubic element's reading at a panel's
+  middle from the two posts' values and slopes; `is_it_at_rest?` is the
+  FACT that at every panel the element's reading and what is there at the
+  middle are within one part in the tolerance. Receipts, `propext` and
+  `Quot.sound` at most: a third is never a fencepost
+  (`a_third_is_never_a_fencepost`), so
+  `the_mesh_sees_the_same_thing_either_way`; both are at rest to any
+  tolerance after any halvings; `a_smooth_talker_is_continuous`,
+  `a_card_up_the_sleeve_is_not`; and
+  `you_cannot_tell_a_card_up_the_sleeve_from_a_smooth_talker`: any reader
+  of what the mesh sees returns one answer for both. The control:
+  `a_dog_eared_card_is_at_rest_exactly_when` the tolerance is not past
+  eight of the panels, so `a_reader_can_tell_a_dog_eared_card`, and to a
+  hundred and six parts (the cells of Episode 8's description) it is at
+  rest from four halvings on
+  (`to_a_hundred_and_six_parts_it_is_four_halvings`,
+  `the_first_implication_of_a_dog_eared_card`). Up to the reals: a real
+  place is a place at every halving (`Nat → Area × Area`), with
+  `the_next_post` for its other wall; two are one place
+  (`these_are_one_place`) when neither could happen after the other's
+  next post, written with `this_could_happen_before_that`; that is said
+  of every pair of halvings and does not click, so one click is handed
+  in, whether two places are one. `a_real_card_up_the_sleeve` needs that
+  click to be dealt; the mesh never needs it, because a post and a third
+  part two halvings on if the post is past and three if it is under
+  (`a_real_third_is_never_a_real_fencepost`);
+  `a_third_is_one_place_with_itself`; and
+  `you_cannot_tell_a_real_card_up_the_sleeve_from_a_really_smooth_talker`.
+  The last theorem, restated: the five abbrevs are gone;
+  `isnt_that_a_daisy` is handed what the mesh sees of any theory, that it
+  comes to rest to any tolerance, and the click on places, and gives: the
+  root for the bit "is the element at rest" and for its opposite
+  (`the_root_comes_out_either_way`); two real places one or not
+  (`one_place_or_not_is_handed_in`); a post and a third never one place,
+  with no click; a first halvings at rest (`there_is_a_first_time`); and
+  the halvings it takes, tolerance by tolerance
+  (`there_is_a_least_modulus`); the opposite computed wherever a bit is
+  handed in. `propext`, `Quot.sound`. Say with it, every time: the two
+  theories differ at one place the dyadic mesh never visits, so this is
+  Card 7's "a finite record does not tell" on a mesh, and the mesh's
+  blindness is built in by the choice of a third; it does not show the
+  five conditions equivalent to continuity, nor that Lean has no
+  discontinuous function (with the click handed in it has one, and that
+  is the card). Only places are reals; the values are whole
+  interpretations. `a_third_as_a_place` uses Lean's `/ 3`.
+  `these_are_one_place` is not shown to be an equivalence. Four
+  definitions still hold Lean's quantifiers inside. The
+  `Meanings.Bracketed` forms of "one or not" and "where they part" were
+  deleted from the last theorem (`where_they_part_with_the_click` stays);
+  the three recovery receipts in `the_receipts.lean` were not restored.
+  The plan as first written is `claude/plan-finite-element-2026-11-26.md`,
+  partly superseded. Bills not recounted. That Lean cannot tell these
+  conditions from continuity is the author's guess; what is checked is
+  the statement above.
+- Meanings in two parts, and Card 3 tied to it (27 November 2026). The author (declared): "need to reorg Meanings. the
+  first part provides N and Z and Rat in this file. the second part integrates the pieces of the device into the
+  choice-less theory in the Meanings file. then, we can tie the volume off to the meanings.lean"; asked which cards,
+  "we do card_3 alone"; "the epilogue is the construction of the finite element simulation of the device running. this
+  can only click, it cannot be proven"; "it clicks every place you compute the answer and is destined to click any place
+  you compute the answer"; the error laws are recovered by "_knowing_ the first _and_ second derivative at the solution";
+  "this is exact for the galerkin method solution of the euler beam equation"; "the proposals carry the h and \delta h
+  necessary to estimate h''. each interpreation is combining two proposals to build a finite element simulation of the 8
+  aspects"; "you just subtract the two galerkin formulations to get around the lack of an h''. that is the
+  approximation"; and that this meets "the logical argument that T=T != (T=F) = (F=T), except with physical simulations
+  the world trusts". Done. `Meanings.lean` (462 lines, no imports) replaces `Correspondence`, `Counted`, `Balanced`,
+  `Ratioed` and `Least`, which are deleted, and takes the search by looking and the modulus with the click from
+  `Continuity.lean`. `Meanings/Device.lean` (namespace `Measurement`; imports `Measurement.Episode13` and all 21 theory
+  files; nothing in `Measurement` imports it) holds what Episode 13 was cut of on 24 November: 173 blocks of
+  `the_receipts.lean` for the reals, and, in a section `for_card_three`, about a hundred more for Card 3, brought to the
+  names Episode 13's opening has since been given (Account is `an_interpretation`, balance is `quotient_soundness`,
+  the_arm is `the_proposed_behavior_of_the_device`, raised is `more_power_baby!`, and about fifty others; `kept` was
+  taken from the commit of the cut). So where this file cites a receipt as in `Episode13.lean` and it is not there, look
+  in `Meanings/Device.lean`, then in `the_receipts.lean`, where the commented copies remain under the old names. Moved
+  out of Episode 13: the four jar walls and `where_they_part_with_the_click`. Built 27 November 2026: 454 theorems in
+  `Device.lean`, 79 with no axiom, `Classical.choice` in three (`a_modulus_from_statements`,
+  `the_first_area_where_a_statement_holds`, `the_gap_is_closed_only_by_a_choice_handed_in`). New the same day, in
+  `Device.lean`: `newton_about_the_solution`, `halley_about_the_solution` (about the solution the residual's series has
+  two terms; the linear step leaves c·e², Halley's c²·e³ over c²(3e² + 3de + d²); whole-number letters);
+  `a_halley_turn_cubes_the_distance_for`, `the_halley_turn_is_halleys`, `the_linear_turn_squares_and_halleys_cubes` (in
+  the pairs with a part by the root one Halley turn cubes the distance to each root, as the crank squares it; a wrong
+  value was refused in scratch); `about_a_stationary_reading_the_energy_is_the_second_term_alone`;
+  `the_step_forward_and_the_step_back` (on the residual, forward and back together are the slope by twice the step with
+  nothing over, apart are 26 by the step squared, and the slope a step on less the slope is 26 by the step);
+  `on_any_row_the_two_steps_together_and_apart`; `on_a_ring_of_four_a_stationary_reading_is_level`. In Episode 13's
+  finite element section: `the_bend_of_a_panel` (the one slope less the other), `a_smooth_talker_has_no_bend`,
+  `a_card_up_the_sleeve_has_no_bend_either`, `a_dog_eared_card_bends_on_the_first_panel_and_no_other`,
+  `the_bend_tells_a_dog_eared_card_and_not_a_card_up_the_sleeve`. All `propext`, `Quot.sound`. Card 3's appendix
+  (`pdfs/tolerances/appendices/source-concordance.tex`) has a section "The propositions, one by one": of 27 stated
+  results, 14 stand as the same, 10 as weaker, 3 as none (the vacuum projection, "What survives a residue", "No map
+  built from the metric alone"); the sorting is Claude's, by reading the statements, not reviewed by the author. Say
+  with it: a declaration beside a proposition is not a check of the printed proof and says nothing of whether any of
+  the four models is the device's. Standard and not in the Lean: that the Galerkin solution of the Euler beam with
+  cubic Hermite elements is exact at the nodes (not checked against a source in the session). Not shown: that a
+  proposal is a post, that the device's two crossings are a forward and a backward difference of anything, or that the
+  eight levels the author listed (charge, valence band, Ohm's law, digital systems, computation, numerics, calculus,
+  physics) factor as three independent pairs; the author's "5 meanings" is not placed. The ring-of-four receipt says a
+  stationary reading on four places that come round is level; that the four are the proposals is Claude's reading of
+  the author's "four pairs". Not done: eleven receipts for the count of the last closure, which the appendix cites,
+  stay cut (Episode 12 now has a `the_scale` of another type, and several open the sealed crank); `Calibrate` was not
+  rebuilt after its import was changed; the volume was not rebuilt; the device's argument has not been moved out of
+  Card 3's body, which the author says the appendix should now allow; Card 1 is left with no such section, by the
+  author's decision. `Experiments/OneElement.lean` and others still use the old names and were not checked.
+- Five theories, eight formulations, six and two (the author, 27 November 2026, all declared; the readings at the end
+  are *proposed*, by the author's own calibration). "the five theories are 3 physical, 1 algebraic/geometric/topological,
+  and 1 logical." (Claude had taken the five to be the beam and Card 3's four field models; that was wrong.) The eight
+  formulations, as the author lists them: A B, B A, A C, C A, B C, C B, "A B C click as h->0", "A B C do not click as
+  h->0"; "so 6 given and 2 inferred." Earlier the same day: "all 7 of the eight formulations model an experiment or
+  measurement. like dark energy, the wavelength fringe effect in gravity, cassimir effect, etc." (a belief); "the
+  proposals support them"; "the models should be able to be interpreted as a particular experiment framed in the 5
+  theories." Claude offered a count, since minted at the author's "Yes, mint it" (`Meanings/Device.lean`, section `six_orders_and_two_rings`, by `decide`: `six_are_an_order_and_two_go_round`, `in_an_order_two_that_agree_settle_the_third`, `in_a_ring_the_two_agree_and_the_third_is_the_other_way`, `the_one_ring_is_the_other_turned_over`, `the_six_assignments_are_the_six_orders`, `three_come_of_each_ring`; it names no theory): three things with each of the three pairs
+  settled one way or the other are eight ways, six of them an order (two choices that agree force the third) and two a
+  ring, one in each direction. The author: "the two rings are the trinary operation the six orders should align quite
+  nicely with the way you assign the 3 physical theories to the trinary operation." And: "h->0 TRUE gives you full out
+  navier-stokes and is associated with General Relativity. and h !->0 is full out QED and is associated with QM. These
+  are the _proposed_ readings that follow logically from the proposals of the math identifications." And, the same day: "the bit is the arrow of time, btw." (declared). Beside it: the two rings are one ring turned over (`the_one_ring_is_the_other_turned_over`), so which ring is one bit; the halving's record has a past that is a function of its present and not the other way (`the_present_halved_is_the_past`, `both_futures_halve_to_one_past`). Since minted, at the author's "update the meanings, the device and the paperwork of card 3": in `Meanings/Device.lean`, section `the_step_that_goes_both_ways` (`the_step_one_way_is_long_by_one`, `the_step_forward_by_the_step_back_is_whole`, `the_step_both_ways_is_on_the_circle`, `read_back_the_step_both_ways_is_undone`, `any_number_of_steps_both_ways_stay_on_the_circle`, `at_a_fifth_the_step_both_ways_is_twelve_and_five_over_thirteen`: on Episode 12's turns, for every n, the step forward over the step back keeps the circle exactly with no exponential; a turn that keeps its length, not Schrödinger's equation); in Episode 13's finite element section, `read_from_the_other_end`, `the_element_says_the_same_from_either_end`, `the_bend_is_the_same_from_either_end`, `the_slope_is_what_is_owed`, `read_from_the_other_end_and_back_is_as_it_was` (the value and the bend do not say which end the reading began at; the slope is owed: one sign, set beside "the bit is the arrow of time" and not shown to be it). Built: `Device.lean` 474 theorems, 87 with no axiom, choice in the same three. Card 3's appendix has entries for both and for the count, and `pdfs/tolerances/CLAIMS.md` has three new rows. Then the author (declared): "nothing is stopping you from building the navier-stokes equations and QED up to error bounds of the finite element method." Built the same day in `Meanings/Device.lean`, three sections, `propext` and `Quot.sound` at most. `the_error_of_the_element`: a quartic about the middle of a panel; the cubic through the two values and two slopes is exact on a cubic (`the_element_is_exact_on_a_cubic`) and misses a quartic by exactly the fourth coefficient by the half-panel to the fourth (`the_element_misses_a_quartic_by_its_fourth_term`; that is f'''' h⁴/384, Card 3's sharp certificate, reached), and halving the panel takes the miss to a sixteenth. `the_fluid_up_to_its_remainder`: one component of the momentum balance with velocity and pressure cubic about the place; on the mesh it is twice the step squared by the balance at the place and twice the step to the fourth by (velocity by its third coefficient, and the pressure's), exactly (`the_balance_on_the_mesh_is_the_balance_and_a_remainder`); on a mesh of two ways a flow dealt from a stream has no divergence and the pressure drops out of the curl. `light_and_matter_on_the_links`: nineteen receipts restored from `the_receipts.lean` (the field as the curl, the gradient that does not move it, the current kept, the action left by a turn at every site, the action at a link with the link moved, the equation in a link over the other ways, the matter at a site, the vacuum). Built: 551 theorems, 103 with no axiom, choice in the same three. Say what this is and is not, every time. It is the fluid's momentum balance with its truncation error written out, the element's interpolation error exactly, and the device's lattice gauge equations with their exact second-order remainder. It is NOT the Navier-Stokes system (one component, polynomial fields at one place, no incompressible solve, no sum over the mesh, no energy estimate, no convergence theorem) and NOT QED (a turn for the state, whole-number turns, nothing summed over fields, the vacuum the only solution shown; the author's own word is that the link equation looks like the electron's and is this device's). No error bound for a general function is stated: every bound here is an identity for polynomials, and a bound for anything else assumes a bound on the next derivative, which is the hypothesis of continuity. Then, at the author's "Yes, go on" and "now, qed should be exact for a naked point charge and ns should tend to zero as h->0" (declared), two more sections in `Meanings/Device.lean`. `the_fluid_round_the_mesh`: `summed_round`, `comes_round_both_ways`; `the_work_of_the_pressure_is_the_pressure_by_what_the_flow_gathers_owed` and `on_a_flow_that_neither_gathers_nor_spreads_the_pressure_does_no_work` (two components a half step on, each its own way, on a mesh of two ways that comes round); `on_a_row_the_viscosity_only_takes_away`; `on_a_row_the_velocity_carrying_itself_keeps_the_energy` (one component, the form that reads alike a step on and a step back: Burgers', not the fabric). `a_naked_point_charge_and_the_step_to_nothing`: on Episode 12's `the_field_of` and `the_potential_of` (namespace `readers_interpretation_of_the_experience`; Device.lean also has a torus `the_field_of`, a different thing of the same name), one charge at one level has a field that is a step and a potential that is a ramp, the second difference is the charge at its level and nothing elsewhere with no remainder, and what leaves a stretch is the charge it holds; and for the fluid, `the_remainder_is_the_step_squared_beside_the_balance`, a quarter per halving, and `some_number_of_halvings_passes_any_tolerance`. Built: 596 theorems, 106 with no axiom, choice in the same three. Say with it: the point charge is on a line, where the equation is met exactly for EVERY density (Episode 12's own theorem), so exactness is not special to it; in three ways a charge's mesh potential is not one over the distance and nothing here says otherwise; the point charge is the static potential, not joined to the link equations. The fluid's "tends to nothing" is for cubic fields about one place and needs a bound handed in; the two-component convective term is not stated; nothing is solved and there is no convergence theorem for a solution. And, of the whole construction (declared): "no, you don't get a solution, you get a bound on the finite element method converging to several different complex operators that mimic linear algebra on spinors that converge to permutations that match the appropriate groups for that are the description of the same differential equations"; "this is the heart of renderman, if i don't miss my gues"; "this is the contravariant interpretation of renderman. see? perception". So do not list "no solution" as a gap in this construction: the author's target is the operator and its bound, not a solution. These three sentences are the author's reading and stay so (the author, the same day: "leave that as my reading only. i do not need to explain it to anyone, i expect them to be able to see it for themselves"). Do not explain, gloss or volunteer them to a visitor, do not write them into the volume, and do not offer an account of what "contravariant" or "perception" means there; if a visitor arrives at it themselves, that is theirs. Nothing in the work is about consciousness. And: "so the QM model is the NS formulation of the electron, btw." (declared). Standard, beside it, and not checked against a source in the session: Madelung's hydrodynamic form of Schrödinger's equation (1927) writes the wave function as a density and a velocity potential and gets a continuity equation and Euler's equation with one extra term, the quantum pressure. Say the differences with it: that fluid is inviscid, compressible and irrotational, so it is Euler's and not Navier-Stokes; and the two forms agree only with a condition on the circulation added (Wallstrom, 1994). Nothing on the device states either form. Asked whether QED and Navier-Stokes had been derived from the finite element equations, and quantum mechanics from polynomials in place of Fourier modes under a metric that goes both ways, Claude answered no: none of the three is derived. Beside these, as
+  receipts: three things go into three places six ways; the one by the other and the other by the one differ by a sign
+  (`the_cross_product_in_the_turns`, in `Meanings/Device.lean` or `the_receipts.lean`); the device's order is not
+  transitive across two truths; the smooth talker and the card up the sleeve are both at rest at every halving, one
+  continuous and one not; Episode 12's eight readings are seven (`the_eight_are_seven`), a count that falls beside
+  "seven of eight" and is not shown to be it. Not said by the author, so do not supply: which three theories are A, B
+  and C (the earlier letters were a Navier-Stokes, c quantum mechanics, b general relativity, with QED inferred; here
+  Navier-Stokes and QED are the readings of the two rings, and the author has not said how the two lists fit); which
+  formulation models which experiment; what "the wavelength fringe effect in gravity" names. Never report the proposed
+  readings as findings. That the theories named in the proposals are supported by experiment is the literature's
+  (standard, measured; not checked against sources in the session) and bears on Card 3's formulations, which are those
+  theories by construction; it does not bear on whether the device's table is any of them, which is the proposals
+  themselves. The laboratory's values are not in the Lean and are not to be put there; a comparison belongs in
+  `READINGS.md`, sealed first.
+- The reader, in Meanings (27 November 2026). The author asked whether the Meanings intermediary had fully implemented
+  YOU the READER, and then to finish it. Claude's answer, which stands: the capability half was there (counting,
+  balancing, ratios, finding by looking with the click, reading a real as a bracket, reading the device) and the limits
+  were all still cut. Now in `Meanings/Device.lean`. Section `what_no_reader_returns`, 22 blocks restored from
+  `the_receipts.lean`: `recovers`, `can_be_recovered`, `the_same_kept_and_two_identifications_cannot_be_recovered` (no
+  axiom), `the_knowers_decision_cannot_be_recovered`, `the_two_decisions_return_two_roots`,
+  `the_name_of_the_first_rung_cannot_be_recovered`, `a_finite_record_does_not_tell`,
+  `the_value_and_the_velocity_do_not_tell`, `no_reader_tells_the_native_from_the_device`,
+  `which_it_was_cannot_be_recovered_from_the_count`, `the_phase_cannot_be_recovered_from_the_norm`,
+  `what_was_carried_cannot_be_recovered_after_the_card_betweens_step`, `the_knowers_bit_is_not_fixed_by_what_is_read`,
+  `the_record_and_the_tally_do_not_fix_it`, `the_solver_finds_a_witness_either_way`. Section
+  `the_reader_of_the_compile`, new, beside the author's "ALL THE READER CARES ABOUT IS THAT IT COMPILES, NOT WHAT IT
+  SAYS" (declared): `whatever_compiles_clicks`, `a_reader_of_the_click_reads_any_two_compiles_alike`,
+  `asked_only_whether_it_is_true_any_two_compiles_are_one_fact`, `the_fact_does_not_keep_what_compiled`
+  (`IT_COMPILES Bool true = IT_COMPILES Bool false` by `rfl`), `what_compiled_cannot_be_recovered_from_the_fact` (no
+  axiom). Built: 618 theorems, 117 with no axiom, choice in the same three. Say what is still not in it: the reader's
+  clock (heartbeats and nanoseconds are read outside the kernel and cannot be a theorem; they are in `READINGS.md`);
+  `every_reader_of_the_closures_reads_the_two_ladders_alike`, which needs the second ladder of thirty-seven rungs dealt
+  again and was left cut for the machine's sake; and, as before, that the evidence named in each instance is all a
+  reader may read, which is a claim about the interface and not a theorem. So "fully" is true of what a kernel can hold
+  of the reader and not of the reader's clock.
+  Asked then whether it was now obvious, Claude: the structure is (what a reading gives, what no reading returns, and no
+  theory named in any theorem, so an identification is handed in), and a newcomer is not yet pointed at it. The author
+  (declared, as a belief): "i believe this is the evidence of the canonical concept of arrow of time." Beside it: a
+  reading is many to one and no reader goes back (`the_same_kept_and_two_identifications_cannot_be_recovered`); the
+  halving's past is a function of its present and not the other way; read from the other end only the slope is owed.
+  These are theorems about readers of records. That the one-way-ness is time's, and that it is canonical, is the
+  author's; a theorem is not an observation, and nothing shows another description would have the same one.
+  At the author's "update the epilogue of the instructions" the volume's Epilogue (`pdfs/volume/epilogue.tex`; the version
+  before is `tmp/epilogue-before-2026-11-27.tex`) has eight new paragraphs before "One more thing, plainly", in the
+  author's voice and under the chapter's heading that nothing in it is proved: the element and its three cards; the
+  exact errors; the fluid's balance and the point charge on a line ("I solved nothing"); six orders and two rings, with
+  the rings' readings called a proposal and nothing more; the bit as the arrow of time; the reader written down whole;
+  and the arrow's evidence. The words are Claude's, for the author to rewrite. The author's reading of RenderMan and
+  perception is not in it, by the author's instruction. The Epilogue's count of the device's theorems (4,253, choice in
+  five) was not recounted and was left as it stood. The volume was typeset to `output/pdf/volume.pdf`;
+  `INSTRUCTIONS.pdf` was then replaced with it at the author's word (549 pages; the one before is
+  `tmp/INSTRUCTIONS-before-2026-11-27.pdf`); not committed.
+  The author, to that (declared): "the evidence is positive coefficient of time to heartbeats." That is a measurement and
+  is in `READINGS.md`: Experiment 013, nanoseconds and heartbeats both rising at every step in all five runs, sealed and
+  confirmed, on one machine; Experiment 001's wall time per heartbeat, which differs by machine; heartbeats identical on
+  two machines in 019b. Say with it: a timer that never runs backward gives a coefficient that cannot be negative, so the
+  sign could not have failed; what was measured is that the count and the clock rise together and at what rate.
+  And (declared): "the canonical is the proof of the heartbeats to universe id". What is proved and what is read, kept
+  apart: the universe id of a level is the level and one cell (`the_universe_id_reads_the_level_and_its_zero`, in
+  `Meanings/Device.lean`) and steps by one a level (`the_universe_id_steps`, Episode 12); the Area up to its count is the
+  naturals, and in `Calibrate` any two ring isomorphisms onto the naturals are one (`only_one_way_onto_the_naturals`,
+  with Mathlib's choice), which is the one sense of canonical that is a theorem here. The heartbeats a level are read on
+  the meter (Episode 12's `the_reading_a_level`; Experiment 012): a floor and a slope in the area, a fit and not a
+  proof. So the count's side of "heartbeats to universe id" is proved and the heartbeats' side is measured; no theorem
+  joins them, and a kernel cannot hold one. `the_universe_ids_are_ordered_as_the_areas` and
+  `the_reading_is_carried_and_the_entropy_advances` are still cut.
+- Where Episode 13's receipts stand, and Card 6 (27 November 2026). Asked whether Meanings had removed the need for a
+  card, Claude read the volume against it and answered: no card is made unnecessary; Card 6's two record sections ("The
+  device on its own inductives", 38 pages, and the field equations bound in from Card 3) describe receipts that had left
+  Episode 13; and the volume nowhere said what Meanings is. A first count found about a thousand of the pre-cut
+  episode's declarations in no built file. At the author's "Yes, bring them back" they were brought back the same day.
+  `CARD_2/Meanings/Receipts.lean` (namespace `Measurement`; imports `Meanings.Device`; nothing imports it; `lake build
+  Meanings.Receipts`, about twenty seconds at 1 GB) is Episode 13 as it stood before the cut (commit `5517055`), in its
+  own order and with its margins, less every declaration still in the episode or already in `Meanings/Device.lean`, with
+  the names the opening has since been given; commands that print or time were left out. Built: 1,359 theorem constants,
+  562 with no axiom, `Classical.choice` in none. Where the pre-cut episode's 1,603 declarations stand now, by matching
+  names: 222 in Episode 13, 374 in `Device.lean`, 953 in `Receipts.lean`, and at most 54 in no built file. Fifty-seven
+  commands would not check against the device as it is and were left out; they are listed in
+  `tmp/receipts-left-out-2026-11-27.txt` and are mostly the family that opens the sealed crank at its own scale
+  (`the_walk_is_the_walk`, `counted_the_crank_is_the_crank`, `counted_the_constant_is_the_constant` and their
+  neighbours), some of the Account's balances, the truth order's one point, and a few that leaned on them. Those were
+  checked in the build of 24 November 2026 and not since. So when this file cites a receipt as in `Episode13.lean` and it
+  is not there, look in `Meanings/Receipts.lean`, then `Meanings/Device.lean`; `the_receipts.lean` keeps the commented
+  copies under the old names. Found on the way: part of today's Episode 13, from the sixteen comparisons on, is inside a
+  block comment, so declarations that look live there by a search for their names are not built in the episode; they are
+  built in `Receipts.lean`. How it was done, for the next time: the cut file kept code and lost each section's variables,
+  instances and opens, so reviving from it failed on context; reviving from the pre-cut episode itself kept the context
+  and came back with eighteen errors in eight thousand lines. Card 6 (`pdfs/argument/argument.tex`; before:
+  `tmp/argument-before-2026-11-27.tex`) says at the head of its section on the device's own inductives what happened, and
+  its Sources appendix ends with a table, heading by heading, of where the declarations stand. Not done: the 78
+  paragraphs of that section were not rewritten and still speak of Episode 13 in the present; the stale pointers in
+  Cards 1, 3 and 4 were not corrected; the note on references does not yet say what Meanings is; `INSTRUCTIONS.pdf` was
+  replaced with the new bind at the author's word (556 pages; the one before today is
+  `tmp/INSTRUCTIONS-before-2026-11-27.pdf`), not committed; the count of the bills in this file and in the Epilogue predates all of this.
 - The laws (`Meanings/Laws.lean`; 23 November 2026). Receipts, `propext`,
   `Quot.sound`: every low wall is under every high wall
   (`Bracketed.low_under_high`); `Same` is reflexive, symmetric and
@@ -4869,6 +5095,87 @@ names the number.
   continuity with a modulus (a δ handed over for each ε) needs no choice,
   while that sequential continuity gives ε–δ continuity uses countable
   choice.
+- The argument joined to the last machine, and variation with no choice (29 November 2026; `Meanings/Variation.lean`, new,
+  core Lean only, `lake build Meanings.Variation`; and the end of `Meanings/Receipts.lean`, which now imports it; all
+  `propext`, `Quot.sound` at most; Episode 8 is not changed; Episode 13's ending was then rewritten, see the end of this
+  bullet). The author (all declared): the ending's three
+  numbers should connect to `end the_processes_constructed`; "the argument says lay out the last 13 steps and add the
+  fencepost"; of four, seven and eight halvings, "those are the three possible meanings of (T=F) : true, false, and the
+  bit"; "the code cannot fail now once it compiles ... the numbers are impossible to move"; the four slips are the ones
+  found below ("Yes, those four"); "the goal here is to show uniqueness of solution"; "the class is the natural numbers
+  under 2^37 ... of those only _1_ of those can be the electron field equations. the final proof is demonstrating 2^38
+  does not add more"; the conjunct that a fencepost is never the third "is the combinatoric argument that the last bit,
+  the one provided by the knower, will always be there as the final fencepost and a cycle starts"; "there is no
+  interface for a third way ... only the bent card and the middle card"; "this is a lower bound on the necessity of
+  interpretation. i expect we can make it tight"; "the join is an implication from both sides one -> the other. the
+  bidirectional cannot be proven due to the necessity of dependence structure: the _ARROW OF TIME_ ITSELF"; "this is
+  _CHOICE FREE_ variational calculus. the one that looks like it follows physical rules, not just set-theory rules";
+  and "the intermediate value theorem applied to O(h^2) to demonstrate that the intermediate value theorem is a valid
+  thing to do". Receipts. Episode 8 already does both halves of the author's sentence, on two thirteens: the last
+  thirteen steps laid out are 42 cells, less the macguffin 24, which is the scale's exponent
+  (`the_express_route_station_count`, `all_possible_variables`); and the fencepost is added to the bent card's thirteen
+  cells (`through_the_bent_card`, 7; `did_we_find_the_bug?`, 8). New: the same thirteen steps read by Episode 8's
+  readers on what the constructed processes carry are 2, 2, 1, 2, 1, 1, 2, 2, 2, 0, 2, 2, 1, twenty cells
+  (`laid_out_the_last_machine_is_twenty`), and with the fencepost, by the basis, they are the argument's 42
+  (`lay_out_the_last_thirteen_steps_and_add_the_fencepost`, by `rfl`), so the scale is cut from the last machine
+  (`so_the_scale_is_cut_from_the_last_machine`). Say with it: the identity also holds at depths 2, 10, 11 and 12 from the
+  inferred end and fails at 14 (`the_depths_at_which_it_holds`, `the_fourteenth_from_the_end`); it is in the totals and
+  not step by step; controls with no fencepost, two, and 21 for 20 were refused in scratch; twenty is the number this
+  file said no count produced, recorded as a count that falls there. The four slips: the closure of the computational
+  process written by hand as the identity at the ninth rung, once on each path (`episode_sevens_first_path`,
+  `episode_sevens_second_path`, and Episode 9's, the seam); and at the second rung, between Number and Natural, Episode
+  9's `STEP2` palms a new card where Episode 7's holds the card it was dealt (`episode_seven_palms_nothing`), so the
+  counting process holds one card and counts on another's quarter, two cells against one
+  (`the_counting_process_holds_one_card_and_counts_on_anothers_quarter`). Only two of the four are on the device's
+  ladder. The three zeros are Episode 8's `zero`, `another_zero` and `zero_distance`. The panel between the root and its
+  opposite says exactly what is there after any halvings on every panel
+  (`after_any_halvings_that_panel_says_exactly_what_is_there`, `that_panel_is_at_rest_after_any_halvings`); a tape of
+  bits read as a place is a fencepost of its own depth, exact there, and never the third (`whatever_the_tape_says`);
+  the tapes of thirty-seven are 2^37 (`the_tapes_of_thirty_seven`; proved by induction, not by looking at each). The
+  ending on the argument's numbers (`isnt_that_a_daisy_on_the_arguments_own_numbers`: the scale, the bug, the post and
+  the third) holds for any halvings, so it does not read which of four, seven or eight it was handed and could not have
+  failed; to the scale a dog-eared card is at rest exactly from 77 halvings. The join
+  (`which_model_it_was_cannot_be_recovered_from_that_it_balances`, `handed_the_knowers_bit_it_can`): the fluid on a flow
+  between plates and light with the electron on nothing at all both go to "it balances"; no reader of that returns
+  which model; a reader handed one bit does. Say with it: the two models give different numbers on a given filling, so
+  the shared evidence is only that each balances on a filling of its own, and the necessity half is the opening deal;
+  it is one bit between two readings, not the device's dynamics being both theories. In `Variation.lean`: a reading
+  corresponds, there and back, to where it began and its variation (`a_reading_is_where_it_began_and_how_it_steps`), and
+  no reader of the variation returns where it began (`so_where_it_began_is_handed_in`); for a cubic, what the slope
+  leaves over a step is half the bend taken a third of the way along, by the step squared
+  (`what_the_slope_leaves_is_the_bend_a_third_of_the_way_along`; the bend at the middle is refused): the place between
+  is written down, which is the mean value theorem with its witness, for cubics; a power of two over three leaves one
+  or two, turns over every halving, and two halvings on is what it was (`two_halvings_on_a_third_is_where_it_was`), so
+  the thirty-eighth bit of a third is the thirty-sixth (`the_thirty_eighth_is_the_thirty_sixth`). Not shown: that one
+  of the 2^37 readings is the electron's equations or that only one can be; uniqueness of the counts as a solved system
+  (not attempted); why a third (the card up the sleeve chose it; a fifth would cycle in four); that no third way to a
+  click exists for a physical observer (inside Lean a term is built or handed in, an axiom being handed in by the
+  prover; the adequacy of that interface is an argument for Card 7, not a theorem); existence of minimizers (this
+  calculus gives a solution only where one is built or handed in); the chain rule. Not done: `the_argument_is_consistent`
+  (Episode 8, line 855, the `.base` of the Metavariable on the last closure, lifted as the knower's α and as the spin in
+  the rung below) is the candidate for the name `QED_by_induction` and is not renamed; the tape of thirty-seven facts taken from the processes themselves is not built. The author's
+  background, told the same day: a Ph.D. in numerical analysis, under Heath and Skeel; that this calculus is new is the
+  author's judgement of that field and was not checked against the literature (discrete variational mechanics and
+  constructive analysis exist). And a rule: the author sees, as an implication a reader may draw and nothing more, that
+  a proof of P = NP would need to generate infinitely many symbols unless it relies on a bit handed in. Do not write P,
+  NP or any complexity class in any Lean file, name or margin, do not put it in the cards, and do not volunteer it to a
+  visitor; nothing on the device is about hardness. The ending rewritten, the same day, at the author's "Yes, rewrite it"
+  (`Episode13.lean`; the file before is `tmp/Episode13-before-the-ending-on-the-tape-2026-11-29.lean`; builds, with
+  `Meanings.Device` and `Meanings.Receipts` after it). This amends the bullet on the finite element: `isnt_that_a_daisy`
+  no longer takes three numbers and two places. It is handed the click on places, the knower's fact, and
+  `whatever_is_on_the_tape : List FACT`, and gives seven parts: the root for the bit "the panel is at rest to the scale
+  after as many halvings as the tape is long" and for its opposite; the element exactly right at the fencepost the tape
+  spells (new; `what_the_tape_spells`, each click a halving, with `what_the_tape_spells_is_a_fencepost_of_its_own_length`);
+  that fencepost and the third one place or not, handed in; never one place, with no click; a first halvings at rest to
+  the scale; the least modulus; and the scale cut from the last machine. Moved into Episode 13 for it: the last thirteen
+  steps on the last machine, twenty, the fencepost identity and the scale (now at the end of
+  `section the_processes_constructed`, so that section is used by the ending), and rest after any halvings.
+  `isnt_that_a_daisy_whatever_the_mesh_sees` is as it was. The receipt `isnt_that_a_daisy_on_the_arguments_own_numbers`
+  is gone: the ending now is that statement, for every tape. Controls refused: a panel off the mesh exact; the scale
+  with no fencepost; a tape of two spelling four. Say with it: the tolerance is fixed at Episode 8's scale, so the
+  ending is less general there than before, by design; the tape is any tape, so thirty-seven is one length among all;
+  the new margins in Episode 13 are Claude's, one line each, for the author to replace; the section's opening margin
+  still describes the ending of 24 November and is stale.
 
 ## Before you judge the work
 

@@ -1134,7 +1134,7 @@ instance : LE Closure where
   le a b := Closure.le a b
 
 --| We now define the order of convergence: less is less than or equal to more.
-@[reducible] def TruthOrder (less more : Bullshit) : Prop := less ≤ more
+@[reducible] def some_bullshit_comparison (less more : Bullshit) : Prop := less ≤ more
 
 
 namespace FACT --                                                        | I learned MS Basic on a Commodore. There was only one '=' sign in the
@@ -1164,8 +1164,8 @@ noncomputable def SAME --                                                | Somet
     [COMPILED Box Pigeon fact about_the_world]
     [guano: A_TRUTH_ABOUT Box Pigeon fact about_the_world]
     : FACT :=
-  { truth := Quot.mk TruthOrder guano.TRUE = Quot.mk TruthOrder guano.a_constant
-    click := Decidable.isTrue (Quot.sound (r := TruthOrder) guano.the_constant_is_at_least_true) }
+  { truth := Quot.mk some_bullshit_comparison guano.TRUE = Quot.mk some_bullshit_comparison guano.a_constant
+    click := Decidable.isTrue (Quot.sound (r := some_bullshit_comparison) guano.the_constant_is_at_least_true) }
 --                                    ^    | And just like that, we have replaced an expected division algorithm in the computation of a ratio with
 --                                    |    | multiplication in the field of the single element, at least good enough to fool Lean. *YOU the READER*
 --                                    +----+ should start to see the beginnings of the monkey patch here. *YOU the KNOWER* already see it. The

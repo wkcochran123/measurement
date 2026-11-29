@@ -20,7 +20,7 @@ namespace Measurement
 section what_the_bottom_is_built_from
 open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
 
 --| THE SEVEN AND THE NINE.  The sequence is a fact, the origin, and an end.  The accumulation is a fact, that sequence, and an
 --| end.  So five, seven, nine is one wrapper put on three times: one in front and one behind.
@@ -36,7 +36,7 @@ end what_the_bottom_is_built_from
 section episode_eights_census_against_the_machine
 open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
 
 --| EPISODE 8'S CENSUS.  One atom of each kind, read by that kind's reader.  Thirty-four kinds are set down here; a metavariable
 --| and an abstraction are left out, the one for its universe and the other because the machine carries it only as a function.
@@ -106,7 +106,7 @@ end episode_eights_census_against_the_machine
 section all_the_way_down
 open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
 
 --| READ ALL THE WAY DOWN.  What the processes carry, a kind at a time, in facts.  Two kinds are not here: a computation and a
 --| closure ran out of depth when read this way.
@@ -199,7 +199,7 @@ theorem what_the_linear_step_leaves_is_the_alternating_clocks_reading (y h : Acc
     the_same (the_residual_on_the_account (y + h)) (holding the_coefficient * (h * h))
       ∧ the_same (the_knowers_interpretation true false true + the_knowers_interpretation false true false)
           (holding the_coefficient) :=
-  ⟨the_step_leaves_the_bent_card_by_the_step_squared y h the_slope_takes_the_residual_away,
+  ⟨make_sure_you_can_still_draw_triangles y h the_slope_takes_the_residual_away,
    the_alternating_clock_reads_the_bent_card_and_the_still_clock_reads_nothing.1⟩
 
 end the_knowers_clock
