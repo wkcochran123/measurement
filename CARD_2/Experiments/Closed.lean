@@ -14,6 +14,7 @@ processes carry, read by the same readers.  The same things read all the way dow
 and bit on the last machine.  Nothing here says what any count means.
 -/
 import Experiments.Bottom
+import Meanings.Receipts
 
 namespace Measurement
 
@@ -171,34 +172,34 @@ theorem every_fact_in_the_zero_the_one_and_the_bit_clicks :
 end zero_one_and_the_bit
 
 section the_knowers_clock
-open the_table the_table.Account readers_experience
+open the_table the_table.an_interpretation readers_experience
 
 --| THE KNOWER'S CLOCK, TWO READINGS.  Episode 13 has the knower's interpretation on three coins in a row.  The alternating
 --| clock, set beside its complement, is the bent card.  The still clock, set beside its complement, is nothing.  And both
 --| clocks print one number.  The author's, 21 November 2026 (declared, as a belief): one of the two readings is the zero of
 --| the physical model and the other is the second strength, and which is which is the last use of the knower's bit.
 theorem the_knowers_clock_reads_the_bent_card_and_nothing_and_prints_one_number :
-    the_same (the_knowers_interpretation true false true + the_knowers_interpretation false true false) (holding the_coefficient)
-      ∧ the_same (the_knowers_interpretation true true true + the_knowers_interpretation false false false) nothing_held
+    by_propositional_extension (the_knowers_interpretation true false true + the_knowers_interpretation false true false) (assume an_exclusive_choice)
+      ∧ by_propositional_extension (the_knowers_interpretation true true true + the_knowers_interpretation false false false) QED_by_RFL
       ∧ the_knowers_pair true = the_knowers_pair false :=
   ⟨the_alternating_clock_reads_the_bent_card_and_the_still_clock_reads_nothing.1,
    the_alternating_clock_reads_the_bent_card_and_the_still_clock_reads_nothing.2, both_clocks_print_one_number⟩
 
 --| In whole numbers: five owed and eighteen held are thirteen; eighteen owed and eighteen held are nothing.
 theorem the_two_readings_counted :
-    balance (the_knowers_interpretation true false true) + balance (the_knowers_interpretation false true false) = 13
-      ∧ balance (the_knowers_interpretation true true true) + balance (the_knowers_interpretation false false false) = 0 := by
+    quotient_soundness (the_knowers_interpretation true false true) + quotient_soundness (the_knowers_interpretation false true false) = 13
+      ∧ quotient_soundness (the_knowers_interpretation true true true) + quotient_soundness (the_knowers_interpretation false false false) = 0 := by
   obtain ⟨a, b, c, d⟩ := the_knowers_interpretation_of_the_clocks
   rw [a, b, c, d]; exact ⟨rfl, rfl⟩
 
 --| THE SAME BENT CARD IS WHAT THE LINEAR STEP LEAVES.  Take the step that the slope says takes the residual away.  What is
 --| left is the bent card by the step squared, with nothing past it.  The bent card there and the bent card the alternating
 --| clock reads are one Area.
-theorem what_the_linear_step_leaves_is_the_alternating_clocks_reading (y h : Account)
-    (the_slope_takes_the_residual_away : the_same (the_slope_on_the_account y * h + the_residual_on_the_account y) nothing_held) :
-    the_same (the_residual_on_the_account (y + h)) (holding the_coefficient * (h * h))
-      ∧ the_same (the_knowers_interpretation true false true + the_knowers_interpretation false true false)
-          (holding the_coefficient) :=
+theorem what_the_linear_step_leaves_is_the_alternating_clocks_reading (y h : an_interpretation)
+    (the_slope_takes_the_residual_away : by_propositional_extension (the_inverse_slope_intercept_formulation y * h + some_arbitrary_implication_of y) QED_by_RFL) :
+    by_propositional_extension (some_arbitrary_implication_of (y + h)) (assume an_exclusive_choice * (h * h))
+      ∧ by_propositional_extension (the_knowers_interpretation true false true + the_knowers_interpretation false true false)
+          (assume an_exclusive_choice) :=
   ⟨make_sure_you_can_still_draw_triangles y h the_slope_takes_the_residual_away,
    the_alternating_clock_reads_the_bent_card_and_the_still_clock_reads_nothing.1⟩
 

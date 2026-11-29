@@ -10,6 +10,7 @@ and an execute arm; the thirty-six comparisons of a pair of arms with a pair of 
 pages.  The first three are joined here.  The fourth is not: no line of this file sends a page to a pair of pairs.
 -/
 import Measurement.Episode13
+import Meanings.Receipts
 
 namespace Measurement
 open readers_experience the_table

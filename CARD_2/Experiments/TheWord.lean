@@ -10,6 +10,7 @@ based on the thirty-six bit construction, then the twenty-eight, then the nine, 
 by two; the knower provides the mapping through the daisy; and if it compiles, that is the test (declared).
 -/
 import Measurement.Episode13
+import Meanings.Receipts
 
 namespace Measurement
 open readers_experience the_table
@@ -33,10 +34,10 @@ def the_nine (daisy : Bool) : Area :=
 theorem the_nine_is_nine_either_way : ∀ daisy : Bool, compute_the_length_of (the_nine daisy) = 9 := by decide
 
 --| THE THIRTY-SIX.  The device's own trace, on the Area: the reading for each of the memory.
-theorem the_trace_is_thirty_six : compute_the_length_of the_table.the_trace = 36 := by decide
+theorem the_trace_is_thirty_six : compute_the_length_of the_bend_in_the_card = 36 := by decide
 
 --| THE TWENTY-EIGHT.  The thirty-six with the eight taken away: the projection.
-def the_twenty_eight : Area := the_table.the_trace - two_by_four
+def the_twenty_eight : Area := the_bend_in_the_card - two_by_four
 
 theorem the_twenty_eight_is_twenty_eight : compute_the_length_of the_twenty_eight = 28 := by decide
 
@@ -52,9 +53,9 @@ theorem the_word_fits_the_projection_whatever_the_knower_says :
 --| COMPILE AND EXECUTE.  Read the word out as a tape and write the tape as an abstraction: a compile for every fact and
 --| then an execute for every fact.  What execute counts is what compile built, whatever the knower's four bits.
 theorem compiled_and_executed_the_word_is_one_count (a c b the_fourth : Bool) :
-    compute_the_so_called_area_of (the_marks (the_word a c b the_fourth).riemann_integrate)
-      = compute_the_length_of (count_up (the_marks (the_word a c b the_fourth).riemann_integrate)) :=
-  execute_counts_what_compile_built _
+    compute_the_so_called_length_of (the_marks (the_word a c b the_fourth).riemann_integrate)
+      = compute_the_length_of (count_the_symbols (the_marks (the_word a c b the_fourth).riemann_integrate)) :=
+  the_number_of_interpretable_symbols_is_the_number_of_marks _
 
 --| WHAT IT SAYS.  The count does not see the knower's bits.  The word does hold them: read by its clicks, the four cells
 --| the knower supplied click as the knower said.  Two words with different bits are the same in count and not in clicks.

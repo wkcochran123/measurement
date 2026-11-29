@@ -19,14 +19,14 @@ elab "ekg_meets " t:term : command => do
   logInfo m!"met: {beat} heartbeats against a blank of {blank}"
 
 --| The Area up to its count is the naturals, as a ring.
-def the_area_as_the_naturals : CountedAsNat.ReadAsNat Area ≃+* ℕ := countedRingEquiv
---| The Account up to its balance is the integers, as a ring.
-def the_account_as_the_integers : BalancedAsInt.ReadAsInt Account ≃+* ℤ := balancedRingEquiv
+def the_area_as_the_naturals : looks_like_ℕ_to_lean.ReadAsNat Area ≃+* ℕ := countedRingEquiv
+--| The an_interpretation up to its balance is the integers, as a ring.
+def the_account_as_the_integers : looks_like_ℤ_to_lean.ReadAsInt an_interpretation ≃+* ℤ := balancedRingEquiv
 --| Two Accounts up to their crossing are the rationals, as a ring.  This one bills choice.
-def two_accounts_as_the_ratios : BalancedAsInt.ReadAsRat Account ≃+* Rat := ratioedRingEquiv
+def two_accounts_as_the_ratios : looks_like_ℤ_to_lean.ReadAsRat an_interpretation ≃+* Rat := ratioedRingEquiv
 
-ekg_meets (countedRingEquiv : CountedAsNat.ReadAsNat Area ≃+* ℕ)
-ekg_meets (balancedRingEquiv : BalancedAsInt.ReadAsInt Account ≃+* ℤ)
-ekg_meets (ratioedRingEquiv : BalancedAsInt.ReadAsRat Account ≃+* Rat)
+ekg_meets (countedRingEquiv : looks_like_ℕ_to_lean.ReadAsNat Area ≃+* ℕ)
+ekg_meets (balancedRingEquiv : looks_like_ℤ_to_lean.ReadAsInt an_interpretation ≃+* ℤ)
+ekg_meets (ratioedRingEquiv : looks_like_ℤ_to_lean.ReadAsRat an_interpretation ≃+* Rat)
 
 end Calibrate

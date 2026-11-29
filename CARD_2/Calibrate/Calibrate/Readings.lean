@@ -15,42 +15,42 @@ open Meanings
 universe u
 
 section counted
-variable {α : Type u} [Add α] [Mul α] [Sub α] [LT α] [CountedAsNat α]
+variable {α : Type u} [Add α] [Mul α] [Sub α] [LT α] [looks_like_ℕ_to_lean α]
 
 --| Counted as the naturals, read as Mathlib's: the reading up to the count is the naturals, as a ring.
-def countedRingEquiv : CountedAsNat.ReadAsNat α ≃+* ℕ where
-  toFun     := CountedAsNat.correspondence.there
-  invFun    := CountedAsNat.correspondence.back
-  left_inv  := CountedAsNat.correspondence.there_then_back
-  right_inv := CountedAsNat.correspondence.back_then_there
-  map_mul'  := CountedAsNat.there_multiplies
-  map_add'  := CountedAsNat.there_adds
+def countedRingEquiv : looks_like_ℕ_to_lean.ReadAsNat α ≃+* ℕ where
+  toFun     := looks_like_ℕ_to_lean.correspondence.there
+  invFun    := looks_like_ℕ_to_lean.correspondence.back
+  left_inv  := looks_like_ℕ_to_lean.correspondence.there_then_back
+  right_inv := looks_like_ℕ_to_lean.correspondence.back_then_there
+  map_mul'  := looks_like_ℕ_to_lean.there_multiplies
+  map_add'  := looks_like_ℕ_to_lean.there_adds
 
 --| And the order goes across: less is less.
-theorem counted_less (x y : CountedAsNat.ReadAsNat α) : x < y ↔ countedRingEquiv x < countedRingEquiv y :=
-  CountedAsNat.there_less x y
+theorem counted_less (x y : looks_like_ℕ_to_lean.ReadAsNat α) : x < y ↔ countedRingEquiv x < countedRingEquiv y :=
+  looks_like_ℕ_to_lean.there_less x y
 end counted
 
 section balanced
-variable {α : Type u} [Add α] [Neg α] [Sub α] [Mul α] [BalancedAsInt α]
+variable {α : Type u} [Add α] [Neg α] [Sub α] [Mul α] [looks_like_ℤ_to_lean α]
 
 --| Balanced as the integers, read as Mathlib's.
-def balancedRingEquiv : BalancedAsInt.ReadAsInt α ≃+* ℤ where
-  toFun     := BalancedAsInt.correspondence.there
-  invFun    := BalancedAsInt.correspondence.back
-  left_inv  := BalancedAsInt.correspondence.there_then_back
-  right_inv := BalancedAsInt.correspondence.back_then_there
-  map_mul'  := BalancedAsInt.there_multiplies
-  map_add'  := BalancedAsInt.there_adds
+def balancedRingEquiv : looks_like_ℤ_to_lean.ReadAsInt α ≃+* ℤ where
+  toFun     := looks_like_ℤ_to_lean.correspondence.there
+  invFun    := looks_like_ℤ_to_lean.correspondence.back
+  left_inv  := looks_like_ℤ_to_lean.correspondence.there_then_back
+  right_inv := looks_like_ℤ_to_lean.correspondence.back_then_there
+  map_mul'  := looks_like_ℤ_to_lean.there_multiplies
+  map_add'  := looks_like_ℤ_to_lean.there_adds
 
 --| Ratioed as the rationals, read as Mathlib's.  This one bills choice: Lean's rationals bring it.
-def ratioedRingEquiv : BalancedAsInt.ReadAsRat α ≃+* Rat where
-  toFun     := BalancedAsInt.ratioCorrespondence.there
-  invFun    := BalancedAsInt.ratioCorrespondence.back
-  left_inv  := BalancedAsInt.ratioCorrespondence.there_then_back
-  right_inv := BalancedAsInt.ratioCorrespondence.back_then_there
-  map_mul'  := BalancedAsInt.there_multiplies_ratios
-  map_add'  := BalancedAsInt.there_adds_ratios
+def ratioedRingEquiv : looks_like_ℤ_to_lean.ReadAsRat α ≃+* Rat where
+  toFun     := looks_like_ℤ_to_lean.ratioCorrespondence.there
+  invFun    := looks_like_ℤ_to_lean.ratioCorrespondence.back
+  left_inv  := looks_like_ℤ_to_lean.ratioCorrespondence.there_then_back
+  right_inv := looks_like_ℤ_to_lean.ratioCorrespondence.back_then_there
+  map_mul'  := looks_like_ℤ_to_lean.there_multiplies_ratios
+  map_add'  := looks_like_ℤ_to_lean.there_adds_ratios
 end balanced
 
 end Calibrate

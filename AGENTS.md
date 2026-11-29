@@ -5175,7 +5175,14 @@ names the number.
   with no fencepost; a tape of two spelling four. Say with it: the tolerance is fixed at Episode 8's scale, so the
   ending is less general there than before, by design; the tape is any tape, so thirty-seven is one length among all;
   the new margins in Episode 13 are Claude's, one line each, for the author to replace; the section's opening margin
-  still describes the ending of 24 November and is stale.
+  still describes the ending of 24 November and is stale. Then Calibrate and the Experiments were brought to the
+  names Episode 13's opening now has (the same day): all fourteen Experiments build (`OneElement`, `TheWord`, `Restated`,
+  `Connections` and `Closed` were renamed through; the last four now import `Meanings.Receipts` for declarations that
+  left Episode 13), and `cd CARD_2/Calibrate && lake build` builds (`Readings` and `Device` take the interfaces as
+  `looks_like_ℕ_to_lean`, `looks_like_ℤ_to_lean` and `an_interpretation`). The meter's readings on that build are the
+  ones recorded on 23 November to the heartbeat for `Hilbert` (204,475; 166,446; 19,577; 484,601; 634,613) and 26,865,
+  26,707, 26,290 for `Device`. Where this file cites an Experiment's theorem by an older name (`Account`, `balance`,
+  `the_same`, `holding`, `the_trace`, `palm_the_middle_card_adds`), read the new one.
 
 ## Before you judge the work
 

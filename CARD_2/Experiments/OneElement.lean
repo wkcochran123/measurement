@@ -26,21 +26,21 @@ def collected (tape : List FACT) : Area := the_number_of_marks tape
 def added_to (element : Area) (tape : List FACT) : Area := more_power_baby! element (the_number_of_marks tape)
 
 theorem collected_is_the_length (tape : List FACT) : compute_the_length_of (collected tape) = tape.length :=
-  the_number_of_marks_the_tapes_length tape
+  even_though_the_computation_can_have_another_interpretation tape
 
 theorem added_to_is_the_element_raised_to_the_length (element : Area) (tape : List FACT) :
     compute_the_length_of (added_to element tape) = compute_the_length_of element ^ tape.length := by
-  rw [added_to, raised_raises, the_number_of_marks_the_tapes_length]
+  rw [added_to, the_trick_to_exponentiation, even_though_the_computation_can_have_another_interpretation]
 
 --| ONE TAPE AFTER ANOTHER.  Collected, the two are beside each other: addition.  Added to the element, the two are each for
 --| each: multiplication.  The same thing done to the tape, and two things done to the count.
 theorem collected_one_tape_after_another_is_beside (this that : List FACT) :
     compute_the_length_of (collected (this ++ that)) = compute_the_length_of (collected this + collected that) := by
-  rw [palm_the_middle_card_adds, collected_is_the_length, collected_is_the_length, collected_is_the_length, List.length_append]
+  rw [the_trick_to_addition, collected_is_the_length, collected_is_the_length, collected_is_the_length, List.length_append]
 
 theorem added_one_tape_after_another_is_each_for_each (element : Area) (this that : List FACT) :
     compute_the_length_of (added_to element (this ++ that)) = compute_the_length_of (added_to element this * added_to element that) := by
-  rw [false_shuffle_multiplies, added_to_is_the_element_raised_to_the_length,
+  rw [the_trick_to_multiplication, added_to_is_the_element_raised_to_the_length,
     added_to_is_the_element_raised_to_the_length, added_to_is_the_element_raised_to_the_length, List.length_append, Nat.pow_add]
 
 --| COLLECTING REACHES MULTIPLICATION THROUGH ADDITION.  The one tape, once for every mark of the other, one after another.
@@ -56,7 +56,7 @@ theorem once_for_every_mark_is_as_long_as_the_one_by_the_other (marks tape : Lis
 
 theorem collected_once_for_every_mark_is_each_for_each (marks tape : List FACT) :
     compute_the_length_of (collected (once_for_every_mark marks tape)) = compute_the_length_of (collected marks * collected tape) := by
-  rw [false_shuffle_multiplies, collected_is_the_length, collected_is_the_length, collected_is_the_length,
+  rw [the_trick_to_multiplication, collected_is_the_length, collected_is_the_length, collected_is_the_length,
     once_for_every_mark_is_as_long_as_the_one_by_the_other]
 
 --| AND THE OTHER ROUTE MEETS IT THERE.  Added to the element, and what came of it added to again, is the element added to
@@ -109,7 +109,7 @@ theorem added_is_the_element_less_one_by_the_collected_and_one_more
   | nil => rw [added_to_is_the_element_raised_to_the_length]; simp only [collected_as_the_element_counts]; rfl
   | cons mark rest ih =>
     rw [one_more_mark_is_the_element_once_more, the_element]
-    simp only [collected_as_the_element_counts, palm_the_middle_card_adds]
+    simp only [collected_as_the_element_counts, the_trick_to_addition]
     generalize compute_the_length_of (added_to element rest) = added at ih ⊢
     generalize compute_the_length_of (collected_as_the_element_counts element rest) = gathered at ih ⊢
     rw [Nat.mul_add, Nat.mul_one, Nat.mul_add, Nat.mul_comm added one_less]
@@ -124,7 +124,7 @@ theorem as_the_one_cell_counts_a_tape_is_its_marks (tape : List FACT) :
   induction tape with
   | nil => rfl
   | cons _ rest ih =>
-    simp only [collected_as_the_element_counts, palm_the_middle_card_adds, ih, List.length_cons,
+    simp only [collected_as_the_element_counts, the_trick_to_addition, ih, List.length_cons,
       added_to_the_one_cell_every_tape_is_one_cell ast₁ rfl]; omega
 
 --| And it is taken by nothing.  Over the one element the join reads: nothing, by the marks, and one.  The marks are there and
@@ -138,7 +138,7 @@ theorem over_the_one_element_the_marks_are_taken_by_nothing (tape : List FACT) :
 --| are one.  With two cells and three marks they are not.
 theorem with_one_mark_the_two_routes_are_one (element : Area) (mark : FACT) :
     compute_the_length_of (added_to element [mark]) = compute_the_length_of (element * collected [mark]) := by
-  rw [false_shuffle_multiplies, added_to_is_the_element_raised_to_the_length, collected_is_the_length]
+  rw [the_trick_to_multiplication, added_to_is_the_element_raised_to_the_length, collected_is_the_length]
   simp only [List.length_cons, List.length_nil, Nat.pow_succ, Nat.pow_zero, Nat.one_mul, Nat.mul_one, Nat.zero_add]
 
 def two_cells : Area := ast₁ + ast₁
@@ -147,7 +147,7 @@ theorem at_two_and_two_the_routes_are_one_and_at_two_and_three_they_are_not :
     compute_the_length_of (added_to two_cells [FACT.Truth, FACT.Truth]) = compute_the_length_of (two_cells * collected [FACT.Truth, FACT.Truth])
       ∧ compute_the_length_of (added_to two_cells [FACT.Truth, FACT.Truth, FACT.Truth])
           ≠ compute_the_length_of (two_cells * collected [FACT.Truth, FACT.Truth, FACT.Truth]) := by
-  rw [false_shuffle_multiplies, false_shuffle_multiplies, added_to_is_the_element_raised_to_the_length,
+  rw [the_trick_to_multiplication, the_trick_to_multiplication, added_to_is_the_element_raised_to_the_length,
     added_to_is_the_element_raised_to_the_length, collected_is_the_length, collected_is_the_length]
   exact ⟨rfl, by decide⟩
 
