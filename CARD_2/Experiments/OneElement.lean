@@ -22,8 +22,8 @@ open readers_experience the_table
 
 --| THE TWO ROUTES.  A tape of marks is handed in.  Collected: a cell for every mark.  Added to an element: the element each
 --| for each with itself, once for every mark.
-def collected (tape : List FACT) : Area := the_number_of_marks tape
-def added_to (element : Area) (tape : List FACT) : Area := more_power_baby! element (the_number_of_marks tape)
+def collected (tape : List FACT) : Area := the_length_of_the_argument tape
+def added_to (element : Area) (tape : List FACT) : Area := more_power_baby! element (the_length_of_the_argument tape)
 
 theorem collected_is_the_length (tape : List FACT) : compute_the_length_of (collected tape) = tape.length :=
   even_though_the_computation_can_have_another_interpretation tape

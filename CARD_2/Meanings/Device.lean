@@ -1360,10 +1360,10 @@ def the_turn_on_the_tape      : Area := marks_sufficient_for_understanding - the
 
 theorem the_different_squared_less_the_turn_squared_is_the_gap_squared :
     these_are_apparently_the_same (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape)
-            (the_number_of_marks the_basis.the_reading * the_number_of_marks the_basis.the_reading * the_hidden_state_of_things * marks_sufficient_for_understanding)
+            (the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading * the_hidden_state_of_things * marks_sufficient_for_understanding)
       ∧ these_are_apparently_the_same (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape)
             (the_trace_of_the_arms * the_trace_of_the_arms
-               - the_number_of_marks the_basis.the_reading * the_number_of_marks the_basis.the_reading * the_determinant_of_the_arms) := by
+               - the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading * the_determinant_of_the_arms) := by
   have different : compute_the_length_of the_different_on_the_tape = 23 := by decide
   have turn : compute_the_length_of the_turn_on_the_tape = 13 := by decide
   have frame : compute_the_length_of the_hidden_state_of_things = 5 := by decide
@@ -1451,7 +1451,7 @@ theorem the_universe_id_reads_the_level_and_its_zero : ∀ level : Nat, (the_uni
     rw [the_universe_id_reads_the_level_and_its_zero level]
 
 theorem the_entropy_is_the_area (tape : List FACT) :
-    (the_universe_id tape.length).peano.length = (the_number_of_marks tape).riemann_integrate.length := by
+    (the_universe_id tape.length).peano.length = (the_length_of_the_argument tape).riemann_integrate.length := by
   rw [the_universe_id_reads_the_level_and_its_zero, the_riemann_sum_is_indistinguisahble_from_the_bent_card_with_an_extra_fencepost_of_blanks,
                                   even_though_the_computation_can_have_another_interpretation]; rfl
 
@@ -1476,7 +1476,7 @@ theorem what_goes_in_comes_out (this that : List FACT) :
 
 theorem in_cells_the_heat_is_the_entropy (tape : List FACT) :
     (the_flux tape).length + the_fencepost_bug = (the_universe_id tape.length).peano.length
-      ∧ (the_flux tape).length + the_fencepost_bug = (the_number_of_marks tape).riemann_integrate.length := by
+      ∧ (the_flux tape).length + the_fencepost_bug = (the_length_of_the_argument tape).riemann_integrate.length := by
   refine ⟨?_, ?_⟩
   · rw [the_flux_is_one_truth_a_fact, List.length_replicate, the_universe_id_reads_the_level_and_its_zero]; rfl
   · rw [the_flux_is_one_truth_a_fact, List.length_replicate, the_riemann_sum_is_indistinguisahble_from_the_bent_card_with_an_extra_fencepost_of_blanks,
@@ -1511,7 +1511,7 @@ theorem the_equation_of_state_on_the_count (this_rise that_rise level : Nat) (th
       ∧ the_temperature_with this_rise level * that_rise = the_temperature_with that_rise level * this_rise
       ∧ (the_flux (this ++ that)).length = (the_flux this).length + (the_flux that).length
       ∧ (the_flux this).length + the_fencepost_bug = (the_universe_id this.length).peano.length
-      ∧ (the_universe_id this.length).peano.length = (the_number_of_marks this).riemann_integrate.length :=
+      ∧ (the_universe_id this.length).peano.length = (the_length_of_the_argument this).riemann_integrate.length :=
   ⟨the_temperature_is_the_acceleration_by_the_area this_rise level, two_readers_one_proportion this_rise that_rise level,
    what_goes_in_comes_out this that, (in_cells_the_heat_is_the_entropy this).1, the_entropy_is_the_area this⟩
 

@@ -95,9 +95,9 @@ def compute_the_so_called_area_of : Abstraction → Nat
 --| THE READER.  A tape, written as an Abstraction, and compiled.
 
 --| THE DEVICE, ON THE AREA.  The same section of Episode 8, word for word, with the Area where the naturals stood.
-def simulate_this_way          := bent_card.the_device_computing_the_next_configuration Area the_number_of_marks
-def the_crank                   := bent_card.proportional_laws_accumulate_commutation_projections_called_TERM_LAMBDAS Area the_number_of_marks
-def the_crank_and_the_fencepost := bent_card.fenceposts_must_be_preserved Area the_number_of_marks
+def simulate_this_way          := bent_card.the_device_computing_the_next_configuration Area the_length_of_the_argument
+def the_crank                   := bent_card.proportional_laws_accumulate_commutation_projections_called_TERM_LAMBDAS Area the_length_of_the_argument
+def the_crank_and_the_fencepost := bent_card.fenceposts_must_be_preserved Area the_length_of_the_argument
 
 --| THE COUNT.  This is the only place a natural appears, and it is not handed to the device.  It is how *YOU the READER*
 --| read an Area: so many cells.  The tree counts for nothing.  Area's own reading, the Riemann sum, counts the tree too;
@@ -170,10 +170,10 @@ theorem the_wall_comes_before_the_abstraction (fact : FACT) (rest : List FACT) :
 --| And there is such an Area: the tape of that many truths, read by the reader.
 
 --| THE CONSTANT, ON THE AREA.  Episode 8 is the guide, line for line.  First the free variables: the basis by the dimensions.
-def the_free_variables := the_number_of_marks the_basis.the_reading * the_number_of_marks the_coordinate_system.gauss
+def the_free_variables := the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_coordinate_system.gauss
 
 --| Then the express route: the tape from the inferred end as deep as the bent card, less the memory.
-def the_express_route := the_number_of_marks (from_the_inferred_end bent_card) - marks_sufficient_for_understanding
+def the_express_route := the_length_of_the_argument (from_the_inferred_end bent_card) - marks_sufficient_for_understanding
 
 --| Raised: the one Area each for each with itself, once for every cell of the other.  With no cell, the one cell, ast₁.
 
@@ -223,10 +223,10 @@ theorem how_many_times_divides (the_whole the_one : Area) : compute_the_length_o
 --| THE CONSTANT CAN BE INFERRED.  Episode 8's statement, with the Area where the naturals stood: there is an Area which, each
 --| for each with the second of the pair, stands in the rational relation with the first of the pair by the scale.
 theorem a_partitioning_of_quotients_on_the_area (numerator denominator : Area) :
-    (Quot.mk this_could_happen_before_that (denominator * integer_part numerator denominator, denominator)
-        : Quot this_could_happen_before_that)
-      = Quot.mk this_could_happen_before_that (numerator, denominator) :=
-  Quot.sound (r := this_could_happen_before_that) (by
+    (Quot.mk this_must_happen_before_that (denominator * integer_part numerator denominator, denominator)
+        : Quot this_must_happen_before_that)
+      = Quot.mk this_must_happen_before_that (numerator, denominator) :=
+  Quot.sound (r := this_must_happen_before_that) (by
     show ¬ (numerator * denominator < denominator * integer_part numerator denominator * denominator)
     intro more
     have more' := (obviously_bigger_than_before _ _).1 more
@@ -239,10 +239,10 @@ theorem a_partitioning_of_quotients_on_the_area (numerator denominator : Area) :
 
 --| Said of any scale at all.  Nothing here is turned, raised or taken away: the scale is a name.
 def the_constant_inferred_at (scale : Area) :
-    { k : Area // (Quot.mk this_could_happen_before_that
+    { k : Area // (Quot.mk this_must_happen_before_that
                         ((the_crank_and_the_fencepost scale).2 * k, (the_crank_and_the_fencepost scale).2)
-                      : Quot this_could_happen_before_that)
-                    = Quot.mk this_could_happen_before_that
+                      : Quot this_must_happen_before_that)
+                    = Quot.mk this_must_happen_before_that
                         ((the_crank_and_the_fencepost scale).1 * scale, (the_crank_and_the_fencepost scale).2) } :=
   ⟨integer_part ((the_crank_and_the_fencepost scale).1 * scale) (the_crank_and_the_fencepost scale).2,
    a_partitioning_of_quotients_on_the_area ((the_crank_and_the_fencepost scale).1 * scale) (the_crank_and_the_fencepost scale).2⟩
@@ -279,11 +279,11 @@ def the_constant := (the_constant_inferred_at the_scale).val
 --| that cannot is the frame alone.
 
 def four_bullshit_values : List Bullshit :=
-  [the_possible_value_of (the_proposed_behavior_of_the_device true true),  the_possible_value_of (the_proposed_behavior_of_the_device true false),
-   the_possible_value_of (the_proposed_behavior_of_the_device false true), the_possible_value_of (the_proposed_behavior_of_the_device false false)]
+  [the_total_bullshit_of (the_proposed_behavior_of_the_device true true),  the_total_bullshit_of (the_proposed_behavior_of_the_device true false),
+   the_total_bullshit_of (the_proposed_behavior_of_the_device false true), the_total_bullshit_of (the_proposed_behavior_of_the_device false false)]
 
 --| One cell is no Santa.
-theorem one_cell_is_no_santa : the_possible_value_of ast₁ = no_santa := rfl
+theorem one_cell_is_no_santa : the_total_bullshit_of ast₁ = no_santa := rfl
 
 --| The arms, counted, are the arms of Episode 12: the memory three times, and Gauss's once.  Abstraction, abstraction,
 --| abstraction, limit.
@@ -301,31 +301,31 @@ theorem the_four_on_the_meter :
 --| represented by those four bullshit values; put them together.  First, the order.  The number's order on these is the count,
 --| and so is Bullshit's.
 
-theorem the_bullshits_order_is_the_count (a b : Area) : the_possible_value_of a ≤ the_possible_value_of b ↔ compute_the_length_of a ≤ compute_the_length_of b := by
+theorem the_bullshits_order_is_the_count (a b : Area) : the_total_bullshit_of a ≤ the_total_bullshit_of b ↔ compute_the_length_of a ≤ compute_the_length_of b := by
   show Bullshit.le _ _ ↔ _
   cases a with
   | tree _ =>
     cases b with
-    | tree _ => exact ⟨fun _ => Nat.le_refl _, fun _ => by simp only [the_possible_value_of, no_presents, Bullshit.le]⟩
-    | dt _ _ _ => exact ⟨fun _ => Nat.zero_le _, fun _ => by simp only [the_possible_value_of, no_presents, Bullshit.le]⟩
+    | tree _ => exact ⟨fun _ => Nat.le_refl _, fun _ => by simp only [the_total_bullshit_of, no_presents, Bullshit.le]⟩
+    | dt _ _ _ => exact ⟨fun _ => Nat.zero_le _, fun _ => by simp only [the_total_bullshit_of, no_presents, Bullshit.le]⟩
   | dt fa na ra =>
     cases b with
-    | tree _ => exact ⟨fun h => by simp only [the_possible_value_of, no_presents, Bullshit.le] at h, fun h => absurd h (Nat.not_succ_le_zero _)⟩
+    | tree _ => exact ⟨fun h => by simp only [the_total_bullshit_of, no_presents, Bullshit.le] at h, fun h => absurd h (Nat.not_succ_le_zero _)⟩
     | dt fb nb rb =>
-      have step : Bullshit.le (the_possible_value_of (.dt fa na ra)) (the_possible_value_of (.dt fb nb rb))
+      have step : Bullshit.le (the_total_bullshit_of (.dt fa na ra)) (the_total_bullshit_of (.dt fb nb rb))
           ↔ Number.le (the_value_of ra) (the_value_of rb) := by
-        simp only [the_possible_value_of, Bullshit.le, zero, FACT.Truth]; exact Iff.rfl
+        simp only [the_total_bullshit_of, Bullshit.le, zero, FACT.Truth]; exact Iff.rfl
       rw [step, the_device_orders_the_natural_numbers]; exact Nat.succ_le_succ_iff.symm
 
 --| Then the two closures, each of the different kind, the kind the knower is asked to believe: a stanza, two bounds, and
 --| whether the first is strictly under the second.  The experience is the two different arms, false on true and then true on
 --| false: more to start than to close.  The interpretation is the two same arms, true on true and false on false.
 def the_experience : Closure.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} :=
-  .different zero (the_possible_value_of (the_proposed_behavior_of_the_device false true)) (the_possible_value_of (the_proposed_behavior_of_the_device true false))
-    (some (the_possible_value_of.{0,0} (the_proposed_behavior_of_the_device false true) < the_possible_value_of.{0,0} (the_proposed_behavior_of_the_device true false)))
+  .different zero (the_total_bullshit_of (the_proposed_behavior_of_the_device false true)) (the_total_bullshit_of (the_proposed_behavior_of_the_device true false))
+    (some (the_total_bullshit_of.{0,0} (the_proposed_behavior_of_the_device false true) < the_total_bullshit_of.{0,0} (the_proposed_behavior_of_the_device true false)))
 def the_interpretation : Closure.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} :=
-  .different zero (the_possible_value_of (the_proposed_behavior_of_the_device true true)) (the_possible_value_of (the_proposed_behavior_of_the_device false false))
-    (some (the_possible_value_of.{0,0} (the_proposed_behavior_of_the_device true true) < the_possible_value_of.{0,0} (the_proposed_behavior_of_the_device false false)))
+  .different zero (the_total_bullshit_of (the_proposed_behavior_of_the_device true true)) (the_total_bullshit_of (the_proposed_behavior_of_the_device false false))
+    (some (the_total_bullshit_of.{0,0} (the_proposed_behavior_of_the_device true true) < the_total_bullshit_of.{0,0} (the_proposed_behavior_of_the_device false false)))
 
 --| THE CLOSURE.  (T=F) = (F=T) ≤ (T=T) = (T=T), in Closure's own order, and not back.
 theorem the_experience_is_under_the_interpretation_and_not_back :
@@ -346,14 +346,14 @@ theorem the_experience_is_under_the_interpretation_and_not_back :
 --| other, are one thing in the quotient by the order.  So the gap is the same difference: nothing, and thirteen, the same.
 
 theorem the_interpretation_has_no_gap_and_the_experiences_is_the_bent_card :
-    the_possible_value_of apparent_difference_of_proposed_covariance = no_presents
+    the_total_bullshit_of apparent_difference_of_proposed_covariance = no_presents
       ∧ apparent_difference_of_proposed_contravariance = an_exclusive_choice
       ∧ compute_the_length_of apparent_difference_of_proposed_contravariance = bent_card := ⟨rfl, rfl, by decide⟩
 
 
 theorem the_gap_runs_one_way :
-    the_possible_value_of apparent_difference_of_proposed_covariance ≤ the_possible_value_of apparent_difference_of_proposed_contravariance
-      ∧ ¬ (the_possible_value_of apparent_difference_of_proposed_contravariance ≤ the_possible_value_of apparent_difference_of_proposed_covariance) :=
+    the_total_bullshit_of apparent_difference_of_proposed_covariance ≤ the_total_bullshit_of apparent_difference_of_proposed_contravariance
+      ∧ ¬ (the_total_bullshit_of apparent_difference_of_proposed_contravariance ≤ the_total_bullshit_of apparent_difference_of_proposed_covariance) :=
   ⟨(the_bullshits_order_is_the_count _ _).2 (by decide), fun back => absurd ((the_bullshits_order_is_the_count _ _).1 back) (by decide)⟩
 
 --| THE SAME, INFERRED FROM THE EXPERIENCE.  The author's, 16 November 2026: FACT.SAME can be inferred from the experience.
@@ -367,8 +367,8 @@ attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07
   rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35
 noncomputable def a_truth_about_the_experience : A_TRUTH_ABOUT FACT the_first_card rung30 rung31 :=
   { you_the_reader := rung36.you_the_reader
-    TRUE := the_possible_value_of.{0,0} apparent_difference_of_proposed_covariance
-    a_constant := the_possible_value_of.{0,0} apparent_difference_of_proposed_contravariance
+    TRUE := the_total_bullshit_of.{0,0} apparent_difference_of_proposed_covariance
+    a_constant := the_total_bullshit_of.{0,0} apparent_difference_of_proposed_contravariance
     the_constant_is_at_least_true := (the_bullshits_order_is_the_count.{0,0} _ _).2 (by decide) }
 
 --| The same, said by Episode 5 and by nobody else.  The line of zeros is the universe it is said in.
@@ -558,11 +558,11 @@ theorem the_residual_as_a_rate_is_the_table_as_a_line_on_the_account (u v w : an
 --| THE SMALL ACCOUNTS.  The numbers Episode 12 writes as glyphs, each held as an Area the device already has: the tree for
 --| nothing, the basis for two, the inference for three, the basis twice over for four, the basis by the inference for six, and
 --| the memory for eighteen.
-def the_basis_held  : an_interpretation := assume (the_number_of_marks the_basis.the_reading)
-def the_inference_held : an_interpretation := assume (the_number_of_marks the_only_logical_inconsistency.infer)
-def the_basis_twice_held : an_interpretation := assume (the_number_of_marks the_basis.the_reading * the_number_of_marks the_basis.the_reading)
+def the_basis_held  : an_interpretation := assume (the_length_of_the_argument the_basis.the_reading)
+def the_inference_held : an_interpretation := assume (the_length_of_the_argument the_only_logical_inconsistency.infer)
+def the_basis_twice_held : an_interpretation := assume (the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading)
 def the_basis_by_the_inference_held : an_interpretation :=
-  assume (the_number_of_marks the_basis.the_reading * the_number_of_marks the_only_logical_inconsistency.infer)
+  assume (the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_only_logical_inconsistency.infer)
 def the_memory_held : an_interpretation := assume marks_sufficient_for_understanding
 
 
@@ -930,7 +930,7 @@ def the_knowers_interpretation_of_three_areas (a b c : Area) : an_interpretation
 --| the three routes agree on.
 theorem the_inside_is_the_round_trip_and_four_of_it_is_the_gap_squared :
     by_propositional_extension (assume the_hidden_state_of_things * assume marks_sufficient_for_understanding) (assume (the_hidden_state_of_things * marks_sufficient_for_understanding))
-      ∧ these_are_apparently_the_same (the_number_of_marks the_basis.the_reading * the_number_of_marks the_basis.the_reading * the_hidden_state_of_things * marks_sufficient_for_understanding)
+      ∧ these_are_apparently_the_same (the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading * the_hidden_state_of_things * marks_sufficient_for_understanding)
                 (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape) := by
   refine ⟨?_, ?_⟩
   · rw [by_propositional_extensionality_is_quotient_soundness]
@@ -956,7 +956,7 @@ theorem the_knowers_interpretation_of_the_tape_owes_the_frame_by_the_round_trip 
 --| Where the turn would go next: Newton's, on the Area.
 def where_it_would_go (here : Area × Area) : Area × Area :=
   (an_exclusive_choice * here.1 * here.1 - marks_sufficient_for_understanding * here.2 * here.2,
-   the_number_of_marks the_basis.the_reading * an_exclusive_choice * here.1 * here.2 - the_bend_in_the_card * here.2 * here.2)
+   the_length_of_the_argument the_basis.the_reading * an_exclusive_choice * here.1 * here.2 - the_bend_in_the_card * here.2 * here.2)
 
 --| The deviation: here crossed with there, taken either way and set palm_the_middle_card, so that whichever way it falls it is counted.
 
@@ -2798,7 +2798,7 @@ open readers_experience readers_interpretation_of_the_experience the_table
 --| temperature is the area; you need the pigeonhole for the temperature; that_box has the temperature in it.  Episode 2's box
 --| holds two Areas, a before and an after, and Episode 2's own event puts the after at one use of force past the before.  The
 --| temperature at a level is the Area under the levels so far, the sum from above.  Box it with the next.
-def the_temperature_at (level : Nat) : Area := the_number_of_marks (List.replicate (the_sum_from_above level) FACT.Truth)
+def the_temperature_at (level : Nat) : Area := the_length_of_the_argument (List.replicate (the_sum_from_above level) FACT.Truth)
 def that_box_at (level : Nat) : PigeonHole :=
   .that_box FACT.Truth (the_temperature_at level) (the_temperature_at (level + 1))
     (.this_superpigeon FACT.Truth (the_temperature_at level)) (.this_superpigeon FACT.Truth (the_temperature_at (level + 1)))
@@ -6263,7 +6263,7 @@ theorem the_sixteen_devices_read_three_things :
 --| and the one-like (declared).  Of the three things read, nothing is the zero and Episode 8's number is the constant
 --| nobody can write.  The one between, the number of turns, can be written: the Area of the tape of turns.  Put it in a
 --| jar, and the jar under the physics.
-def the_turns_in_a_jar : Jar := .color zero (the_number_of_marks episode8_description)
+def the_turns_in_a_jar : Jar := .color zero (the_length_of_the_argument episode8_description)
 def the_physics_of_the_turns : Equivalation := .physics zero the_turns_in_a_jar
 
 

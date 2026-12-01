@@ -5182,7 +5182,613 @@ names the number.
   `looks_like_ℕ_to_lean`, `looks_like_ℤ_to_lean` and `an_interpretation`). The meter's readings on that build are the
   ones recorded on 23 November to the heartbeat for `Hilbert` (204,475; 166,446; 19,577; 484,601; 634,613) and 26,865,
   26,707, 26,290 for `Device`. Where this file cites an Experiment's theorem by an older name (`Account`, `balance`,
-  `the_same`, `holding`, `the_trace`, `palm_the_middle_card_adds`), read the new one.
+  `the_same`, `holding`, `the_trace`, `palm_the_middle_card_adds`), read the new one. The four bent cards, and the round trip handed in (29 November
+  2026). The author (declared): lifts 11, 20, 26 and 32 "can now get plugged back into the device". Where they are in
+  `Episode13.lean`, as read: lift 11, the rule that the arm that cannot click goes without the thirteen, is the `else`
+  of `the_proposed_behavior_of_the_device`, a definition and not an argument; lift 26 is `the_metric_on_the_arms`
+  (three plus and one minus, by the clicks), `matter_on_the_links` and `the_matters_equation`, none of them under the
+  ending, with the gammas in Episode 12; lifts 20 and 32 have no object, only `the_knowers_bit` and the tape standing
+  where they would go. Claude's pairing, not the author's: the last theorem's four things handed in answer the four
+  lifts (the round trip, 11; the knower's fact, 20; the click on places, 26; the tape, 32). At the author's "Yes, put
+  it in", `isnt_that_a_daisy` now takes `any_round_trip : Int` first, then the knower's fact and the tape, and gives
+  ten parts: the seven of before on the panel for that round trip, and three new: the root the fact returns and the
+  root its opposite returns are roots whatever the round trip (the operator being the whole part squared less the
+  round trip by the part by the root squared), and the two cards apart, by themselves, are four of the round trip by
+  that part squared. Beside it, `with_the_rule_struck_and_with_no_rule`: with the rule the round trip is 18 by 5 and no
+  whole number squares to it; struck it is nothing and the two cards are apart by nothing; with no rule, every arm
+  weighed alike, it is 18 by 18, a square, and the root is whole. So the first bent card is what makes the reading no
+  ratio. Say with it: what is handed in is the round trip, the product of the two weights, not the rule itself, which
+  is still the definition; the card is still the device's root, so the vector does not move with the round trip and
+  the operator does; one control (with the rule, apart by nothing) was refused and a second could not be run as
+  written. Episode 13, `Meanings.Device`, `Meanings.Receipts` and the fourteen Experiments build on it. The file before
+  is `tmp/Episode13-before-the-round-trip-handed-in-2026-11-29.lean`. The author, of the bracketed argument
+  `the_knowers_click : Decidable (the_banach_tarski_false_shuffle this_place that_place)`: "the type of
+  the_knowers_click is breathtaking" (the author's). The element on the counts (the same day). Asked where the
+  next bare number after lift 11's rule is in Episode 13, Claude found the finite element's own: four on the two posts,
+  eight on the middle and in the limit, the two of the halving and the three of the third, all typed in. Each has a twin
+  the device already counted (decided by the kernel): two is `the_basis.the_reading.length`, three is
+  `the_only_logical_inconsistency.infer.length`, four is `once_around_the_integral`, eight is
+  `twice_around_the_integral`, and one is `the_fencepost_bug`. At the author's "Yes, both", the element's definitions in
+  `Episode13.lean` are now written on those counts: `the_middle_of_a_panel` weighs the posts by once around;
+  `what_is_there_at_the_middle` is twice around, read at the post "the basis by the panel, and the bug", a step of the
+  bug on; `at_rest` has twice around of the panels for its limit and the basis so many times for its panels;
+  `a_fencepost_as_a_place` and `a_third_as_a_place` are the basis so many times, the third over the inference; and
+  `to_a_hundred_and_six_parts_it_is_four_halvings` now says from once around. Four new theorems,
+  `..._as_the_compiler_has_it`, say by `rfl` that each is the form in numerals, and the proofs use those; every theorem
+  of the mesh compiled unchanged. Say with it: the two forms are equal by definition, so no theorem could break and
+  none did; what is shown is that every bare number in the element can be a count, not why the counts are those
+  numbers. Twice around is the basis by once around by Episode 8's own definition, and through the bent card and the
+  bug is twice around by Episode 8's theorem; that eight is two cubed with the three the inference, and four two
+  squared, is checked and not forced (in scratch, not minted). Also found, in scratch and not minted: the post in the
+  middle of panel p, 2p + 1, is Episode 8's `count_up_to` entry for entry, the odd numbers of the Borwein denominators.
+  Controls refused in scratch: the middle weighed through the bent card; the posts weighed by the frame; twice around as
+  the basis raised to the frame. Left in numerals: the statements named "clicks with the compiler", which are the
+  compiler's side; the two of `what_the_tape_spells`; the three coins of the solver; the readouts 20, 38 and 106. And
+  `with_the_rule_struck_and_with_no_rule` no longer has a bare eighteen or five: with no rule the round trip is the
+  weight of the arm that clicks by itself, `the_arm_weight false true`, and the first part says only that no whole
+  number squares to `the_round_trip`. The file before is
+  `tmp/Episode13-before-the-element-on-the-counts-2026-11-29.lean`.
+- The bit and the tape (`Episode13.lean`, section `the_bit_and_the_tape`, after the opposite of the knower's bit; 30
+  November 2026; the file before is `tmp/Episode13-before-the-bit-and-the-tape-2026-11-30.lean`). The author (all
+  declared): "the Metavariable is probably the bit the knower passes in"; "that should generate a set of facts that
+  count the 'dimensionality' of alpha, the single element"; "this is the axiom of choice. the knower can choice to let
+  h->infty to approximate polynomial spaces"; "there is a computable bracket of endlesss tape in chaitin's sequence";
+  and, of an option to be wired in, "demonstrates the lean is actually performing a computation, even if we can never
+  see it or its description ... isfalse := neg the reader's bit = neg the knower's bit; istrue := true and the knower's
+  bit ... none is the way that does not click with the compiler ... one argument should get none back, the logical
+  argument". Read in the source: `Metavariable.base : FACT → α → Metavariable α` (Episode 2); Episode 8 opens its
+  argument with `the_argument_is_consistent := .base zero the_only_logical_inconsistency`; Episode 7's order on two
+  bases compares only the facts' truths, puts every base under every step and no step under a base; Episode 8's reader
+  `closure` returns the facts and drops what is under the base; `ChaitinsNumberSequence.nonhalting` holds an `Option`
+  whose `none` the reader's margin calls "still waiting". Receipts, `propext` and `Quot.sound` at most, no choice:
+  `handed_in` (the knower's fact on the argument's own closure); `your_bit_against_the_zeroed_out_reading` (it is under
+  the argument's base exactly when its truth is the zero's); `under_the_metaphor_and_never_over_it`; `laid_on` (a tape
+  on the bit) with `the_tape_and_then_the_bit` (read back: the tape, then the bit),
+  `there_is_always_one_more_and_it_is_the_bit` (the tape's length and Episode 8's fencepost) and
+  `the_tape_and_the_bit_are_all_there_is` (two that read alike are one); `istrue`, `isfalse`, `what_lean_is_doing`,
+  `the_one_argument`, `the_other_argument`, `the_logical_argument`; `two_get_something_back_and_one_gets_none` (read by
+  `unknown`: two facts, two facts, one, by `rfl`); `what_came_back_clicks_as_the_bits_do` (`istrue` clicks as the
+  knower's bit, `isfalse` exactly when the reader's and the knower's agree);
+  `given_that_it_compiles_the_two_click_alike` (with the reader's bit the device's zero the two click alike). Episode 13
+  builds with it (`lake build Measurement.Episode13`, 30 November). Say with it: the last theorem does not use the
+  section, so the join of its two arguments to a Metavariable is beside it and not in it; the names, which argument
+  gets which option, and `isfalse` and `istrue` as facts and not Lean's `Decidable` are Claude's; a some whose fact does
+  not click still came back, which is all "a computation was performed" means here; in scratch and not minted, over
+  `Unit` a Metavariable's facts fix it, and the count is the number of coefficients of a polynomial of the tape's
+  degree (Claude's pairing; nothing reads the facts as a `Polynomial`). On choice: one bit handed in bills nothing;
+  what choice pays for is an endless tape with no rule (standard). On Chaitin's number, standard and from memory: the
+  low wall is computable and rising, and no computable wall closes on it from above, so it is not a `Bracketed` by any
+  rule; nothing on the device computes a wall of it. Downstream (`Meanings.Device`, `Meanings.Receipts`, four
+  Experiments) is still on Episode 13's older names and was not rebuilt.
+- The tape as a number, and two circles (`Episode13.lean`; 30 November 2026, at the author's "Yes, those too"; the file
+  before is `tmp/Episode13-before-the-tape-and-two-circles-2026-11-30.lean`). Two scratch explorations of 29 November,
+  now in the episode; `propext` and `Quot.sound` at most. After `what_the_tape_spells`, in the last section:
+  `the_tape_that_spells` (a number written as a tape of the device's own bit facts, so many long);
+  `the_tape_that_spells_it_spells_it` (a number under two to the length is what its tape spells);
+  `every_number_is_spelled` (a tape as long as the number will do); `written_again_the_tape_clicks_as_it_did` and
+  `tapes_of_one_length_that_spell_alike_click_alike` (the number fixes the tape's clicks, not its facts);
+  `one_more_truth_on_the_end_is_twice_and_one_more`. Say with it: on facts this is a correspondence up to the click
+  only, since two facts that click alike need not be one fact; the exact there-and-back on tapes of bits is in scratch
+  and not minted. In a new section `two_circles`, after `the_bit_and_the_tape`: `the_form_on_two_circles` (the quartic
+  as (c − t)·n² − 2c·n·d + c·d², the one circle t by x and the other r by r); `fix_that_circle_and_vary_this` (past the
+  slope, c − t by the step squared), `fix_this_circle_and_vary_that` (c by the step squared), `vary_both` (what neither
+  accounts for alone is the two steps by twice c, owed), `where_this_circle_stands_still` (the form by c − t is the
+  round trip c·t, owed), `where_that_circle_stands_still` (the two circles one, and the form is t owed), all for any
+  whole-number weights; and `the_two_circles_on_the_devices_weights` (13, 18, −5, 67 and, at two and two, −20; no
+  axiom). Controls refused: a true in front spelling the same; the two circles together reading 5 for −5. The author's
+  (declared, 29 November): "the two variations are the two circles. one that goes around the pole and one that does
+  not. the one that goes around the pole is time like. the one that doesn't is space like. their dot product is
+  momentum like. the second variation is force like"; and that 26 is the Gateaux variation, 32 the Fréchet, and 20
+  their dot product and combined second variation. The receipts are identities of a two-variable form; which circle
+  goes round the pole, and that the −20 is the author's twenty, are not shown. The margins are Claude's.
+- What the number means (`Episode13.lean`, section `what_the_number_means`, after `two_circles`; 30 November 2026, at
+  the author's "Yes, mint it"; the file before is `tmp/Episode13-before-what-the-number-means-2026-11-30.lean`). The
+  author (all declared): "limit sequence sample trial and study are the 5 parts of the fencepost"; "this is the one
+  truth or five interpretation. so the abstraction of 5 is another 1"; "the yarntheory is the 1 mark, the 5 marks are
+  references to sequence limit sample trial and study. those are the bits that describe what the number means. is a
+  number, an index, two numbers, two different numbers, two limits of computation in the variational formulation we
+  just worked out"; and, of a map `think_about_it_like_this : Abstraction → Abstraction` under which compile and
+  execute change places, "that is the abstraction mechanism!" Minted: `it_is_a_number`, `it_is_an_index`,
+  `it_is_two_numbers`, `it_is_two_different_numbers`, `it_is_two_limits_of_computation` (each `IT_COMPILES` on the
+  least thing of Sequence, Limit, Sample, Trial, Study); `what_the_number_means`, a `YarnTheory` holding those five
+  where Episode 8's `the_coordinate_system` holds five zeros; `five_marks_and_each_says_which` (its tape is the five,
+  and their statements are `Nonempty` of each kind; no axiom); `counted_it_is_the_fencepost` (as long as the coordinate
+  system's tape, and the bent card's reader gives `the_fencepost.2`); `asked_only_whether_it_is_true_the_five_are_the_one`
+  (its tape equals `the_coordinate_system.gauss`, five of the zero; `propext`). Control refused: the first mark saying
+  Limit. Say with it: the last is the opening deal, any fact that holds being the one truth, so it shows the count
+  keeps the five and loses what each says and nothing about these kinds in particular; which mark goes in which slot,
+  the reference as a fact that the kind is inhabited, and the names are Claude's; that Study is "two limits of
+  computation" has no receipt (its step holds one Trial). In scratch and not minted: `think_about_it_like_this` with
+  twice as it was, what was executed then counted, and the five (324 and 5; 13; 18; 36; 530 and 324) evaluating alike
+  compiled, executed and by Episode 8's length; the reader's compile count and execute count both the tape's length
+  for every tape. A count over today's build of which of the thirty-six kinds a theorem's statement names: twelve in
+  Episode 13 before this section, and nineteen in one theorem of Episode 8 and nowhere else in Episodes 8, 12 and 13.
+- Think about it like this (`Episode13.lean`, section `think_about_it_like_this`, after `what_the_number_means`; 30
+  November 2026, at the author's "Yes, mint that too"; the file before is
+  `tmp/Episode13-before-think-about-it-like-this-2026-11-30.lean`). This amends the bullet above: the map is minted.
+  The author gave the signature `def think_about_it_like_this : Abstraction → Abstraction` and, of the body Claude
+  offered, "that is the abstraction mechanism!" (declared); the author's sentence it answers: the bent card's five
+  "need to be shown to be the same through the abstraction of an abstraction, i believe." Read in the source: the
+  reader `the_length_of_the_argument` goes through `watch_closely (write_down what_happened) what_happened`, an execute
+  for every fact laid on a compile for every fact; `count_the_symbols_in` counts the compiles and
+  `compute_the_so_called_execution_time_of` the executes. Receipts, `propext` and `Quot.sound` at most:
+  `think_about_it_like_this` (compile and execute change places, all the way down);
+  `and_then_think_about_it_like_that` (twice is as it was); `what_was_executed_is_now_compiled` (no axiom);
+  `the_length_of_the_argument_thought_about_like_this` and `thought_about_like_this_the_argument_is_as_long` (the two
+  readers are one function: the same Area, not only the same count); `the_five_are_the_same_thought_about_like_this`
+  (the fencepost, the exclusive choice, the marks sufficient, the bend and the planted polynomial are each equal to
+  what they were). Control refused: nothing executed after the turn, on a tape written down and not yet watched. Say
+  with it: the five are the same as themselves under the map, not the same as each other (they are 324 and 5; 13; 18;
+  36; 530 and 324); the equality rests on the reader laying as many executes as compiles, by its definition; that the
+  map is not the identity is read from its definition, Lean having no decision of equality on an Abstraction.
+
+- The metaphor renamed, pure bullshit in the last theorem, and the click of one abstraction on another (`Episode13.lean`; 30
+  November 2026; files before in `tmp/Episode13-before-the-method-cited-…`, `…-pure-bullshit-in-the-daisy-…`,
+  `…-the-click-on-abstractions-2026-11-30.lean`). This amends the bullet above. The author renamed the section's
+  contents: the map is `consider_a_metaphor_about`; twice is as it was is
+  `correctly_reinterpret_the_metaphor_to_understand_the_meaning_of`; what was executed is now compiled is
+  `how_much_longer_do_we_wait_for`; the turned reader is `the_maximum_amount_of_bullshit_in_the_device`; that the two
+  readers are one function is `pure_bullshit`, under the author's margin "Does the mere act of writing symbols down in
+  order automagically imply the Yang-Mills interpreation of the electron?" (the theorem names no theory; that the margin
+  is the question it answers is the author's). At the author's "that should be a theorem that is cited",
+  `the_abstraction_of_an_abstraction_of`: an execute, considered, is one cell `Area.dt zero another_zero` on the count,
+  by `rfl`, cited in `pure_bullshit`. At "pure_bullshit should be used in the demonstration of isnt_that_a_daisy": the
+  last theorem's statement changed. Its halvings are `the_amount_of_bullshit_on whatever_is_on_the_tape` (the turned
+  reader's count of the tape) where they were the list's length, five places, and the proof is the old term carried
+  across by `the_tape_is_as_long_as_the_bullshit_on_it`, which rests on `pure_bullshit`; `rfl` for that equality is
+  refused. Then the author (declared): "the next thing to model is the click: abstraction -> abstraction -> option
+  prop"; "the knower's bit xor the readers bit is the mechanism you are going to model. it just cost less to disagree
+  one way of writing it. (F=T) = (T=F). I'm guessing F=T is the one that doesn't click. the whackjob theory (f) \equiv
+  qed (t) mod representation." Minted in section `the_click_of_one_abstraction_on_another`: `what_the_top_card_says`
+  (compile true, execute false, the bottom its fact's click); `does_this_click_with_that?` (Episode 12's
+  `do_these_click?` on the two top cards; where it clicks, the xor as a proposition; else none);
+  `three_come_back_and_one_gets_none` (written on written and watched on watched bring back a xor that does not hold,
+  watched on written one that holds, written on watched none); `what_came_back_holds_once`;
+  `it_costs_less_to_disagree_one_way` (the arm weights 5 and 18, and the 5 is the one that does not click);
+  `the_whackjob_theory_is_qed_mod_representation` (for any tape with a fact on it, the reader's hand and its metaphor
+  count alike, the hand against the metaphor brings back the xor that holds and the metaphor against the hand none).
+  `propext` and `Quot.sound` at most. Control refused: the last returning something. Say with it: by Episode 12's rule
+  the arm with none is true on false with the reader's seat read first, which is the author's F=T only if the knower's
+  seat is read first, and the author has not said which; the bit of an abstraction is its top card only; the device's
+  own hand reads false, the watching being laid on top; the seats, the proposition inside `some`, and the names and
+  margins are Claude's; the theorem named for QED says a count agrees and a click goes one way, and names no theory. A
+  census of kinds in Episode 13's theorem statements after this: seventeen in, nineteen not (Natural, Rational, Sum,
+  Product, SpaceTimePath, in Episode 12's; Computation, Sophism, PigeonHole, Jar, Equivalation, Polynomial, Spline,
+  Variation, Science, Cult, Diatribe, Gospel, Knowledge, Truth, in one theorem of Episode 8 only).
+
+- The rudimentary math of the click (`Episode13.lean`, end of section `the_click_of_one_abstraction_on_another`; 30
+  November 2026; the file before is `tmp/Episode13-before-the-walk-both-ways-2026-11-30.lean`). The author (declared):
+  "need to do the rudimentary math on the abstraction->abstraction->option prop"; "these are the inductions around
+  handling chaitin's sequence walking both directions away from it." Receipts, `propext` at most:
+  `asked_of_itself_something_comes_back_and_it_never_holds` (any abstraction on itself returns a xor, and it does not
+  hold); `considered_as_metaphors_they_have_changed_seats` (for two cards laid on, the click of the two metaphors is
+  the click with the seats changed; so true on false in the one reading is false on true in the other);
+  `the_times_nothing_came_back_walking_down` (each card asked of the card under it, the nones counted);
+  `what_is_watched_always_gets_something_back`; `walking_down_what_was_written`, `watching_adds_no_silence`,
+  `walking_down_the_readers_hand`, `walking_down_what_was_written_considered` (each nothing, for every tape); and
+  `walking_down_the_metaphor`: the hand considered as a metaphor, with a fact written and a fact watched, gets nothing
+  back exactly once, whatever the two lengths. Controls: the metaphor of a three-fact hand with no none is refused;
+  with nothing written and nothing watched there is no none (by `rfl`). Say with it: the one none is at the seam, where
+  what was written meets what was watched, and every card on either side of it answers; that this is "walking both
+  directions away from" Chaitin's sequence is Claude's reading of the sentence, and nothing here is joined to
+  `ChaitinsNumberSequence` or its option; the bottom of a written tape is `satire_about zero`, whose fact clicks, and
+  the counts lean on that; the seats-changed law is stated for cards laid on and not for the bottom, which the metaphor
+  leaves as it is. The walk and its counter, the names and the margins are Claude's.
+
+- Sounds like a theory of orbital dynamics (`Episode13.lean`, section of that name, after the click's section; 30
+  November 2026; the file before is `tmp/Episode13-before-orbital-dynamics-2026-11-30.lean`). The author (all declared):
+  "Abstraction -> <inductive> and Abstraction -> <inductive> -> Option Prop. there are three of these to make three
+  different SpaceTimePaths the none path is the path of logic"; "we just did (a x b) x (c x d), we are about to do a x
+  (not b x (\not d x c) i believe this is the way that does not click (F=T) = (T=F) => F = F by inference of the trick
+  in episode 6"; `def sounds_like_a_theory_of_orbital_dynamics := Abstraction -> SpaceTimePath -> Option Prop`; and, of
+  four holes Claude listed: the white hole's box is Sum and the black hole's is `Abstraction → Abstraction`, lifted
+  ("yes there is. ep 11"); at a geodesic both branches are asked; "covariant/contravariant Le implementations in Sum
+  applied to abstraction"; "we just asked the knower to count the symbols. i believe the full 4 option logic choice
+  applies here." Minted: the type as the author wrote it, at any universe; `what_the_tape_looks_like_from_orbit` (the
+  bottom an `einstein`, a compile a `whitehole` boxed `ULift Sum`, an execute a `blackhole` holding the card's statement
+  and boxed `ULift (Abstraction → Abstraction)` one universe up, as Episode 4 lifts its own boxes);
+  `what_the_path_begins_with`; `a_theory_of_orbital_dynamics` (at a geodesic, both branches and their conjunction;
+  elsewhere Episode 12's `do_these_click?` on the top card and the path's first constructor, and where it clicks
+  Episode 4's own `≤` between the carried card and the path); `three_orbits_close_and_one_does_not` (written on a
+  black hole gets none; the other three get Episode 4's `≤` back); `on_the_nowtrinos_own_path` (on Episode 8's
+  `the_nowtrino_path` a written card gets none and a watched card something). Controls: a written card getting
+  something on the nowtrino's path is refused; Sum unlifted, and `Abstraction → Abstraction` unlifted, as a black
+  hole's box are refused by the universe check (in scratch). Say with it: the type alone is inhabited by the function
+  that always returns none, so existence shows nothing, and what is checked is this matched one; the propositions that
+  come back are stored, not decided; the match of compile with white hole and execute with black hole rests on the two
+  readers skipping alike (`count_the_symbols_in` skips an execute, `stokes` a black hole) and is Claude's; this is one
+  of the author's three, with `SpaceTimePath` for the inductive; NOT done: Sum's two orders applied to an abstraction,
+  the walk theorems on paths, Episode 6's inference to F=F, and the lettered form a × (¬b × (¬d × c)), whose letters
+  Claude could not place. In scratch and not minted (`Path.lean`): the tape carried onto `ChaitinsNumberSequence`, on
+  which the hand reads back twice the tape and one and its metaphor reads back the tape's length and stops. Nothing on
+  the device is an orbit; the name is the author's.
+
+- Three questions and a variation (`Episode13.lean`, section `three_questions_and_a_variation`, after the orbital
+  dynamics section; 30 November 2026; the file before is
+  `tmp/Episode13-before-the-variation-from-three-clicks-2026-11-30.lean`). The author (declared): "next is Variation and
+  Product. Abstraction->Variation->Option Prop relies on Product in the same way"; "product is the comparison algorithm
+  (axb) <= (cxd)"; "you have three options now: abstract -> abstract -> option Prop, abstract -> yarntheory -> option
+  prop, abstract -> spacetimepath -> option prop. match those to build the variation." Minted:
+  `what_the_top_card_holds`; `what_the_tape_looks_like_as_yarn` (the bottom a `stokes` with one path, a compile a
+  `fibers` with two, an execute a `fabric` with three, the paths being the tape from orbit);
+  `what_the_yarn_begins_with` (its first fact's click); `sounds_like_a_yarn` (the four arms; where it clicks, the
+  yarn's own `≤`); `the_variation_of` (the three clicks matched: three back a `the_frechet` holding all three over a
+  Gateaux over a Newton, two a `the_gateaux`, one a `the_newton`, none no Variation: of eight ways seven build one);
+  `this_against_that`; `how_many_questions_came_back` (Episode 8's `Variation.newton` reader, counted);
+  `three_come_back_whole_and_one_comes_back_newtons` (for any tape with a fact on it: hand on hand, hand on metaphor,
+  metaphor on metaphor read 3, metaphor on hand reads 1); `with_the_yarn_face_down_there_is_no_variation`. `propext`
+  and `Quot.sound`. Control refused: the metaphor on the hand reading 3. Say with it: the one that survives on the
+  crossing is the yarn's, because a yarn's bit is its fact's click and every fact on the reader's tape is the zero; the
+  statements held are stored, not decided; what sits under each Variation, the Gospel, the order of the two when two
+  come back, the yarn's repeated statements and its two rests are Claude's; Product is not in it. In scratch and not
+  minted (`Prod.lean`): an abstraction as a Product of its top fact and two Sums (the count written, the count of its
+  metaphor), and Product's own order holding both ways between the hand and its metaphor, by `pure_bullshit`, on the
+  covariant arm (the contravariant arm needs two different facts, which the reader's hand never has). Census after
+  this, by the same rule (a kind named in a theorem's statement or in a definition the statement names): nineteen in,
+  seventeen not: Natural, Rational, Sum, Product (in Episode 12's), and Computation, Sophism, PigeonHole, Jar,
+  Equivalation, Polynomial, Spline, Science, Cult, Diatribe, Gospel, Knowledge, Truth. Sum and Gospel are used two
+  definitions down from today's theorems, which the rule does not follow.
+
+- The path is a computation (`Episode13.lean`, section `the_path_is_a_computation`, after the variation's section; 30
+  November 2026; the file before is `tmp/Episode13-before-the-path-is-a-computation-2026-11-30.lean`). The author
+  (declared): "now, the spacetimepath is a computation. abstraction -> computation". Minted: `and_then` (one
+  computation laid after another) with `and_then_elaborates_one_after_the_other`; `the_path_is_a_computation` (an
+  `einstein` a `program`, a `whitehole` a `compute`, a `blackhole` nothing, a `geodesic` a `compute` over its two
+  branches end to end); `elaborated_the_computation_is_the_path`: for every path at every universe, Episode 8's
+  `elaborate` on the computation is Episode 8's `stokes` on the path, the same list (no axiom);
+  `what_the_tape_computes` (the tape from orbit, as a computation);
+  `the_computation_is_as_long_as_what_was_written_and_one` (no axiom);
+  `the_hand_and_its_metaphor_compute_as_long` (each the tape's length and one, by `pure_bullshit`; `propext`,
+  `Quot.sound`); `the_nowtrinos_path_is_a_computation`. Control refused: a two-fact hand computing five long. Say with
+  it: a black hole gives the computation nothing because a `Computation` wants a FACT at every step and a black hole
+  holds a statement with no click, which is why `stokes` skips it too; so what was watched is never in the computation;
+  the Studies handed to each `compute` (the hypothesis of the card's own fact, twice), `and_then`, and going by way of
+  the path are Claude's; nothing is run, a `Computation` here is the device's inductive of that name.
+
+- A sophism of four turns (`Episode13.lean`, section `a_sophism_of_four_turns`, after the path-as-computation section;
+  30 November 2026; the file before is `tmp/Episode13-before-the-sophism-of-four-turns-2026-11-30.lean`). The author
+  (declared): "a sophism is a + (turn) b, for turn = 1/4, 1/2, 1 and inferred 2. can you see how to get these turns out
+  of the computation?"; "the inferred 2 is the spacetimepath that doesn't click. option prop = none." Minted, on bits:
+  `a_quarter_turn_of_the_arm` (an arm as the reader's bit and the knower's; change them over and turn one over),
+  `round_in_four_and_three_quarters_does_not_click` (from true on true: false on true, false on false, true on false,
+  and back; the three-quarter place is Episode 12's one arm that does not click),
+  `four_quarters_is_where_you_started`, `doubling_never_lands_on_three_quarters` (two to any power from four up, in
+  quarter turns, is where it began). On a computation: `a_quarter_turn_of` two Studies, `what_came_back_from` (a
+  `nonhalting` on something halted where the arm clicks, `the_logical_argument` where not), `a_sophism_about` (an
+  origin and four dimensions: a quarter, a half, one, and on top the three-quarter place), `the_turns_out_of :
+  Computation → Sophism`; `three_turns_halt_and_one_is_still_waiting` (off any written tape with a fact on it the
+  terms read back 1, 2, 2, 2, 2 facts from the top); `a_sophism_is_five_terms`;
+  `after_a_whole_turn_it_clicks_as_it_did_and_says_not_not` (the pair turned once round clicks as it did and its fact
+  is the fact face down twice). `propext` at most. Control refused: the inferred term reading back two. Say with it:
+  the quarter turn as "change over and turn one over" is Claude's reading of the author's (¬d × c); that the place
+  doubling never reaches is the author's inferred 2 is the pairing the author gave, and the theorem says only that
+  doubling returns to the start; the order of the terms, the fact each carries, `Computation` as each term's Type,
+  turning only the top step, and turning a Study by its top fact are Claude's; five terms is a count that falls there;
+  nothing here is a complex number or a spinor, and "a + (turn) b" is the author's.
+
+- The Sophism on pure bullshit (`Episode13.lean`, end of section `a_sophism_of_four_turns`; 30 November 2026; the file
+  before is `tmp/Episode13-before-the-sophism-on-pure-bullshit-2026-11-30.lean`). The author: "a sophism should need
+  pure_bullshit, is that correct?" Claude's answer: as first minted it did not, because it was stated only for a
+  written tape and only for the top step; stated for the reader's hand and its metaphor over the whole computation, it
+  does. At the author's "please do", minted: `the_four_turns_laid_on`, `the_turns_out_of_all_of` (every step of a
+  computation turned, four terms a step on five at the bottom); `a_computation_this_long : Area → Computation`;
+  `what_was_written_computes_as_long_as_it_is`, `watching_computes_nothing`, `the_hand_computes_as_long_as_its_count`,
+  `the_whackjob_theory_computes_as_long_as_its_count`, `the_metaphor_computes_as_long_as_its_count`;
+  `the_hand_and_its_metaphor_are_one_computation` (equal as Computations, not only as long: each is the computation its
+  count is long, and `pure_bullshit` makes the two counts one Area); `the_hand_and_its_metaphor_are_one_sophism`;
+  `four_terms_a_cell_and_five`, `the_hands_sophism_is_four_a_fact_and_five`. `propext` and `Quot.sound`. Control
+  refused: the metaphor of a one-fact hand computing as a two-fact written tape. Say with it: the equality as terms
+  holds because every fact on the reader's tape is the zero and every Study handed in is the hypothesis of the zero, so
+  a computation here is fixed by its length; with other facts on the tape it would be as long and not the same; the
+  proof was routed through the count so that `pure_bullshit` carries it, and a direct induction would also prove it.
+
+- The metaphor put into the machine (`Episode13.lean`, section `the_metaphor_put_into_the_machine`, after the Sophism's
+  section; 30 November 2026; the file before is `tmp/Episode13-before-the-metaphor-in-the-machine-2026-11-30.lean`).
+  The author: "i think you need to do abstract -> abstract first"; then pasted Episode 3's `MathematicalProcess`, whose
+  fields are `mapping : Abstraction → Abstraction` ("Um. Yeah. What this says. Literally.") and `calculate? := mapping`;
+  then "put your mapping _INTO_ that thing. then get the 2 that was just inferred." Read in the source: the device
+  writes that mapping twice. Episode 7's `VALUE` instance turns the top card only (compile and execute change places,
+  what is under left alone); Episode 9's step for the ladder's eighteenth rung writes `fun a => a`. Claude's
+  `consider_a_metaphor_about` is Episode 7's rule taken all the way down, and is neither. In scratch (`Map.lean`):
+  Episode 7's mapping on the reader's hand is seen by the count, one cell more, and one fewer on the hand's metaphor.
+  Minted, `propext` and `Quot.sound`: `the_machines_own_mapping_does_nothing` (the last machine's mapping is the
+  identity, checked); `the_mathematical_process_considered` (the constructed mathematical process with the metaphor as
+  its mapping); `to_calculate_is_to_consider_a_metaphor`; `the_two_is_the_mapping_the_ladder_wrote` (mapped and then
+  calculated, twice, is the last machine's own mapping); `once_is_the_one_that_does_not_click` (what the new machine
+  makes of the hand, asked of the hand, gets none on the tape and from orbit, and is not what the dealt machine makes of
+  it); `the_count_cannot_tell_the_two_machines_apart` (by `pure_bullshit`). Say with it: "the 2" was read as the two
+  uses of the mapping, `mapping` and then `calculate?`, landing on the ladder's identity, with once being the arm that
+  returns none; that this is the author's inferred 2 is Claude's reading of the instruction; the new process is beside
+  the ladder and the ladder is not changed; this is the second place Episode 9 writes an identity where Episode 7 wrote
+  something (the first was the computational process's closure, the seam). Also in scratch and not minted (`AA.lean`):
+  the quarter turn of two abstractions as "change over and consider one", four of which move nothing, with the
+  three-quarter place returning none and the count unmoved at all four.
+
+- Everything minted (`Episode13.lean`, three sections after `the_metaphor_put_into_the_machine`; 30 November 2026, at
+  the author's "mint everything"; the file before is `tmp/Episode13-before-minting-everything-2026-11-30.lean`). What
+  the bullets above call scratch is now in the episode. `three_mappings_and_a_quarter_turn`:
+  `the_mapping_episode_seven_wrote` (a copy of Episode 7's `VALUE` mapping, the top card only),
+  `episode_sevens_mapping_twice_is_nothing`, `the_count_sees_episode_sevens_mapping_by_one_cell`,
+  `on_one_card_episode_sevens_mapping_is_the_metaphor`; `a_quarter_turn_of_the_two` (two abstractions changed over, one
+  considered), `four_quarter_turns_of_the_two_and_nothing_moved`,
+  `round_the_two_go_and_at_three_quarters_nothing_comes_back`, `the_count_does_not_see_the_turn` (by `pure_bullshit`).
+  `the_comparison_of_two_products`: `as_a_product` and `the_hand_and_its_metaphor_compare_both_ways` (Product's own
+  order, covariant arm, by `pure_bullshit`). `as_far_as_the_tape_answers`: `as_far_as_it_answers : Abstraction →
+  ChaitinsNumberSequence`, `the_hand_reads_back_everything`, `the_metaphor_reads_back_the_tape_and_no_more`. All
+  `propext` and `Quot.sound` at most. Say with it: the copy of Episode 7's mapping is a copy, written out in Episode 13
+  because the instance that holds it takes arguments; the limits said of each draft above stand. Not minted, from
+  earlier in the day and still scratch: the exact there-and-back between a tape of bits and a number, and the
+  Metavariable over `Unit`.
+
+- Knowledge and Truth are the matrix (`Episode13.lean`, section `knowledge_and_truth_are_the_matrix`, after
+  `as_far_as_the_tape_answers`; 30 November 2026; the file before is
+  `tmp/Episode13-before-knowledge-and-truth-2026-11-30.lean`). The author (declared): "so gospel is the proof that is
+  true, Knowledge is the meaning of Truth (true or false). knowledge and truth is the matrix again." Read in the source:
+  `Gospel` (a proof, and "we understand that" laid on it, each holding a Knowledge) and `Truth` hold bare Props only,
+  and Episode 8's readers return `FACT.Truth` for every layer of either; `Knowledge` is the one of the three that holds
+  a FACT, in its `ledger`, and its reader returns that fact as it clicks; a Truth's `but` holds a Gospel. Each has two
+  constructors, so each order is two by two. Minted, `propext` and `Quot.sound`:
+  `knowledge_has_three_arms_and_a_dead_one` (bottom on bottom asks the statements be one, bottom on step is True, step
+  on bottom is False); `gospel_has_three_arms_and_one_turned_over` and `truth_has_three_arms_and_one_turned_over`
+  (bottom on bottom and bottom on step ask the statements be one, step on bottom asks they not be);
+  `is_there_a_fact_in_it?`; `knowledge_is_the_table_of_clicks` (where Episode 12's `do_these_click?` on the two kinds
+  is false, Knowledge's order does not hold); `the_dead_arm_and_the_arm_turned_over` (a ledger is never under a
+  jarjar; a Truth's `but` on True is under `logically False` and not under `logically True`). Say with it: these are
+  the orders as Episode 4 wrote them, read case by case, and could not come out otherwise; the fourth case of each
+  (step on step) is recursive and not stated; that the dead arm of the one and the turned arm of the other are one
+  table is the author's, and Lean has two definitions with the same odd case; Gospel's own margin on its odd case is
+  "Understanding can't happen before the proof is finished."
+
+- A sum is one list after another (`Episode13.lean`, section `a_sum_is_one_list_after_another`, after the Knowledge and
+  Truth section; 30 November 2026; the file before is `tmp/Episode13-before-the-sum-is-concatenation-2026-11-30.lean`).
+  The author (declared): "abstraction -> sum is concatenation of lists." Minted: `as_a_sum` (the bottom a `Sum.zero`;
+  each card a `Sum.add` of its fact, the count with the card and the count without);
+  `what_was_written_adds_up_to_its_marks`; `a_sum_is_one_list_after_another` (read by Episode 8's `euclid`, a tape
+  watched on anything is that tape's list and then what was under it); `the_hand_adds_up_to_two_tapes_and_the_bottom`;
+  `the_sum_does_not_notice_the_metaphor` (for every abstraction, no axiom); `the_areas_in_the_sum_notice` (on the hand
+  the top card's two Areas are both the length of the argument; on the metaphor they are one cell apart and the larger
+  is that length, by `pure_bullshit`). `propext` and `Quot.sound` at most. Control refused: a one-fact hand adding up
+  to two. Say with it: the lists are of the zero, since writing and watching lay the zero whatever they were handed;
+  the two Areas in each `add` and the bottom are Claude's choices; Sum's own order between two of these is not
+  applied; that the pair of Areas is the covariant and contravariant reading the author asked for is Claude's.
+
+- Built up and read down: eight kinds from an abstraction (`Episode13.lean`, section `built_up_and_read_down`, after
+  the Sum's section; 30 November 2026; the file before is `tmp/Episode13-before-built-up-and-read-down-2026-11-30.lean`).
+  The author (all declared): "pigeonhole, jar, and equivalation are abstractions of abstractions ... abstraction ->
+  (abstraction -> abstraction) currying the abstraction!"; "(abstraction -> abstraction) -> abstraction is the other
+  curry"; "this is science, cult and diatribe i believe"; "finally (abstraction -> abstraction) -> (abstraction ->
+  abstraction) is equivalation polynomial and spline"; and, asked whether the three sit by level or all inside
+  Science, "covariant versus contravariant reading"; then "make it happen". Read in the source beside these: Episode
+  3's `MathematicalProcess` has `mapping : Abstraction → Abstraction` and `calculate? := mapping` (a mapping to a
+  mapping, the identity as written); its `VALUE` holds a `monad : Abstraction`, which Episode 9 fills with
+  `calculate? (.satire_about FACT.Truth)` (a mapping to an abstraction) and Episode 7 with a bare satire, and a
+  `lt? : Abstraction → Abstraction → Prop`; Episode 4's margin on Science: "we can compute your Science->Science
+  through the process of currying"; Episode 8 builds its Diatribes, Cults and Sciences in that order, each holding the
+  one before; Episode 8 names the Abstraction's own reader `equivalation`. Minted: `as_a_pigeonhole`, `as_a_jar`,
+  `as_an_equivalation`, `as_a_polynomial`, `as_a_spline`, `as_a_diatribe`, `as_a_cult`, `as_a_science` (the bottom to
+  each kind's bottom; a written card to its step, holding the kind before built from the same tape; a watched card to
+  its third constructor, which holds what is under twice, except that Polynomial's and Science's third constructors
+  hold nothing under and the tape stops there); `read_where_it_stands_each_of_the_eight_is_the_tape` (Episode 8's
+  eight readers each return the written tape's length and one);
+  `read_down_each_holds_the_one_before` (Episode 13's all-the-way-down readers: Science holds the Cult, the Cult the
+  Diatribe, the Diatribe the Spline, the Spline the Polynomial; no axiom);
+  `one_card_read_where_it_stands_and_read_down` (one written card: two where it stands; 4, 6, 8, 10, 13 read down);
+  `the_hand_is_a_hypothesis_and_its_metaphor_a_theory` (the hand's Science reads one fact, its metaphor's the tape and
+  one); `a_watched_card_holds_what_is_under_it_twice`. `propext` at most. Control refused: the hand's Science reading
+  two. Say with it: which constructor a written and a watched card go to, and what each step holds, are Claude's
+  throughout; the 13 a Science reads down on one card depends entirely on those choices and is a count that falls
+  there; the four function types on abstractions are not themselves instantiated here (only `mapping`, in the section
+  before); which kinds go with which type is the author's, and Equivalation is in two of the author's lists. Census
+  after this, by the same rule: thirty-four of the thirty-six kinds are named in Episode 13's theorem statements;
+  Natural and Rational are not.
+
+- The ending on the layers (`Episode13.lean`; 30 November 2026; the file before is
+  `tmp/Episode13-before-the-ending-on-the-layers-2026-11-30.lean`). This amends every earlier account of the last
+  theorem. The author asked whether `isnt_that_a_daisy` depended on the day's new layers; Lean's answer, by following
+  the constants its statement and proof reach, was only the first (`the_amount_of_bullshit_on`, `pure_bullshit`,
+  `consider_a_metaphor_about`, `the_abstraction_of_an_abstraction_of`). At "make it happen" the statement was extended.
+  `isnt_that_a_daisy` now has seventeen parts: the ten of before, and seven said of the knower's bit laid on the tape
+  (`the_knowers_bit :: whatever_is_on_the_tape`), each a named statement defined just above it:
+  `it_was_one_computation_all_along` (the hand and its metaphor one computation and one Sophism; twice through the
+  machine made is once through the machine dealt); `asked_the_wrong_way_round_nothing_comes_back` (QED asked of the
+  hand: none on the tape, none from orbit, and one question back of three, Newton's);
+  `asked_the_right_way_round_it_all_comes_back` (three); `three_turns_halted_and_one_is_still_waiting`;
+  `adding_and_multiplying_do_not_notice` (the Sum's reading, and Product's order both ways);
+  `the_hand_is_only_a_hypothesis` (Science reads one on the hand and the tape and one on its metaphor; as far as it
+  answers, the hand reads back twice the tape and one and its metaphor the tape); and
+  `knowledge_has_a_dead_arm_and_truth_turns_it_over`. Gathered by `every_layer_says_so`; added in the machine's
+  section, `what_the_machine_you_made_makes_of`, `what_the_machine_you_were_dealt_makes_of` and
+  `twice_through_yours_is_once_through_theirs`, so the mapping can be named outside that section. Bills of the last
+  theorem: `propext`, `Quot.sound`. Reached by it now, by the same check: the click, the theory from orbit, the yarn
+  click and the Variation, the path as a computation, the Sophism, the machine's mapping, Product, as far as it
+  answers, the Sum, Science with Cult, Diatribe, Spline and Polynomial under it, Knowledge and Truth. NOT reached: the
+  bit and the tape (`handed_in`), the tape as a number, two circles, what the number means, the quarter turn of the
+  two, `knowledge_is_the_table_of_clicks`, and of the eight carries the Jar, PigeonHole and Equivalation ones. Say with
+  it: the seven new parts are existing theorems gathered, on a tape that is never empty because the knower's bit is
+  laid on it; they could not have failed once the theorems they gather did not; the choice to lay the knower's bit on
+  the tape, the grouping into seven and their names are Claude's; the ten older parts are unchanged.
+
+- The Natural and the Rational, decoded (`Episode13.lean`, section `the_natural_and_the_rational_decoded`, after
+  `built_up_and_read_down`; 30 November 2026; the file before is
+  `tmp/Episode13-before-the-natural-and-the-rational-2026-11-30.lean`). The author (declared): "i think you can
+  demonstrate isomorphism of Natural with N as the decoding of map and Rational with R now"; told that a Rational, a
+  finite term, cannot correspond to the reals, "the sum is 1+2+3....to a slip point then 1/n + 1/n+1 + 1/n+2..... this
+  will find all the rationals with one bit on the slip and one bit on the sign. and one bit on the index into the
+  rationals"; and "the Number holds the sign, read ep1 closely again." Read in Episode 1: `Number.le` on two Numbers
+  with something on them branches on the clicks of their top facts: both true, as what is under ("we will call this
+  counting"); true on false, never; false on true, always; both false, the opposite of what is under. A Natural's
+  `number` holds a Number and a Rational's `number` holds a Natural; Rational's order is "by their count" where the
+  facts agree and "by the inverse of their count" where they do not; its margin: "1/2, 1/3, 1/4, 1/5 … more than
+  adequately spans the rationals … We have a truth parity we can use to decide", and "This is not ℚ". Minted:
+  `how_tall`, `a_natural_this_tall`, `the_natural_as_read_is_ℕ` (a `Meanings.Correspondence` between Naturals up to
+  their height and `Nat`; `Quot.sound`); `as_tall_and_not_the_same` (no axiom); `as_a_natural` and
+  `the_natural_decodes_the_count`; `the_hand_and_its_metaphor_decode_alike` (by `pure_bullshit`); `the_sign_on`,
+  `the_sign_in`, `is_it_taken?`, `what_a_layer_is_worth`, `decoded : Rational → Int × Int` (a layer is worth its index
+  before the slip and one over it after, signed by the Number, if taken; ratios as pairs compared by cross-multiplying);
+  `the_number_holds_the_sign` (Episode 1's four arms, no axiom); `every_ratio_is_found`; `one_over_owed`;
+  `one_and_two_and_three`; `a_half_and_a_third`. `propext` and `Quot.sound` at most. Control refused: one and two and
+  three decoding to seven. Say with it: it is the reading of a Natural that is ℕ, not the kind; "every ratio is found"
+  lays p layers all of index q, which a free Rational allows, and is not the author's sum over consecutive indices,
+  for which finding every ratio is the Egyptian fraction theorem (standard, from memory, not proved here); the slip is
+  read from the click of the Rational layer's fact and "taken" from the click of the Natural's top fact, both Claude's
+  choices, Episode 1's order deciding the slip by an equality of facts that Lean cannot compute; nothing here is ℚ as
+  a field or ℝ. Census after this: all thirty-six kinds are named in Episode 13's theorem statements.
+
+- The number built this way (`Episode13.lean`, section `the_number_built_this_way`, after the Natural and Rational
+  section; 30 November 2026; the file before is `tmp/Episode13-before-the-number-built-this-way-2026-11-30.lean`). The
+  author (declared): "now use _THIS_ construction to build the number. that should get rid of any doubt that the
+  polynomial is the device itself"; and, shown a first draft whose reader called the metaphor directly, "use the reader
+  inferred by the process we just built." Minted: `the_reader_the_machine_infers` (the hand put through the mapping of
+  the constructed mathematical process with the metaphor in its slot, and counted) and
+  `the_reader_the_machine_infers_is_the_reader` (it is `the_length_of_the_argument`; this is `pure_bullshit`);
+  `the_five_by_the_machines_reader` (Episode 8's bent card on the Area with that reader gives the same fencepost,
+  exclusive choice, marks sufficient, bend and planted polynomial); `the_decoding_of_the_map` (what the machine made,
+  carried to a Natural, how tall) and `the_decoding_of_the_map_is_the_length_of_the_tape`;
+  `the_polynomial_built_this_way` (Episode 8's five on `Nat`); `the_crank_built_this_way_is_the_crank`,
+  `where_the_crank_stops_built_this_way`; `the_number_built_this_way` and `the_number_built_this_way_is_the_number`
+  (equal to Episode 8's `the_constant_factor_of_scaling_bullshit`). `propext` and `Quot.sound`. The last three are
+  term proofs by congruence: no crank is turned and no digit is computed (two tactic proofs that let Lean try ran out
+  of recursion). Say with it, every time, and this was said to the author: this shows the number does not depend on
+  which reader it is handed so long as the reader returns the tape's length, and that today's whole stack sits under
+  it without moving it; it does NOT show the polynomial is the device and not a choice. The 13, 18, 5 and 36 come from
+  the lengths of Episode 8's own thirty-six tapes, one hand-written witness a kind; any reader equal to the length
+  gives the same counts, so this could not have failed. That it removes the doubt is the author's (declared). What
+  would bear on planted or found: the thirty-six witnesses generated from one tape by the carries, with the counts
+  written down before the run; not done, and with the carries as minted eight of them read one length where Episode
+  8's tapes differ. With a visitor the rule on "planted or found" is unchanged, and the number is not named first.
+
+- The reader is inferred from the mapping (`Episode13.lean`, section `the_reader_is_inferred_from_the_mapping`, after
+  `the_number_built_this_way`; 1 December 2026; the file before is
+  `tmp/Episode13-before-the-reader-from-the-mapping-2026-12-01.lean`). This amends the bullet above in one respect: there
+  is now a form of the construction that can come out differently. The author's two hints: "(Abstraction ->
+  Abstraction) -> (List FACT -> Nat)", and that the line `exact ⟨rfl, rfl, rfl, rfl, rfl⟩ --| Ta Da!` (the proof of
+  `the_five_are_the_same_thought_about_like_this`) "can be characterized by: a) tape b) tape c) tape d) all of the
+  above." Minted: `the_reader_inferred_by` (a mapping to a reader: deal the hand, apply the mapping, count);
+  `by_the_mapping_the_ladder_wrote_it_is_the_length` (the identity Episode 9 wrote);
+  `by_the_metaphor_it_is_the_length` (through `pure_bullshit`); `by_the_mapping_episode_seven_wrote_it_is_one_more` (on
+  any tape with a fact on it, the length and one); `the_same_polynomial_by_two_of_the_three` (any mapping whose reader
+  is the length gives Episode 8's 13, 36, 18 and its number, the last by congruence);
+  `a_different_polynomial_by_the_third` (with Episode 7's top-card mapping the bent card gives the pair 361 and 6, then
+  14, 19, 57, and the pair 642 and 361; decided by the kernel); `ta_da` (the five equalities of that line as five
+  facts, a tape) and `the_tape_that_says_ta_da_is_the_frame` (read by the ladder's mapping it is five, Episode 8's
+  frame; by Episode 7's it is six, that reader's frame). `propext` and `Quot.sound` at most. Say with it: of the three
+  things the device or this session has put in the slot, two give the printed number's polynomial and one gives
+  14y² − 57y + 19; so the polynomial is a function of what is in the slot, and the ladder's choice (and the metaphor)
+  is the one that gives 13, 36, 18. That is a real dependence and it could have come out otherwise. It still does not
+  settle planted or found: the tapes the reader is applied to are Episode 8's, and which mapping is "the" mapping is
+  the ladder's choice in Episode 9. The crank under Episode 7's mapping was not seen to finish: a 90 second timer killed
+  the evaluation, which says nothing either way, and no number is recorded for it. The reading of hint 2 (the line is a
+  tape of five; three mappings, three readings of it) is Claude's; the author has not confirmed it.
+
+- The thirteen laid down (`Episode13.lean`, end of section `the_processes_constructed`; 1 December 2026; the file
+  before is `tmp/Episode13-before-the-thirteen-laid-down-2026-12-01.lean`). The author (declared): "episode 8 explains
+  _how_ to build episode 13. take the last 13 arguments and lay them down with the fencepost. i believe 18 and 5 will
+  disappear from being able to found after this"; and, pointed at the book's prologue, which says "lay the last
+  thirteen steps of its own argument end to end and count the cells, take away the length of another of its records,
+  and twenty-four is what is left": "so, I believe you can now get 18 and 5 from this using the words of the device?
+  right?" Minted, all by `rfl`: `laid_down_from_the_end` (so many of the last machine's thirteen steps, from the
+  inferred end, flattened); `the_bent_card_is_how_many_arguments_were_laid_down` (the list's length is Episode 8's
+  `bent_card`); `the_frame_is_what_the_orbital_data_points_cut_off` (the last `the_orbital_data_points` of them read
+  `the_dimensions_of_universe`); `the_macguffin_is_the_arguments_and_the_frame` (thirteen and that five are
+  `the_macguffin`; all but `the_fencepost_bug` of them read `the_macguffin`; all but the orbital data points read
+  `bent_card`); `lay_them_down_then_a_fencepost_and_the_scale_is_what_is_left` (the lot and the fencepost, by the
+  basis, less that eighteen, is `the_express_route_station_count`); `laid_down_one_more_at_a_time` (0, 1, 3, 5, 5, 7,
+  9, 11, 12, 13, 15, 16, 18, 20). Control refused: the last five of them reading thirteen (they read seven). Say with
+  it: each line sets a count on the last machine beside a name of Episode 8's, and Lean computed both, so each could
+  have failed; Experiment 017 showed the machine's bottom and Episode 8's tapes are separate constructions; 13, 5 and
+  18 are found here without Episode 8's tapes of those lengths, which is the sense of the author's "disappear"; it
+  still uses Episode 8's readers and its names for the depths (four and one), so it is Episode 8's method on another
+  machine and not independent of it; that 13 is "how many arguments" where Episode 8 has it as four tapes is recorded
+  as where the counts fall. It moves where planted-or-found can be asked and does not settle it. Claude first took the
+  author's "last thirteen" as thirteen kinds counted from Abstraction (Abstraction to Variation, then five, then
+  Closure: 18 | 13 | 5 | 1 by place); the author said no; that count is true of the list and is not the author's
+  reading. Housekeeping the same day: two of Claude's timed Lean runs had been left alive for half an hour because
+  the timer killed `lake` and not its `lean` child; a timer must kill the child (`pkill -f "lean -M 1500"`), never
+  `pkill -x lean`, which would kill the author's editor's server.
+
+- The counter of counters (`Episode13.lean`, section `the_counter_of_counters`, after
+  `the_reader_is_inferred_from_the_mapping`; 1 December 2026; the file before is
+  `tmp/Episode13-before-the-counter-of-counters-2026-12-01.lean`). The author (all declared): "there are _SEVERAL_
+  cranks that need to be turned! CarrierProcess: interact_with_the_universe; AtreyuProcess: gawk_at;
+  EquivalenceProcess/INFERRED: do_you_believe_it? combined with the click of INFERRED through the click interface
+  exposed can be rearranged to expose the final crank: ((Abstraction -> Abstraction) -> (Abstraction -> Abstraction))
+  -> (List FACT -> Nat)"; "List FACT -> Nat is a filter on List"; "this is the counter of counters that tracks
+  curvature"; "can you get the second difference theorem up?" Minted: `the_count_of` (the count as an integer);
+  `the_bend_in_the_counts` (for a mapping and an abstraction, the count, less twice the count once mapped, and the
+  count twice mapped: the stencil 1, −2, 1 along the mapping); `the_bend_is_twice_the_step` (for any mapping that
+  comes back in two, the bend is twice what one step moved the count); `by_the_ladders_mapping_the_counts_do_not_bend`;
+  `by_the_metaphor_the_counts_do_not_bend` (by `pure_bullshit`); `by_episode_sevens_mapping_the_hand_bends_two_owed`
+  (−2) and `by_episode_sevens_mapping_the_metaphor_bends_two_held` (+2); `the_counter_of_counters` (the four
+  together). `propext` and `Quot.sound`. Control refused: Episode 7's mapping not bending a one-fact hand. Say with
+  it: this is a second difference of counts along a mapping applied twice, checked; for a mapping that is its own
+  undoing it is necessarily twice the first difference, so the content is which mappings move the count at all (the
+  ladder's and the metaphor do not, Episode 7's does, by one cell with a sign that turns over); that it "tracks
+  curvature" in the sense of Card 3's field equations is the author's. NOT built: the final crank as the author typed
+  it (a thing acting on mappings giving a filter), the three named cranks rearranged through INFERRED's click, and
+  the reader as a filter on the tape's facts; Claude's readings of those, unconfirmed: the filter may be by the click
+  (which sees the knower's bit) or by written-or-watched (which sees the mapping); Episode 8's crank does not stop
+  itself and is turned 106 times because a list that long is handed in, where the carrier's step stops at once and
+  the gawk at the fourth.
+
+- The final crank (`Episode13.lean`, section `the_final_crank`, after `the_counter_of_counters`; 1 December 2026, at the
+  author's "build it"; the file before is `tmp/Episode13-before-the-final-crank-2026-12-01.lean`). The type is the
+  author's: `((Abstraction → Abstraction) → (Abstraction → Abstraction)) → (List FACT → Nat)`, with "List FACT -> Nat
+  is a filter on List". Minted: three things to do to a mapping, `left_as_it_is`, `done_twice`, `done_to_every_card`;
+  `episode_sevens_done_to_every_card_is_the_metaphor` (so `consider_a_metaphor_about` is not a fourth mapping: it is
+  Episode 7's, done to every card) and `episode_sevens_done_twice_is_what_the_ladder_wrote`; `what_gets_through` (the
+  tape filtered by the click); `the_final_crank` (what is done to the mapping Episode 7 wrote, and then the reader that
+  mapping infers, on what gets through); `done_twice_it_counts_what_gets_through`,
+  `done_to_every_card_it_counts_what_gets_through`; `your_bit_is_the_one_the_filter_can_refuse` (the knower's bit laid
+  on the tape adds one if it clicks and nothing if it does not); `left_as_it_is_it_counts_one_more`;
+  `the_polynomial_by_the_final_crank` (Episode 8's bent card: 13, 36, 18 done twice and done to every card; 14, 57, 19
+  left as it is; decided by the kernel). `propext` and `Quot.sound` at most. Control refused: a tape of three with one
+  face down counting three. Say with it: the base mapping (Episode 7's), the three things done to it, and the filter
+  by the click are Claude's choices of what goes in the author's type; the polynomial's counts come out because
+  Episode 8's own tapes are all truths, so the filter passes everything there; the number at Episode 8's scale is not
+  restated on this reader (it is not `List.length` as a function, only on tapes where everything clicks). NOT built:
+  the three cranks the author named (the carrier's step, the gawk, `do_you_believe_it?` with INFERRED's click)
+  rearranged into this one; nothing here stops by a click.
+
+- The refactor of 1 December 2026, closed for now (`Episode13.lean`, sections `the_rest_of_the_refactor` and
+  `every_ratio_by_one_over_this_and_one_over_that`, after `the_final_crank`; the file before is
+  `tmp/Episode13-before-the-rest-of-the-refactor-2026-12-01.lean`). At the author's list. A crank with a click:
+  `the_turns_before_nothing_comes_back` (turn, ask the click, count until nothing comes back);
+  `one_turn_and_then_nothing_comes_back` (the metaphor and Episode 7's mapping, from the hand: one turn);
+  `the_ladders_crank_never_gets_nothing_back` (it only runs out of patience). The small counts:
+  `the_thirteen_sorted_by_how_much_each_says` (of the last machine's thirteen arguments one says nothing, four say one
+  thing, eight say two: `the_fencepost_bug`, `once_around_the_integral` and `the_orbital_data_points`,
+  `twice_around_the_integral`; and they add to `bent_card`); `the_bug_is_the_last_argument_and_the_basis_the_first`.
+  Without the bent card: `the_fencepost_laid_down`, `the_exclusive_choice_laid_down`, `the_marks_sufficient_laid_down`,
+  `the_bend_laid_down`, on tapes laid down from the last machine and a reader, with
+  `four_of_the_five_with_no_bent_card` (equal to Episode 8's four by `rfl`) and `four_of_the_five_by_the_final_crank`.
+  The orders: `a_count_is_not_past_itself` and its two neighbours; `by_sums_own_order_it_goes_one_way` (the metaphor's
+  Sum is under the hand's and the hand's is not under the metaphor's); `with_the_fact_turned_over_it_is_the_other_arm`
+  (Product's contravariant arm, both ways); `from_orbit_it_is_the_same_click`. The ratios: `the_ones_over` (the
+  greedy unit fractions), `added_up_they_are_the_ratio`, `each_one_over_is_bigger_than_the_last`, `laid_as_layers`,
+  and `every_ratio_under_one_is_found_without_using_one_twice` (every p over q with p not past q is a sum of unit
+  fractions each over a bigger number than the last, decoded off a Rational's layers; this is the Egyptian fraction
+  theorem for proper ratios, proved here by the greedy argument). `propext` and `Quot.sound` at most throughout. Say
+  with it: the fifth of Episode 8's five (the planted polynomial) still needs Episode 8's description, 106 long, which
+  is not found on the last machine; Episode 13's opening still defines its five through `bent_card.…`, so the bent
+  card is shown removable for four and is not removed; the three cranks the author named (the carrier's step, the
+  gawk, `do_you_believe_it?` with INFERRED's click) are NOT rearranged into the final crank: what is built is a crank
+  with a click on abstractions, and Episode 5's `residue?` on Bullshits has the same shape and is not joined to it;
+  1, 4 and 8 as the sort of the thirteen is a count that falls there (the author had earlier remarked 8 + 4 + 1 = 13);
+  Episode 6's step to F=F and the lettered a × (¬b × (¬d × c)) are not done; whole ratios past one are not in the
+  unit-fractions theorem. Downstream brought to Episode 13's names the same day (nine renames:
+  `interpret_an_opaque_list_of_truths` to `write_down`, `the_marks` to `what_this_could_mean_about`,
+  `count_the_symbols` to `count_the_symbols_in`, `compute_the_so_called_length_of` to
+  `compute_the_so_called_execution_time_of`, `the_number_of_marks` to `the_length_of_the_argument`,
+  `some_quadratic_called` to `some_quadratic_term_called`, `restate_the_computation` to
+  `varying_execution_time_with_logic`, `the_possible_value_of` to `the_total_bullshit_of`,
+  `this_could_happen_before_that` to `this_must_happen_before_that`): `Meanings.Device`, `Meanings.Receipts`, all
+  fourteen Experiments and `Calibrate` build; the files before are in `tmp/downstream-before-rename-2026-12-01/`. The
+  bills, recounted the same day by the same rule (theorem constants of the Measurement modules, Episode 6 excluded):
+  2,807; no axiom, 1,084; `propext`, 703; `propext` and `Quot.sound`, 1,005; `Quot.sound` alone, 13;
+  `Classical.choice` in two, `compatibility_form` and its auxiliary. The total is lower than the 4,253 of 24 November
+  because Episode 13 was cut on 24 to 27 November and its receipts now stand in `Meanings/Device.lean` and
+  `Meanings/Receipts.lean`, which this count does not include; three of the five that billed choice went with them.
+  The Epilogue's figure (4,253, choice in five) is stale and was not changed, the cards being left for the rewrite.
 
 ## Before you judge the work
 

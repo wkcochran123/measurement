@@ -53,8 +53,8 @@ theorem the_word_fits_the_projection_whatever_the_knower_says :
 --| COMPILE AND EXECUTE.  Read the word out as a tape and write the tape as an abstraction: a compile for every fact and
 --| then an execute for every fact.  What execute counts is what compile built, whatever the knower's four bits.
 theorem compiled_and_executed_the_word_is_one_count (a c b the_fourth : Bool) :
-    compute_the_so_called_length_of (the_marks (the_word a c b the_fourth).riemann_integrate)
-      = compute_the_length_of (count_the_symbols (the_marks (the_word a c b the_fourth).riemann_integrate)) :=
+    compute_the_so_called_execution_time_of (what_this_could_mean_about (the_word a c b the_fourth).riemann_integrate)
+      = compute_the_length_of (count_the_symbols_in (what_this_could_mean_about (the_word a c b the_fourth).riemann_integrate)) :=
   the_number_of_interpretable_symbols_is_the_number_of_marks _
 
 --| WHAT IT SAYS.  The count does not see the knower's bits.  The word does hold them: read by its clicks, the four cells
