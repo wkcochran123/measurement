@@ -3479,6 +3479,43 @@ theorem from_orbit_it_is_the_same_click : ∀ a_card the_other : Abstraction,
   intro a_card the_other
   cases the_other <;> exact whatever_comes_back _ _ _
 
+--| Lay the thirteen down.  Then a fencepost.
+noncomputable def the_thirteen_and_a_fencepost : List FACT :=
+  laid_down_from_the_end 13 ++ carefully_chosen_variable_names.equivalation
+
+--| Now count to five.  And the fencepost.
+noncomputable def counted_to_five : List FACT :=
+  (List.replicate the_dimensions_of_universe the_thirteen_and_a_fencepost).flatten ++ carefully_chosen_variable_names.equivalation
+
+--| It is as long as everything Episode 8 had to say.  A hundred and six.
+theorem counted_to_five_it_is_as_long_as_the_whole_description :
+      the_thirteen_and_a_fencepost.length = (laid_down_from_the_end 13).length + the_fencepost_bug
+    ∧ counted_to_five.length = the_thirteen_and_a_fencepost.length * the_dimensions_of_universe + the_fencepost_bug
+    ∧ counted_to_five.length = episode8_description.length := ⟨rfl, rfl, rfl⟩
+
+--| Episode 8 counts too.  One.  Two.  Then three and every kind after it.  One and two are five marks.
+theorem episode_eight_counts_to_three_and_the_first_two_are_five :
+      one.peano.length + two.peano.length = the_dimensions_of_universe
+    ∧ episode8_description.length = one.peano.length + two.peano.length + 101 := ⟨rfl, rfl⟩
+
+--| The fifth of the five.  The house.  No bent card.
+noncomputable def the_planted_polynomial_laid_down (a_reader : List FACT → Nat) : Nat × Nat :=
+  (a_reader counted_to_five * (the_fencepost_laid_down a_reader).2, (the_fencepost_laid_down a_reader).1)
+
+--| All five.  Episode 8's own numbers, off the last machine, and its bent card nowhere in them.
+theorem all_five_with_no_bent_card :
+      the_fencepost_laid_down List.length = the_first_step_of_the_proof_is_to_eschew_the_naturals_unless_proven_to_exist_without_peano
+    ∧ the_exclusive_choice_laid_down List.length = an_exact_polynomial_description
+    ∧ the_marks_sufficient_laid_down List.length = the_number_of_symbols_that_must_be_written_to_express_this
+    ∧ the_bend_laid_down List.length = the_trace_of_truth_in_the_device
+    ∧ the_planted_polynomial_laid_down List.length = the_meaningless_symbols := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+--| And by the final crank: five hundred and thirty over three hundred and twenty-four.  The house.
+theorem the_house_by_the_final_crank :
+    the_planted_polynomial_laid_down (the_final_crank done_to_every_card) = (530, 324) := by
+  simp only [the_planted_polynomial_laid_down, the_fencepost_laid_down, done_to_every_card_it_counts_what_gets_through]
+  rfl
+
 end the_rest_of_the_refactor
 
 section every_ratio_by_one_over_this_and_one_over_that
@@ -3617,6 +3654,165 @@ theorem three_quarters_and_five_sixths :
     the_ones_over 3 3 4 = [2, 4] ∧ the_ones_over 5 5 6 = [2, 3] ∧ the_ones_over 4 4 13 = [4, 18, 468] := by decide
 
 end every_ratio_by_one_over_this_and_one_over_that
+
+section three_products_and_the_one_inferred
+open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
+
+--| Three ways to make one tape of two.  You have seen them on the Area.  Beside.  Each for each.  Taken away.
+def laid_on_top_of : Abstraction → Abstraction → Abstraction
+  | .satire_about _, what_is_under => what_is_under
+  | .compile a_fact an_encoding the_rest, what_is_under => .compile a_fact an_encoding (laid_on_top_of the_rest what_is_under)
+  | .execute a_fact an_encoding the_rest, what_is_under => .execute a_fact an_encoding (laid_on_top_of the_rest what_is_under)
+def each_for_each_card : Abstraction → Abstraction → Abstraction
+  | .satire_about a_fact, _ => .satire_about a_fact
+  | .compile _ _ the_rest, the_other => laid_on_top_of the_other (each_for_each_card the_rest the_other)
+  | .execute _ _ the_rest, the_other => laid_on_top_of the_other (each_for_each_card the_rest the_other)
+def taken_off : Abstraction → Abstraction → Abstraction
+  | .satire_about a_fact, _ => .satire_about a_fact
+  | what_is_left, .satire_about _ => what_is_left
+  | .compile _ _ this, .compile _ _ that => taken_off this that
+  | .compile _ _ this, .execute _ _ that => taken_off this that
+  | .execute _ _ this, .compile _ _ that => taken_off this that
+  | .execute _ _ this, .execute _ _ that => taken_off this that
+
+--| One card written.  One card watched.  Three of them in a row, every way there is.  Eight.
+def one_card_written : Abstraction := .compile zero δδxᵢ carefully_chosen_variable_names
+def one_card_watched : Abstraction := .execute zero δδxᵢ carefully_chosen_variable_names
+def three_cards_every_way : List (Abstraction × Abstraction × Abstraction) :=
+  [(one_card_written, one_card_written, one_card_written), (one_card_written, one_card_written, one_card_watched),
+   (one_card_written, one_card_watched, one_card_written), (one_card_written, one_card_watched, one_card_watched),
+   (one_card_watched, one_card_written, one_card_written), (one_card_watched, one_card_written, one_card_watched),
+   (one_card_watched, one_card_watched, one_card_written), (one_card_watched, one_card_watched, one_card_watched)]
+
+--| a × (b × c).  (a × b) × c.  Does each one click?
+def bracketed_both_ways (a_product : Abstraction → Abstraction → Abstraction) : List (Bool × Bool) :=
+  three_cards_every_way.map (fun three_cards =>
+    ((does_this_click_with_that? three_cards.1 (a_product three_cards.2.1 three_cards.2.2)).isSome,
+     (does_this_click_with_that? (a_product three_cards.1 three_cards.2.1) three_cards.2.2).isSome))
+
+--| Both.  Only the one.  Only the other.  Neither.
+def sorted_four_ways (what_clicked : List (Bool × Bool)) : Nat × Nat × Nat × Nat :=
+  ((what_clicked.filter (fun both_ways => both_ways.1 && both_ways.2)).length,
+   (what_clicked.filter (fun both_ways => both_ways.1 && !both_ways.2)).length,
+   (what_clicked.filter (fun both_ways => !both_ways.1 && both_ways.2)).length,
+   (what_clicked.filter (fun both_ways => !both_ways.1 && !both_ways.2)).length)
+
+--| Five and one and one and one.  Twice.  And four and four.  The five are one answer: there is your five to one.
+theorem three_products_bracketed_both_ways :
+      sorted_four_ways (bracketed_both_ways laid_on_top_of) = (5, 1, 1, 1)
+    ∧ sorted_four_ways (bracketed_both_ways each_for_each_card) = (5, 1, 1, 1)
+    ∧ sorted_four_ways (bracketed_both_ways taken_off) = (4, 4, 0, 0) := by decide
+
+--| Two of them count alike.  They are not alike.  Which three cards get nothing is not the same three cards.
+theorem two_products_count_alike_and_are_not_alike :
+      sorted_four_ways (bracketed_both_ways laid_on_top_of) = sorted_four_ways (bracketed_both_ways each_for_each_card)
+    ∧ bracketed_both_ways laid_on_top_of ≠ bracketed_both_ways each_for_each_card := by decide
+
+--| So it takes the third to tell the first two apart.  And the fourth is the click you asked all three with.
+theorem it_takes_three_to_infer_the_last_one :
+      bracketed_both_ways taken_off ≠ bracketed_both_ways laid_on_top_of
+    ∧ bracketed_both_ways taken_off ≠ bracketed_both_ways each_for_each_card
+    ∧ (bracketed_both_ways taken_off).all (fun both_ways => both_ways.1) = true := by decide
+
+--| THE ATOM.  Take a way of making one tape of two.  Does the order matter?  That is a statement.  Its click is the atom.
+def the_order_does_not_matter (a_product : Abstraction → Abstraction → Abstraction) : Prop :=
+  ∀ this that : Abstraction, a_product this that = a_product that this
+
+def the_atom_of (a_product : Abstraction → Abstraction → Abstraction)
+    (the_knowers_click : Decidable (the_order_does_not_matter a_product)) : FACT :=
+  { truth := the_order_does_not_matter a_product, click := the_knowers_click }
+
+--| A reader is whoever cannot see the swap.
+def cannot_see_the_swap {what_is_read : Type} (a_reader : Abstraction → what_is_read)
+    (a_product : Abstraction → Abstraction → Abstraction) : Prop :=
+  ∀ this that : Abstraction, a_reader (a_product this that) = a_reader (a_product that this)
+
+def how_much_was_written (an_abstraction : Abstraction) : Nat := compute_the_length_of (count_the_symbols_in an_abstraction)
+
+--| Lay one on the other: what was written is what was written on each.
+theorem laid_on_top_what_was_written_adds_up : ∀ this that : Abstraction,
+    how_much_was_written (laid_on_top_of this that) = how_much_was_written this + how_much_was_written that
+  | .satire_about _, that => by
+      show how_much_was_written that = 0 + how_much_was_written that
+      omega
+  | .compile _ _ the_rest, that => by
+      show how_much_was_written (laid_on_top_of the_rest that) + 1 = how_much_was_written the_rest + 1 + how_much_was_written that
+      rw [laid_on_top_what_was_written_adds_up the_rest that]; omega
+  | .execute _ _ the_rest, that => by
+      show how_much_was_written (laid_on_top_of the_rest that) = how_much_was_written the_rest + how_much_was_written that
+      exact laid_on_top_what_was_written_adds_up the_rest that
+
+--| On the tape the order matters.  The top card is not the same card.
+theorem on_the_tape_the_order_matters : ¬ the_order_does_not_matter laid_on_top_of := fun it_does_not =>
+  Abstraction.noConfusion (it_does_not one_card_written one_card_watched)
+
+--| The count cannot see it.  The top card can.
+theorem the_count_cannot_see_the_swap_and_the_top_card_can :
+      cannot_see_the_swap how_much_was_written laid_on_top_of
+    ∧ ¬ cannot_see_the_swap what_the_top_card_says laid_on_top_of := by
+  refine ⟨fun this that => ?_, fun it_cannot => Bool.noConfusion (it_cannot one_card_written one_card_watched)⟩
+  rw [laid_on_top_what_was_written_adds_up, laid_on_top_what_was_written_adds_up]; omega
+
+--| Each for each, and taken off: even the count can see those.  There is the other variation.
+theorem the_count_can_see_the_other_two_swapped :
+      ¬ cannot_see_the_swap how_much_was_written each_for_each_card
+    ∧ ¬ cannot_see_the_swap how_much_was_written taken_off :=
+  ⟨fun it_cannot => absurd (it_cannot one_card_watched one_card_written) (by decide),
+   fun it_cannot => absurd (it_cannot (laid_on_top_of one_card_written one_card_written) one_card_written) (by decide)⟩
+
+--| So the atom, as it is on the tape, clicks false.  You hand that click in.  Lean will not look at every tape for you.
+def the_atom_on_the_tape : FACT := the_atom_of laid_on_top_of (.isFalse on_the_tape_the_order_matters)
+
+--| And the atom as a reader has it is the zero.  The same zero.  It was the zero all along.
+def the_atom_as_a_reader_has_it : FACT :=
+  { truth := cannot_see_the_swap how_much_was_written laid_on_top_of
+    click := .isTrue the_count_cannot_see_the_swap_and_the_top_card_can.1 }
+
+theorem the_atom_is_the_zero_to_a_reader_and_not_on_the_tape :
+      the_atom_as_a_reader_has_it = zero
+    ∧ the_representation.the_click the_atom_on_the_tape = false
+    ∧ the_atom_on_the_tape ≠ zero :=
+  ⟨two_facts_that_are_true_are_one_fact _ _ the_count_cannot_see_the_swap_and_the_top_card_can.1 (@of_decide_eq_true _ zero.click rfl),
+   rfl,
+   fun they_are_one => Bool.noConfusion (congrArg the_representation.the_click they_are_one)⟩
+
+--| The reader just sees T T T T.  Eight times.
+theorem the_reader_just_sees_the_truth :
+    three_cards_every_way.map (fun three_cards =>
+        (laid_on_top_of three_cards.1 (laid_on_top_of three_cards.2.1 three_cards.2.2)).equivalation)
+      = List.replicate 8 [zero, zero, zero, zero] := rfl
+
+--| Laid on top, the brackets do not matter to the tape.  Four tapes are three are two are one.
+theorem laid_on_top_the_brackets_do_not_matter : ∀ this that the_other : Abstraction,
+    laid_on_top_of (laid_on_top_of this that) the_other = laid_on_top_of this (laid_on_top_of that the_other)
+  | .satire_about _, _, _ => rfl
+  | .compile a_fact an_encoding the_rest, that, the_other => by
+      show Abstraction.compile a_fact an_encoding (laid_on_top_of (laid_on_top_of the_rest that) the_other) = _
+      rw [laid_on_top_the_brackets_do_not_matter the_rest that the_other]; rfl
+  | .execute a_fact an_encoding the_rest, that, the_other => by
+      show Abstraction.execute a_fact an_encoding (laid_on_top_of (laid_on_top_of the_rest that) the_other) = _
+      rw [laid_on_top_the_brackets_do_not_matter the_rest that the_other]; rfl
+
+--| Four cards, every way.  Sixteen.
+def four_cards_every_way : List (Abstraction × Abstraction × Abstraction × Abstraction) :=
+  ([one_card_written, one_card_watched].map (fun this => three_cards_every_way.map (fun the_rest => (this, the_rest)))).flatten
+
+--| (a × b) × (c × d).  a × ((b × c) × d).  (a × (b × c)) × d.  Three questions.  How many come back?
+def how_many_bracketings_click (four_cards : Abstraction × Abstraction × Abstraction × Abstraction) : Nat :=
+  ([does_this_click_with_that? (laid_on_top_of four_cards.1 four_cards.2.1) (laid_on_top_of four_cards.2.2.1 four_cards.2.2.2),
+    does_this_click_with_that? four_cards.1 (laid_on_top_of (laid_on_top_of four_cards.2.1 four_cards.2.2.1) four_cards.2.2.2),
+    does_this_click_with_that? (laid_on_top_of four_cards.1 (laid_on_top_of four_cards.2.1 four_cards.2.2.1)) four_cards.2.2.2].filter
+      Option.isSome).length
+
+--| Nine, three, three, one.  Three and one, by three and one.  The transition matrix, on four cards.
+theorem four_cards_three_brackets_nine_three_three_one :
+    ((four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 3)).length,
+     (four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 2)).length,
+     (four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 1)).length,
+     (four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 0)).length) = (9, 3, 3, 1) := by
+  decide
+
+end three_products_and_the_one_inferred
 
 section isnt_that_a_daisy
 open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table

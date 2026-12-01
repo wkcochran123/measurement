@@ -5790,6 +5790,71 @@ names the number.
   `Meanings/Receipts.lean`, which this count does not include; three of the five that billed choice went with them.
   The Epilogue's figure (4,253, choice in five) is stale and was not changed, the cards being left for the rewrite.
 
+- Counted to five (`Episode13.lean`, end of section `the_rest_of_the_refactor`; 1 December 2026; the file before is
+  `tmp/Episode13-before-counted-to-five-2026-12-01.lean`). This amends the bullet above: the fifth of Episode 8's five
+  is now off the last machine too. The author (declared): "you need to count to five now. that should get you
+  there." Minted, by `rfl`: `the_thirteen_and_a_fencepost` (the thirteen laid down and the bug's own tape);
+  `counted_to_five` (that, `the_dimensions_of_universe` times over, and the fencepost);
+  `counted_to_five_it_is_as_long_as_the_whole_description` (twenty-one, five times, and one, is
+  `episode8_description.length`, a hundred and six); `episode_eight_counts_to_three_and_the_first_two_are_five` (the
+  tapes of Episode 8's `one` and `two` are five marks, and the description is those and 101);
+  `the_planted_polynomial_laid_down`; `all_five_with_no_bent_card` (the five, on tapes laid down from the last machine
+  and `List.length`, are Episode 8's five); `the_house_by_the_final_crank` (530 and 324). `propext` and `Quot.sound`.
+  Control refused: counted to five being 105. Say with it: 106 can be reached other ways, and one was checked on
+  purpose (`bent_card` by `twice_around_the_integral` and the basis, 13 by 8 and 2, is also 106 by `rfl`), so that the
+  count to five lands there is checked and that it is the reason is not; the decomposition was taken at the author's
+  word; Episode 13's opening still defines its five through `bent_card.…` and was not changed. Everything downstream
+  was rebuilt on it and builds. Not committed at the time of writing.
+
+- Three products and the one inferred (`Episode13.lean`, section `three_products_and_the_one_inferred`, after the
+  unit-fractions section; 1 December 2026; the file before is `tmp/Episode13-before-three-products-2026-12-01.lean`).
+  The author (all declared): "the atoms and the readers are the next hurdle. I believe the atom is the click of
+  (Abstraction -> Abstraction -> Abstraction) -> Prop which is the commutation of the curry"; "a reader cannot see the
+  swap. the reader just sees TTTTTT. the clock is built in the head of the knower. it is inferred"; "i believe there
+  are four possibilities here: (a x (b x c)) -> click or no click; ((a x b) x c) -> click or no click ... the
+  transition matrix. (abstraction x abstrction) x (abstraction x abstraction) => abstraction x (abstraction x
+  abstraction) x abstraction => abstraction x abstraction x abstraction => Option Prop"; of the table below, "there is
+  the 5->1 you were looking for before"; "you need three different ones to infer the last one"; and "taken off is the
+  4 member fencepost of the other variation". Minted: three products on abstractions, the Area's three throws
+  written on cards, `laid_on_top_of`, `each_for_each_card`, `taken_off`; `three_cards_every_way` (three cards, each
+  written or watched: eight); `bracketed_both_ways` (for each, whether a against b-with-c clicks and whether
+  a-with-b against c clicks); `sorted_four_ways`; `three_products_bracketed_both_ways` (laid on top: 5, 1, 1, 1; each
+  for each: 5, 1, 1, 1; taken off: 4, 4, 0, 0; decided by the kernel);
+  `two_products_count_alike_and_are_not_alike` (the first two have the same four counts and not the same table);
+  `it_takes_three_to_infer_the_last_one` (the third differs from both, and bracketed the first way it always clicks).
+  `propext` at most. Say with it: the click reads the top card, so moving the brackets moves which card the first is
+  asked of, and that is the whole mechanism; all eight triples are tapes of the zero, so a reader of the tape sees
+  T T T each time and none of the table; the five in the first cell are four "a watched card in front" and one "three
+  written", which the click cannot tell apart; that the three products are the three throws and the fourth, less, is
+  the click, is Claude's reading of "three different ones"; that the five and one is the row of truths, that taken
+  off is the four-member fencepost of the other variation, and that this is the transition matrix are the author's.
+  NOT built: the atom as the click of a statement about a product (the commutation of the curry), the step from four
+  abstractions to three, and a definition of reader as what cannot see the swap. Downstream was not rebuilt after this
+  section.
+
+- The atom, the reader, and four cards (`Episode13.lean`, end of section `three_products_and_the_one_inferred`; 1
+  December 2026, at the author's "build all receipt"; the file before is `tmp/Episode13-before-the-atom-2026-12-01.lean`).
+  This amends the bullet above: its three "not built" are built. Minted: `the_order_does_not_matter` (of a product on
+  abstractions: this by that is that by this) and `the_atom_of` (that statement with a click handed in);
+  `cannot_see_the_swap` (of a reader and a product: the reader returns the same whichever way round);
+  `how_much_was_written`; `laid_on_top_what_was_written_adds_up`; `on_the_tape_the_order_matters`;
+  `the_count_cannot_see_the_swap_and_the_top_card_can`; `the_count_can_see_the_other_two_swapped` (each for each and
+  taken off are seen swapped even by the count); `the_atom_on_the_tape` (clicks false) and
+  `the_atom_as_a_reader_has_it`; `the_atom_is_the_zero_to_a_reader_and_not_on_the_tape` (the reader's atom is the
+  device's `zero`, by `propext`; the tape's atom is not); `the_reader_just_sees_the_truth` (the eight triples laid
+  out read as four zeros each, by `rfl`); `laid_on_top_the_brackets_do_not_matter` (laying on is associative as
+  abstractions; no axiom); `four_cards_every_way`, `how_many_bracketings_click` and
+  `four_cards_three_brackets_nine_three_three_one` (four cards, sixteen ways, three bracketings: all three click on
+  nine, two on three, one on three, none on one; decided by the kernel). `propext` and `Quot.sound` at most. Say with
+  it: the statement that the order does not matter ranges over all abstractions and Lean does not decide it; for one
+  product it is proved or refuted here and the click written by hand, and for products in general the click is an
+  argument, which is the sense in which the atom is the knower's; that the reader's atom equals `zero` is the opening
+  deal (any true fact is the truth) and could not have failed once the statement held; nine, three, three and one is
+  three and one by three and one because a watched card in front always clicks and a written one clicks once for each
+  written card behind it, so it follows from the click's rule; that it is the transition matrix is the author's. Which
+  product the atom is of (laying on top) and reading "reader" as the count are Claude's. All downstream files were
+  rebuilt on it and build. Not committed at the time of writing.
+
 ## Before you judge the work
 
 A local question (one definition, one build error) needs only the declaration
