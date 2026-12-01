@@ -3812,6 +3812,20 @@ theorem four_cards_three_brackets_nine_three_three_one :
      (four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 0)).length) = (9, 3, 3, 1) := by
   decide
 
+--| EPISODE 6.  T=T => T=(F=F) => T=(F=F)=T => (T=F)=(F=T).  Four cards.  Move the brackets.  It is one tape.
+--| Asked one way, nothing comes back.  Asked the other, it clicks.  Those looked like proofs.  They were brackets.
+theorem true_is_true_is_true_on_false_is_false_on_true :
+      does_this_click_with_that? (laid_on_top_of one_card_written one_card_watched)
+          (laid_on_top_of one_card_watched one_card_written) = none
+    ∧ (does_this_click_with_that? (laid_on_top_of one_card_written (laid_on_top_of one_card_watched one_card_watched))
+          one_card_written).isSome = true
+    ∧ (does_this_click_with_that? one_card_written one_card_written).isSome = true
+    ∧ laid_on_top_of (laid_on_top_of one_card_written one_card_watched) (laid_on_top_of one_card_watched one_card_written)
+        = laid_on_top_of (laid_on_top_of one_card_written (laid_on_top_of one_card_watched one_card_watched)) one_card_written
+    ∧ (does_this_click_with_that? (laid_on_top_of one_card_watched one_card_written)
+          (laid_on_top_of one_card_written one_card_watched)).isSome = true :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 end three_products_and_the_one_inferred
 
 section isnt_that_a_daisy

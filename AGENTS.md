@@ -5855,6 +5855,22 @@ names the number.
   product the atom is of (laying on top) and reading "reader" as the count are Claude's. All downstream files were
   rebuilt on it and build. Not committed at the time of writing.
 
+- Episode 6's reduction (`Episode13.lean`, end of section `three_products_and_the_one_inferred`; 1 December 2026; the
+  file before is `tmp/Episode13-before-episode-sixes-reduction-2026-12-01.lean`). The author (declared): "we just
+  implemented episode 6's reduction." Episode 6's margin: "T=T => T=(F=F) => T=(F=F)=T => (T=F)=(F=T)", and of the
+  steps, "Those look like proofs. They aren't." Minted, by `rfl`: `true_is_true_is_true_on_false_is_false_on_true`,
+  on four cards written, watched, watched, written: the pair on the pair, (written on watched) against (watched on
+  written), gets none; bracketed so the first is asked of the last it clicks; written against written clicks; the two
+  bracketings are one tape; and the other pair of pairs, (watched on written) against (written on watched), clicks.
+  Say with it: this is the line under Episode 6's theorem, as a statement about tapes and the click that reads the
+  top card; Episode 6's own theorem, that a statement about a thing and the same about its negation are equal because
+  both hold, is by `propext`, is imported by nothing, and is a different statement; the earlier bullets that list
+  "Episode 6's step to F=F" as not done are amended by this. What `isnt_that_a_daisy` uses directly from outside
+  Episode 13, checked the same day (84 direct constants, 68 in the statement): `FACT` (Episode 1), `Area` (Episode 2),
+  `you_re_a_daisy_if_you_do` (Episode 12), and from Episode 8 `all_possible_variables`, `the_free_variable_count`,
+  `the_fencepost_bug`, `the_macguffin`, `the_basis` and `Measurement.the_reading`; the rest is core Lean (`Int`,
+  `Nat`, `List`, `Prod`, the connectives and arithmetic).
+
 ## Before you judge the work
 
 A local question (one definition, one build error) needs only the declaration
