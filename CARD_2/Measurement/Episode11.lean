@@ -27,7 +27,7 @@ universe i j
 open «springer-verlag»
 
 -- THE GOSPEL: the record set in type, one verse a page.
-namespace THE_GOSPEL
+namespace published
 
 /-
 This is the trace
@@ -933,6 +933,6 @@ noncomputable def pressCheck (Box: Type i) (Pigeon: CarrierProcess Box)
       value := (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down (ULift.down top.register_value)))))))))))))))))))))))))))))))))))
       velocity := top.universe_id }
 
-end THE_GOSPEL
+end published
 
 end Measurement

@@ -102,7 +102,7 @@ def the_fencepost                        := bent_card.fencepost                 
 def an_exclusive_choice                  := bent_card.the_exact_Taylor_series_degree                Area the_length_of_the_argument
 def marks_sufficient_for_understanding   := bent_card.the_length_of_the_path_from_here_to_there     Area the_length_of_the_argument
 def the_bend_in_the_card                 := bent_card.the_measurement_degrees_of_freedom            Area the_length_of_the_argument
-def the_planted_polynomial               := bent_card.the_device_as_linear_operator_mapped_identity Area the_length_of_the_argument
+def the_planted_values                   := bent_card.the_device_as_linear_operator_mapped_identity Area the_length_of_the_argument
 
 def compute_the_length_of : Area → Nat
   | .tree _      => 0
@@ -191,8 +191,8 @@ theorem the_polynomial_deep_in_the_device :
       ∧ compute_the_length_of an_exclusive_choice                  = an_exact_polynomial_description
       ∧ compute_the_length_of marks_sufficient_for_understanding   = the_number_of_symbols_that_must_be_written_to_express_this
       ∧ compute_the_length_of the_bend_in_the_card                 = the_trace_of_truth_in_the_device
-      ∧ some_quadratic_term_called the_planted_polynomial          = the_meaningless_symbols := by
-  simp only [some_quadratic_term_called, the_fencepost, an_exclusive_choice, marks_sufficient_for_understanding, the_bend_in_the_card, the_planted_polynomial, an_exact_polynomial_description,
+      ∧ some_quadratic_term_called the_planted_values              = the_meaningless_symbols := by
+  simp only [some_quadratic_term_called, the_fencepost, an_exclusive_choice, marks_sufficient_for_understanding, the_bend_in_the_card, the_planted_values, an_exact_polynomial_description,
     the_number_of_symbols_that_must_be_written_to_express_this, the_trace_of_truth_in_the_device, the_meaningless_symbols,
     bent_card.fencepost, bent_card.the_exact_Taylor_series_degree, bent_card.the_length_of_the_path_from_here_to_there,
     bent_card.the_measurement_degrees_of_freedom, bent_card.the_device_as_linear_operator_mapped_identity,
@@ -219,7 +219,7 @@ def integer_part (some_value the_unit_integer : Area) : Area :=
 --| The Causal Law:
 @[reducible] def this_must_happen_before_that (this that : Area × Area) : Prop := ¬ (that.1 * this.2 < this.1 * that.2)
 
-theorem the_trick_to_exponentiation (base exponent : Area) : compute_the_length_of (more_power_baby! base exponent) =
+theorem exponentiating (base exponent : Area) : compute_the_length_of (more_power_baby! base exponent) =
                                                                           compute_the_length_of base ^ compute_the_length_of exponent := by
   induction exponent with
   | tree _ => rfl
@@ -239,7 +239,7 @@ def the_hidden_state_of_things := the_fencepost.2
 def the_proposed_behavior_of_the_device (this that : Bool) : Area :=
   if do_these_click? this that then an_exclusive_choice + the_hidden_state_of_things else the_hidden_state_of_things
 
-theorem the_device_orders_the_natural_numbers (the_smaller_number the_bigger_number : Area) :
+theorem relying_on_combinatorics (the_smaller_number the_bigger_number : Area) :
                       Number.le (the_value_of the_smaller_number) (the_value_of the_bigger_number) ↔
                                                     compute_the_length_of the_smaller_number ≤ compute_the_length_of the_bigger_number := by
   induction the_smaller_number generalizing the_bigger_number with
@@ -253,7 +253,7 @@ theorem the_device_orders_the_natural_numbers (the_smaller_number the_bigger_num
         simp only [the_value_of, Number.le, zero, FACT.Truth]
       rw [step, the_rest_of_the_symbols]; exact Nat.succ_le_succ_iff.symm
 
-theorem number_cannot_possibly_go_down (before after : Area) :
+theorem using_a_bullshit_ruler (before after : Area) :
                the_total_bullshit_of before ≤ the_total_bullshit_of after ↔ compute_the_length_of before ≤ compute_the_length_of after := by
   show Bullshit.le _ _ ↔ _
   cases before with
@@ -270,26 +270,26 @@ theorem number_cannot_possibly_go_down (before after : Area) :
                                                         (the_total_bullshit_of (.dt contravariant decoding_of the_rest_of_the_proof))
           ↔ Number.le (the_value_of running_value) (the_value_of the_rest_of_the_proof) := by
         simp only [the_total_bullshit_of, Bullshit.le, zero, FACT.Truth]; exact Iff.rfl
-      rw [some_bullshit_comparison, the_device_orders_the_natural_numbers]; exact Nat.succ_le_succ_iff.symm
+      rw [some_bullshit_comparison, relying_on_combinatorics]; exact Nat.succ_le_succ_iff.symm
 
-def apparent_difference_of_proposed_covariance      := the_proposed_behavior_of_the_device true true  - the_proposed_behavior_of_the_device false false
-def apparent_difference_of_proposed_contravariance  := the_proposed_behavior_of_the_device false true - the_proposed_behavior_of_the_device true false
+def the_apparent_difference_of_proposed_covariance      := the_proposed_behavior_of_the_device true true  - the_proposed_behavior_of_the_device false false
+def the_apparent_difference_of_proposed_contravariance  := the_proposed_behavior_of_the_device false true - the_proposed_behavior_of_the_device true false
 
 theorem apparently_true_facts :
-    (Quot.mk some_bullshit_comparison (the_total_bullshit_of apparent_difference_of_proposed_covariance) : Quot some_bullshit_comparison)
-      = Quot.mk some_bullshit_comparison (the_total_bullshit_of apparent_difference_of_proposed_contravariance) :=
-  Quot.sound (r := some_bullshit_comparison) ((number_cannot_possibly_go_down _ _).2 (by decide))
+    (Quot.mk some_bullshit_comparison (the_total_bullshit_of the_apparent_difference_of_proposed_covariance) : Quot some_bullshit_comparison)
+      = Quot.mk some_bullshit_comparison (the_total_bullshit_of the_apparent_difference_of_proposed_contravariance) :=
+  Quot.sound (r := some_bullshit_comparison) ((using_a_bullshit_ruler _ _).2 (by decide))
 
 
 section you_the_reader_explains
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions
+open «springer-verlag» published the_representation assembly_instructions
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
   rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35
 noncomputable def what_the_reader_figured_out : A_TRUTH_ABOUT FACT the_first_card rung30 rung31 :=
   { you_the_reader := rung36.you_the_reader
-    TRUE := the_total_bullshit_of.{0,0} apparent_difference_of_proposed_covariance
-    a_constant := the_total_bullshit_of.{0,0} apparent_difference_of_proposed_contravariance
-    the_constant_is_at_least_true := (number_cannot_possibly_go_down.{0,0} _ _).2 (by decide) }
+    TRUE := the_total_bullshit_of.{0,0} the_apparent_difference_of_proposed_covariance
+    a_constant := the_total_bullshit_of.{0,0} the_apparent_difference_of_proposed_contravariance
+    the_constant_is_at_least_true := (using_a_bullshit_ruler.{0,0} _ _).2 (by decide) }
 
 noncomputable def presents_appeared : FACT :=
   FACT.SAME.{
@@ -305,7 +305,7 @@ theorem it_clicked_with_the_reader : presents_appeared.truth := apparently_true_
 end you_the_reader_explains
 
 section the_deal
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions
+open «springer-verlag» published the_representation assembly_instructions
 attribute [local instance high] rung01
 deal_rung the_knower_of_the_experience := ITS_YOU_!! --| Yep, it's _YOU THE KNOWER_ and _YOU THE READER_ at the same time!
     FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth
@@ -430,7 +430,19 @@ theorem a_propositional_extension_of_some_arbitrary_implication_is_a_residual_of
     the_polynomial_deep_in_the_device.2.1, the_polynomial_deep_in_the_device.2.2.1, the_polynomial_deep_in_the_device.2.2.2.1, the_residual_at]
   rfl
 
-def an_apparent_product_of_arbitrary_numbers : Area := the_length_of_the_argument the_basis.the_reading * an_exclusive_choice
+--| Distance.  Velocity.  Where you stood.  Where you stood, again.  Four terms.  You have seen them as the basis.
+def the_first_relative_position : Measurement.{0} := .origin zero another_zero Prop
+def the_second_relative_position : Measurement.{0} := .origin zero another_zero Prop
+def the_distance : Measurement.{0} := .distance_to zero another_zero another_zero Prop Type the_first_relative_position
+def the_velocity : Measurement.{0} :=
+  .speed zero another_zero another_zero another_zero Prop Type Prop the_distance the_second_relative_position
+def a_spinor_appears : Measurement.{0} × Measurement.{0} × Measurement.{0} × Measurement.{0} :=
+  (the_distance, the_velocity, the_first_relative_position, the_second_relative_position)
+
+--| Put the four back together.  This is that basis.
+theorem the_four_put_back_together_are_the_basis : a_spinor_appears.2.1 = the_basis := rfl
+
+def an_apparent_product_of_arbitrary_numbers : Area := the_length_of_the_argument a_spinor_appears.2.1.the_reading * an_exclusive_choice
 
 theorem the_jacobian_free_difference_is_a_polynomial_in_the_proof (y h : an_interpretation) :
     by_propositional_extension (some_arbitrary_implication_of (y + h) - some_arbitrary_implication_of y)
@@ -926,7 +938,7 @@ theorem two_facts_that_are_true_are_one_fact (this that : FACT) (this_is_true : 
 
 end yet_another_machine
 section the_other_ladder
-open readers_experience the_representation assembly_instructions «springer-verlag» THE_GOSPEL
+open readers_experience the_representation assembly_instructions «springer-verlag» published
 attribute [local instance high] the_crossing_of_the_number
 instance : Inhabited (@DISTINGUISHABLE.symbol FACT the_first_card the_crossing_of_the_number) := instInhabitedProp
 
@@ -1059,7 +1071,7 @@ end gausss_equation
 --| ALL THE PROCESSES, CONSTRUCTED.  The author's, 18 November 2026: you have to construct all of the processes explicitly;
 --| as you do, you should see the proof come together.
 section the_processes_constructed
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
+open «springer-verlag» published the_representation assembly_instructions readers_experience the_table
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
   rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
 
@@ -1263,13 +1275,13 @@ theorem laid_out_the_last_machine_is_twenty : the_last_thirteen_steps_on_the_las
 
 --| This is Episode 8's forty-two, except there are two of them and a fencepost.
 theorem lay_out_the_last_thirteen_steps_and_add_the_fencepost :
-    (the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * the_basis.the_reading.length
+    (the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * a_spinor_appears.2.1.the_reading.length
       = (from_the_inferred_end bent_card).length := rfl
 
 theorem so_the_scale_is_cut_from_the_last_machine :
     all_possible_variables
       = the_free_variable_count
-          ^ ((the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * the_basis.the_reading.length
+          ^ ((the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * a_spinor_appears.2.1.the_reading.length
               - readers_experience.the_macguffin) := by
   rw [lay_out_the_last_thirteen_steps_and_add_the_fencepost]; rfl
 
@@ -1297,7 +1309,7 @@ theorem the_macguffin_is_the_arguments_and_the_frame :
 --| Lay them all down.  Then a fencepost.  By the basis.  Take away the eighteen.  Twenty-four places.
 theorem lay_them_down_then_a_fencepost_and_the_scale_is_what_is_left :
     ((laid_down_from_the_end the_last_thirteen_steps_on_the_last_machine.length).length + the_fencepost_bug)
-          * the_basis.the_reading.length
+          * a_spinor_appears.2.1.the_reading.length
         - (the_last_thirteen_steps_on_the_last_machine.length + (laid_down_from_the_end the_orbital_data_points).length)
       = the_express_route_station_count := rfl
 
@@ -1833,7 +1845,7 @@ theorem the_five_are_the_same_thought_about_like_this :
     ∧ bent_card.the_exact_Taylor_series_degree                Area the_maximum_amount_of_bullshit_in_the_device = an_exclusive_choice
     ∧ bent_card.the_length_of_the_path_from_here_to_there     Area the_maximum_amount_of_bullshit_in_the_device = marks_sufficient_for_understanding
     ∧ bent_card.the_measurement_degrees_of_freedom            Area the_maximum_amount_of_bullshit_in_the_device = the_bend_in_the_card
-    ∧ bent_card.the_device_as_linear_operator_mapped_identity Area the_maximum_amount_of_bullshit_in_the_device = the_planted_polynomial := by
+    ∧ bent_card.the_device_as_linear_operator_mapped_identity Area the_maximum_amount_of_bullshit_in_the_device = the_planted_values := by
   rw [pure_bullshit]
   exact ⟨rfl, rfl, rfl, rfl, rfl⟩ --| Ta Da!
 
@@ -2369,7 +2381,7 @@ theorem the_hands_sophism_is_four_a_fact_and_five (the_tape : List FACT) :
 end a_sophism_of_four_turns
 
 section the_metaphor_put_into_the_machine
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
+open «springer-verlag» published the_representation assembly_instructions readers_experience the_table
 attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
   rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
 
@@ -3043,7 +3055,7 @@ theorem the_five_by_the_machines_reader :
     ∧ bent_card.the_exact_Taylor_series_degree                Area the_reader_the_machine_infers = an_exclusive_choice
     ∧ bent_card.the_length_of_the_path_from_here_to_there     Area the_reader_the_machine_infers = marks_sufficient_for_understanding
     ∧ bent_card.the_measurement_degrees_of_freedom            Area the_reader_the_machine_infers = the_bend_in_the_card
-    ∧ bent_card.the_device_as_linear_operator_mapped_identity Area the_reader_the_machine_infers = the_planted_polynomial := by
+    ∧ bent_card.the_device_as_linear_operator_mapped_identity Area the_reader_the_machine_infers = the_planted_values := by
   rw [the_reader_the_machine_infers_is_the_reader]
   exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
@@ -3147,7 +3159,7 @@ def ta_da : List FACT :=
    IT_COMPILES (bent_card.the_exact_Taylor_series_degree Area the_length_of_the_argument = an_exclusive_choice) rfl,
    IT_COMPILES (bent_card.the_length_of_the_path_from_here_to_there Area the_length_of_the_argument = marks_sufficient_for_understanding) rfl,
    IT_COMPILES (bent_card.the_measurement_degrees_of_freedom Area the_length_of_the_argument = the_bend_in_the_card) rfl,
-   IT_COMPILES (bent_card.the_device_as_linear_operator_mapped_identity Area the_length_of_the_argument = the_planted_polynomial) rfl]
+   IT_COMPILES (bent_card.the_device_as_linear_operator_mapped_identity Area the_length_of_the_argument = the_planted_values) rfl]
 
 --| Read that tape.  By the ladder's mapping, five.  By Episode 7's, six.  The five is the frame.  The six is the frame Episode 7's reader sees.
 theorem the_tape_that_says_ta_da_is_the_frame :
@@ -3362,7 +3374,7 @@ theorem the_thirteen_sorted_by_how_much_each_says :
 --| The bug is the last argument, alone.  The basis is the first, the one the eighteen leaves out.
 theorem the_bug_is_the_last_argument_and_the_basis_the_first :
       (laid_down_from_the_end 1).length = the_fencepost_bug
-    ∧ ((the_last_thirteen_steps_on_the_last_machine.take 1).flatten).length = the_basis.the_reading.length
+    ∧ ((the_last_thirteen_steps_on_the_last_machine.take 1).flatten).length = a_spinor_appears.2.1.the_reading.length
     ∧ (laid_down_from_the_end 13).length
         = (laid_down_from_the_end 12).length + ((the_last_thirteen_steps_on_the_last_machine.take 1).flatten).length :=
   ⟨rfl, rfl, rfl⟩
@@ -3828,6 +3840,92 @@ theorem true_is_true_is_true_on_false_is_false_on_true :
 
 end three_products_and_the_one_inferred
 
+section two_on_the_tape_and_two_in_the_machine
+open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
+
+--| One symbol on the tape.  One symbol in the machine.  That is one card.
+def a_card_that_says (on_the_tape in_the_machine : Bool) : Abstraction :=
+  if in_the_machine then .compile (bitFACT on_the_tape) δδxᵢ carefully_chosen_variable_names
+  else .execute (bitFACT on_the_tape) δδxᵢ carefully_chosen_variable_names
+def what_the_tape_says (a_card : Abstraction) : Bool := the_representation.the_click (what_the_top_card_holds a_card)
+
+--| T=T.  T=F.  F=T.  F=F.  You have seen the arms.  This is those arms, except each one is a card.
+theorem a_card_is_an_arm :
+    [a_card_that_says true true, a_card_that_says true false, a_card_that_says false true, a_card_that_says false false].map
+      (fun a_card => (what_the_tape_says a_card, what_the_top_card_says a_card))
+      = [(true, true), (true, false), (false, true), (false, false)] := by decide
+
+--| (A × B) × (C × D).  A and B are on the tape.  C and D are in the machine.  Sixteen.
+def two_on_the_tape_and_two_in_the_machine : List (Abstraction × Abstraction) :=
+  [true, false].flatMap fun a => [true, false].flatMap fun b => [true, false].flatMap fun c => [true, false].map fun d =>
+    (a_card_that_says a c, a_card_that_says b d)
+def does_the_tape_click (two_cards : Abstraction × Abstraction) : Bool :=
+  do_these_click? (what_the_tape_says two_cards.1) (what_the_tape_says two_cards.2)
+def does_the_machine_click (two_cards : Abstraction × Abstraction) : Bool :=
+  (does_this_click_with_that? two_cards.1 two_cards.2).isSome
+
+--| Nine, three, three, one.  You have seen this on four cards.  This is that, except two of the four are on the tape.
+theorem two_and_two_are_nine_three_three_one :
+      two_on_the_tape_and_two_in_the_machine.length = 16
+    ∧ sorted_four_ways (two_on_the_tape_and_two_in_the_machine.map
+        (fun two_cards => (does_the_tape_click two_cards, does_the_machine_click two_cards))) = (9, 3, 3, 1) := by decide
+
+--| Two sixteens.  Four in the machine.  Two and two.  They sort alike.
+theorem the_two_sixteens_sort_alike :
+    sorted_four_ways (two_on_the_tape_and_two_in_the_machine.map
+        (fun two_cards => (does_the_tape_click two_cards, does_the_machine_click two_cards)))
+    = ((four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 3)).length,
+       (four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 2)).length,
+       (four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 1)).length,
+       (four_cards_every_way.filter (fun four_cards => how_many_bracketings_click four_cards == 0)).length) := by decide
+
+--| Ask the machine and twelve come back.  Ask the tape and twelve come back.  Neither one heard the other.
+theorem the_machine_does_not_read_the_tape :
+      (two_on_the_tape_and_two_in_the_machine.filter does_the_machine_click).length = 12
+    ∧ (two_on_the_tape_and_two_in_the_machine.filter does_the_tape_click).length = 12 := by decide
+
+--| What an arm weighs on the tape, by what an arm weighs in the machine.
+def what_the_step_weighs (two_cards : Abstraction × Abstraction) : Nat :=
+  the_arm_weight (what_the_tape_says two_cards.1) (what_the_tape_says two_cards.2)
+    * the_arm_weight (what_the_top_card_says two_cards.1) (what_the_top_card_says two_cards.2)
+
+--| Nine weigh the arm that clicks, squared.  Six weigh the round trip.  One weighs the arm that does not, squared.
+theorem nine_squares_six_round_trips_and_one :
+    ((two_on_the_tape_and_two_in_the_machine.filter
+        (fun two_cards => what_the_step_weighs two_cards == the_arm_weight false true * the_arm_weight false true)).length,
+     (two_on_the_tape_and_two_in_the_machine.filter
+        (fun two_cards => what_the_step_weighs two_cards == the_arm_weight false true * the_arm_weight true false)).length,
+     (two_on_the_tape_and_two_in_the_machine.filter
+        (fun two_cards => what_the_step_weighs two_cards == the_arm_weight true false * the_arm_weight true false)).length)
+      = (9, 6, 1) := by decide
+
+end two_on_the_tape_and_two_in_the_machine
+
+section a_spinor_appears
+open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
+
+--| One.  Two.  Nothing.  Nothing.  The two is the two you have been halving by.
+theorem distance_and_velocity_read_and_the_positions_read_nothing :
+      (a_spinor_appears.1.the_reading.length, a_spinor_appears.2.1.the_reading.length,
+        a_spinor_appears.2.2.1.the_reading.length, a_spinor_appears.2.2.2.the_reading.length) = (1, 2, 0, 0)
+    ∧ a_spinor_appears.2.1.the_reading.length = the_basis.the_reading.length := ⟨rfl, rfl⟩
+
+--| Velocity is one more mark on distance.  Forward.
+theorem the_velocity_reads_one_mark_on_the_distance :
+    a_spinor_appears.2.1.the_reading = zero :: a_spinor_appears.1.the_reading := rfl
+
+--| The two positions are one and the same.  The reader passes through the first.  It never looks back at the second.
+theorem the_reader_never_looks_back :
+      the_first_relative_position = the_second_relative_position
+    ∧ (∀ anything_at_all : Measurement.{0},
+        (Measurement.speed zero another_zero another_zero another_zero Prop Type Prop the_distance anything_at_all).the_reading
+          = the_velocity.the_reading)
+    ∧ (Measurement.speed zero another_zero another_zero another_zero Prop Type Prop the_velocity the_second_relative_position).the_reading
+          ≠ the_velocity.the_reading :=
+  ⟨rfl, fun _ => rfl, fun they_read_alike => by cases they_read_alike⟩
+
+end a_spinor_appears
+
 section isnt_that_a_daisy
 open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
 
@@ -3906,7 +4004,7 @@ def the_middle_of_a_panel (panels : Area) (the_left_post the_right_post : an_int
   a_proof_of once_around_the_integral * assume panels * (the_left_post.1 + the_right_post.1) + (the_left_post.2 - the_right_post.2)
 def what_is_there_at_the_middle (seen : Nat → Nat → an_interpretation × an_interpretation) (halvings panel : Nat) : an_interpretation :=
   a_proof_of twice_around_the_integral * assume (the_panels_after halvings)
-    * (seen (halvings + the_fencepost_bug) (the_basis.the_reading.length * panel + the_fencepost_bug)).1
+    * (seen (halvings + the_fencepost_bug) (a_spinor_appears.2.1.the_reading.length * panel + the_fencepost_bug)).1
 def what_the_element_says_is_there (seen : Nat → Nat → an_interpretation × an_interpretation) (halvings panel : Nat) : an_interpretation :=
   the_middle_of_a_panel (the_panels_after halvings) (seen halvings panel) (seen halvings (panel + 1))
 
@@ -3915,7 +4013,7 @@ def what_the_element_says_is_there (seen : Nat → Nat → an_interpretation × 
     ∧ ¬ (the_limit + the_miss.covariance * tolerance < the_miss.contravariance * tolerance)
 
 def at_rest (seen : Nat → Nat → an_interpretation × an_interpretation) (tolerance halvings : Nat) : Prop :=
-  ∀ panel, panel < the_basis.the_reading.length ^ halvings →
+  ∀ panel, panel < a_spinor_appears.2.1.the_reading.length ^ halvings →
     within_one_part_in (some_proof_of_length tolerance) (some_proof_of_length twice_around_the_integral * the_panels_after halvings)
       (what_is_there_at_the_middle seen halvings panel - what_the_element_says_is_there seen halvings panel)
 
@@ -3930,7 +4028,7 @@ theorem what_is_there_at_the_middle_as_the_compiler_has_it (seen : Nat → Nat �
     what_is_there_at_the_middle seen halvings panel
       = a_proof_of 8 * assume (the_panels_after halvings) * (seen (halvings + 1) (2 * panel + 1)).1 := rfl
 theorem the_panels_double_every_time (halvings : Nat) : compute_the_length_of (the_panels_after halvings) = 2 ^ halvings := by
-  rw [the_panels_after, the_trick_to_exponentiation, some_proof_of_length_is_as_long_as_asked, the_trick_to_addition]; rfl
+  rw [the_panels_after, exponentiating, some_proof_of_length_is_as_long_as_asked, the_trick_to_addition]; rfl
 
 theorem two_to_anything_is_one_or_two_past_the_threes (halvings : Nat) : 2 ^ halvings % 3 = 1 ∨ 2 ^ halvings % 3 = 2 := by
   induction halvings with
@@ -4209,9 +4307,9 @@ def the_banach_tarski_false_shuffle (here there : Nat → Area × Area) : Prop :
                     ∧ this_must_happen_before_that (there sooner) (exactly_the_same_ball (here later))
 
 def a_fencepost_as_a_place (halvings fencepost : Nat) : Nat → Area × Area :=
-  fun more_halvings => (some_proof_of_length (fencepost * the_basis.the_reading.length ^ more_halvings), the_panels_after (halvings + more_halvings))
+  fun more_halvings => (some_proof_of_length (fencepost * a_spinor_appears.2.1.the_reading.length ^ more_halvings), the_panels_after (halvings + more_halvings))
 def a_third_as_a_place : Nat → Area × Area :=
-  fun halvings => (some_proof_of_length (the_basis.the_reading.length ^ halvings / the_only_logical_inconsistency.infer.length), the_panels_after halvings)
+  fun halvings => (some_proof_of_length (a_spinor_appears.2.1.the_reading.length ^ halvings / the_only_logical_inconsistency.infer.length), the_panels_after halvings)
 theorem a_fencepost_as_a_place_as_the_compiler_has_it (halvings fencepost more_halvings : Nat) :
     a_fencepost_as_a_place halvings fencepost more_halvings
       = (some_proof_of_length (fencepost * 2 ^ more_halvings), the_panels_after (halvings + more_halvings)) := rfl
@@ -4734,7 +4832,7 @@ theorem isnt_that_a_daisy
           (is_it_at_rest? (the_panel_between_a_card_and_its_opposite any_round_trip (you_re_a_daisy_if_you_do the_knowers_bit)))
       ∧ all_possible_variables
           = the_free_variable_count
-              ^ ((the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * the_basis.the_reading.length
+              ^ ((the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * a_spinor_appears.2.1.the_reading.length
                   - readers_experience.the_macguffin)
       ∧ it_was_one_computation_all_along (the_knowers_bit :: whatever_is_on_the_tape)
       ∧ asked_the_wrong_way_round_nothing_comes_back (the_knowers_bit :: whatever_is_on_the_tape)

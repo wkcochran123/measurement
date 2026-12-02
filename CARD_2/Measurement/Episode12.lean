@@ -32,7 +32,7 @@ import Measurement.Episode11
 open Lean Elab Command Term Meta
 
 namespace Measurement
-open «springer-verlag» THE_GOSPEL
+open «springer-verlag» published
 --| The readings are not in the device.  They are reached for, once, here.
 
 
