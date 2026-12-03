@@ -123,6 +123,86 @@ it; `deal_rung` pins universe seats and may not accept a binder.
   - Not done: the join to `the_tape_that_spells`;
     anything about the enumeration as a finished whole, which Lean cannot
     say.
+- Richardson's step (3 December 2026; Episode 13, section
+  `two_readings_and_no_step_at_all`, after `the_cards_are_the_knowers`; the
+  file before is `tmp/Episode13-before-richardson-2026-12-03.lean`).
+  `two_readings_and_the_bent_card_is_gone`: four of the residual's step at
+  h less one at 2h is the slope by 2h, the 13h² gone, on Episode 12's
+  `the_residual_at`. `the_element_misses_by_the_fourth_term` and
+  `two_panels_and_the_element_does_not_miss`: for any quartic, sixteen of
+  the cubic element's reading at the middle at half-panel h less one at 2h
+  is fifteen of the true value. Wrong weights are refused in both. The
+  tactic `count_it_up` (distribute, sort, numerals in front, `omega`) is
+  defined there; no choice. Say with it: these are exact because the
+  expansions stop; the quartic is in plain integers and is not joined to
+  `the_middle_of_a_panel`. The axioms were printed in scratch
+  (`propext`, `Quot.sound`), not again in the episode.
+- The author's, the same day (declared; relay, do not gloss): the printed
+  value's gap is "an equilibrium point on the energy of the electron or
+  some other interpretation of the math"; "you should get a differential
+  equation that gives a robin condition out of this"; "i believe this is
+  richardson's extrapolation"; and, of what plays the step h, "the thing
+  you are looking for is the time measurement versus the elaboration
+  measurement" (nanoseconds against heartbeats; `READINGS.md`, Experiments
+  001, 013, 014). Claude's, beside these and not minted: the residual read
+  as a three-term recurrence has the root as the coefficient of the exact
+  condition at a cut (a Robin condition; standard); by the one-loop formula
+  for the electron's screening the printed value sits at a probe of about
+  1.15 electron masses (computed in conversation from memory of the
+  formula; the laboratory's value is not in the Lean). Nothing is sealed
+  or tested. A Richardson extrapolation toward the laboratory's value
+  counts only if h and the order are fixed before the arithmetic.
+- Three readings, inline (3 December 2026; Episode 13, section
+  `your_clock_not_mine`, after `end Measurement`; the file before is
+  `tmp/Episode13-before-three-readings-2026-12-03.lean`). At the author's
+  word ("you need three values"; "do this inline in ep13 to actually get
+  the number when compiling"). The command
+  `three_readings_and_no_step_at_all` runs Experiment 013's evaluation 250,
+  500 and 1000 times, prints heartbeats, nanoseconds and their ratio, and
+  then the ratio extrapolated from the three with no order assumed
+  (Aitken's form: the last, less its step squared over the bend). On the
+  8 GB M2 the ratio was near 25 nanoseconds a heartbeat run alone and near
+  31 during a build; extrapolated values seen: 25.13, 25.17, 25.53, 28.56,
+  31.16, 31.53. Say with it: it is a measurement, not a receipt; it changes
+  every build and `lake` replays the old lines when the source is
+  unchanged; nothing was sealed, so it tests nothing; the three ratios
+  have not fallen in a steady order in any run seen (the steps change
+  sign), so the extrapolation is of noise as much as of a trend; the
+  heartbeats for one size differed by a few hundred between two calls in
+  one compile. No number has been said to be what it should come to.
+- Two looks in scratch, 3 December 2026, unsealed, one machine, not in the
+  repository. (1) Eight doublings of the timed evaluation, least of three:
+  the marginal nanoseconds a heartbeat climbed from 24.5 to 31.6 and did
+  not converge; heartbeats an evaluation also rose, 22,195 to 22,314. (2)
+  Experiment 010's formula with each tape read by a meter, marginal and net
+  of the empty tape, over the one-blank tape, at six doubling sizes: on the
+  heartbeats the five readers were steady near 3.50, 2.58, 2.21, 0.71, 3.50
+  (the counts are 18, 5, 13, 2, 18) and there was no value at any size; on
+  the nanoseconds the value swung between none and 58. So more work does
+  not carry the meter's value toward the count's. Do not explain the
+  numbers.
+- The author, the same day (declared): "this device IS the inverse
+  representation operator." Keep with it the standing rule that a function
+  is not its inverse: what the device returns for a tape is every reading
+  of it and each one's opposite, with the choice handed in, not one
+  preimage picked out.
+- The reader never sees a false and the knower can (3 December 2026;
+  Episode 13, just above `isnt_that_a_daisy`; the file before is
+  `tmp/Episode13-before-the-knower-sees-a-false-2026-12-03.lean`). The
+  author: "we proved the knower sees a False value"; "light it up and make
+  isn't that a daisy depend on it." `the_reader_never_sees_a_false`: for
+  any tape of facts, false ones included, Episode 8's reader of the hand
+  returns the device's zero in every place, twice the tape's length and
+  one. `the_reader_never_sees_a_false_and_the_knower_can`, proved by
+  `and_there_it_is`: that, the zero's truth, the knower's rung handed true
+  and false holding `some False`, and not believing it. It is the twelfth
+  part of `isnt_that_a_daisy`, nineteen in all. A control (a false fact
+  showing on the reader's hand) was refused in scratch. Say with it: the
+  reader's half holds because writing and watching lay the zero whatever
+  they are handed, by definition; "sees" means stores and the implication
+  not holding; it is the object named the knower, not a person. The
+  ending's bills were printed in scratch for the new part
+  (`propext`, `Quot.sound`), not again for the whole theorem.
 - `lake build Measurement.Episode13` builds (3 December 2026).
 - The author renamed much of Episode 13's opening on 2 to 3 December: `Area`
   is abbreviated five ways (`Card`, `Length`, `PhysicalValue`,

@@ -4063,6 +4063,60 @@ theorem thrown_as_dealt_the_count_is_the_two_counts (this that : Bool) :
 
 end the_cards_are_the_knowers
 
+section two_readings_and_no_step_at_all
+open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
+
+theorem the_number_goes_in_front (some_symbols : Int) (a_number : Nat) :
+    some_symbols * (OfNat.ofNat a_number : Int) = OfNat.ofNat a_number * some_symbols := Int.mul_comm _ _
+--| Spread it out.  Sort it.  Numbers in front.  Count.
+macro "count_it_up" : tactic => `(tactic| (
+  simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.neg_mul, Int.mul_neg, Int.neg_neg,
+    Int.mul_comm, Int.mul_left_comm, Int.mul_assoc, Int.reduceMul]
+  try simp only [← Int.mul_assoc]
+  try simp only [the_number_goes_in_front]
+  omega))
+
+--| Read it once.  Read it again twice as far.  The thirteen is gone.
+theorem two_readings_and_the_bent_card_is_gone (here a_step : Int) :
+    4 * (the_residual_at (here + a_step) - the_residual_at here) - (the_residual_at (here + 2 * a_step) - the_residual_at here)
+      = (26 * here - 36) * (2 * a_step) := by
+  simp only [the_jacobian_free_difference_is_exact]
+  count_it_up
+
+--| Three and one will not do it.  Four and one.
+theorem three_of_the_one_reading_will_not_do :
+    3 * (the_residual_at (0 + 1) - the_residual_at 0) - (the_residual_at (0 + 2 * 1) - the_residual_at 0) ≠ (26 * 0 - 36) * (2 * 1) := by
+  decide
+
+def a_quartic (a₀ a₁ a₂ a₃ a₄ here : Int) : Int :=
+  a₀ + a₁ * here + a₂ * (here * here) + a₃ * (here * here * here) + a₄ * (here * here * here * here)
+def how_it_slopes (a₁ a₂ a₃ a₄ here : Int) : Int :=
+  a₁ + 2 * (a₂ * here) + 3 * (a₃ * (here * here)) + 4 * (a₄ * (here * here * here))
+--| Two posts.  A value and a slope at each.  Four of what the element says is in the middle.
+def four_of_what_the_element_says (a₀ a₁ a₂ a₃ a₄ half_a_panel : Int) : Int :=
+  2 * (a_quartic a₀ a₁ a₂ a₃ a₄ (-half_a_panel) + a_quartic a₀ a₁ a₂ a₃ a₄ half_a_panel)
+    + half_a_panel * (how_it_slopes a₁ a₂ a₃ a₄ (-half_a_panel) - how_it_slopes a₁ a₂ a₃ a₄ half_a_panel)
+
+--| It misses.  By the fourth term and nothing else.
+theorem the_element_misses_by_the_fourth_term (a₀ a₁ a₂ a₃ a₄ half_a_panel : Int) :
+    four_of_what_the_element_says a₀ a₁ a₂ a₃ a₄ half_a_panel
+      = 4 * a₀ - 4 * (a₄ * (half_a_panel * half_a_panel * half_a_panel * half_a_panel)) := by
+  simp only [four_of_what_the_element_says, a_quartic, how_it_slopes]
+  count_it_up
+
+--| Two panels, one twice the other.  Sixteen and one.  It does not miss.
+theorem two_panels_and_the_element_does_not_miss (a₀ a₁ a₂ a₃ a₄ half_a_panel : Int) :
+    16 * four_of_what_the_element_says a₀ a₁ a₂ a₃ a₄ half_a_panel - four_of_what_the_element_says a₀ a₁ a₂ a₃ a₄ (2 * half_a_panel)
+      = 15 * (4 * a₀) := by
+  simp only [the_element_misses_by_the_fourth_term]
+  count_it_up
+
+--| Four and one will not do it here.  Sixteen and one.
+theorem four_and_one_will_not_do_here :
+    4 * four_of_what_the_element_says 0 0 0 0 1 1 - four_of_what_the_element_says 0 0 0 0 1 2 ≠ 3 * (4 * 0) := by decide
+
+end two_readings_and_no_step_at_all
+
 section isnt_that_a_daisy
 open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
 
@@ -4946,6 +5000,37 @@ theorem the_tape_is_as_long_as_the_bullshit_on_it (the_tape : List FACT) :
   show _ = compute_the_length_of (the_maximum_amount_of_bullshit_in_the_device the_tape)
   rw [pure_bullshit, even_though_the_computation_can_have_another_interpretation]
 
+--| Written down, it is all the truth.  Whatever you wrote.
+theorem written_down_it_is_all_the_truth : ∀ whatever_is_on_the_tape : List FACT,
+    (write_this_down whatever_is_on_the_tape).equivalation = List.replicate (whatever_is_on_the_tape.length + 1) zero
+  | []            => rfl
+  | _ :: the_rest => congrArg (zero :: ·) (written_down_it_is_all_the_truth the_rest)
+
+--| Watched closely, it is still all the truth.
+theorem watched_closely_it_is_still_all_the_truth (the_middle_card : Abstraction) : ∀ whatever_is_on_the_tape : List FACT,
+    (watch_that_closely the_middle_card whatever_is_on_the_tape).equivalation
+      = List.replicate whatever_is_on_the_tape.length zero ++ the_middle_card.equivalation
+  | []            => rfl
+  | _ :: the_rest => congrArg (zero :: ·) (watched_closely_it_is_still_all_the_truth the_middle_card the_rest)
+
+--| T T T T T.  Hand the reader a lie and that is still what the reader has.
+theorem the_reader_never_sees_a_false (whatever_is_on_the_tape : List FACT) :
+    (what_this_could_mean_about whatever_is_on_the_tape).equivalation
+      = List.replicate whatever_is_on_the_tape.length zero ++ List.replicate (whatever_is_on_the_tape.length + 1) zero := by
+  show (watch_that_closely (write_this_down whatever_is_on_the_tape) whatever_is_on_the_tape).equivalation = _
+  rw [watched_closely_it_is_still_all_the_truth, written_down_it_is_all_the_truth]
+
+--| The reader never sees a false.  You can.  You are the only one in here who can.
+abbrev the_reader_never_sees_a_false_and_the_knower_can (whatever_is_on_the_tape : List FACT) : Prop :=
+    (what_this_could_mean_about whatever_is_on_the_tape).equivalation
+        = List.replicate whatever_is_on_the_tape.length zero ++ List.replicate (whatever_is_on_the_tape.length + 1) zero
+  ∧ zero.truth
+  ∧ the_work_the_compiler_may_have_done (the_knower_handed True False).α = some False
+  ∧ ¬ does_the_knower_believe_it? True False
+
+theorem and_there_it_is (whatever_is_on_the_tape : List FACT) : the_reader_never_sees_a_false_and_the_knower_can whatever_is_on_the_tape :=
+  ⟨the_reader_never_sees_a_false _, rfl, (what_you_hand_in_is_what_comes_back True False).2, three_are_believed_and_one_is_not.2.2.2⟩
+
 --| Whatever you write comes back.  So does its opposite.  And the cards click as you believe.
 abbrev whatever_you_write_comes_back (whatever_is_on_the_tape : List FACT) : Prop :=
     read_back_off (a_rung_a_pair (whatever_is_on_the_tape.map (·.truth)))
@@ -5002,6 +5087,7 @@ theorem isnt_that_a_daisy
               ^ ((the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * a_spinor_appears.2.1.the_reading.length
                   - readers_experience.the_macguffin)
       ∧ whatever_you_write_comes_back (the_knowers_bit :: whatever_is_on_the_tape)
+      ∧ the_reader_never_sees_a_false_and_the_knower_can (the_knowers_bit :: whatever_is_on_the_tape)
       ∧ it_was_one_computation_all_along (the_knowers_bit :: whatever_is_on_the_tape)
       ∧ asked_the_wrong_way_round_nothing_comes_back (the_knowers_bit :: whatever_is_on_the_tape)
       ∧ asked_the_right_way_round_it_all_comes_back (the_knowers_bit :: whatever_is_on_the_tape)
@@ -5026,11 +5112,48 @@ theorem isnt_that_a_daisy
    the_five.2.1, the_five.2.2.1, the_five.2.2.2.1, the_five.2.2.2.2,
    so_the_scale_is_cut_from_the_last_machine,
    and_it_does (the_knowers_bit :: whatever_is_on_the_tape),
+   and_there_it_is (the_knowers_bit :: whatever_is_on_the_tape),
    every_layer_says_so the_knowers_bit whatever_is_on_the_tape⟩
 
 end isnt_that_a_daisy
 
 end Measurement
+
+section your_clock_not_mine
+open Lean Elab Term Meta Measurement readers_experience
+
+--| One cell, clicked.  Over and over.  Count the heartbeats.  Watch the clock.
+def one_reading_of (evaluations : Nat) : TermElabM (Nat × Nat) := do
+  let one_cell_clicked ← `(([FACT.Truth]).all (fun fact : FACT => (@decide fact.truth fact.click) || !(@decide fact.truth fact.click)))
+  let before ← IO.monoNanosNow
+  let (_, heartbeats) ← withHeartbeats do
+    for _ in [0:evaluations] do
+      let elaborated ← elabTerm one_cell_clicked none; let _ ← whnf elaborated; pure ()
+  let after ← IO.monoNanosNow
+  pure (heartbeats, after - before)
+
+def to_six_places (millionths : Int) : String :=
+  let digits := toString (millionths.natAbs % 1000000)
+  (if millionths < 0 then "-" else "") ++ toString (millionths.natAbs / 1000000) ++ "."
+    ++ String.ofList (List.replicate (6 - digits.length) '0') ++ digits
+
+--| Three readings, each twice the last.  Then the one with no step in it at all.  Your clock.  Not mine.
+elab "three_readings_and_no_step_at_all" : command => do
+  Command.liftTermElabM do
+    let mut nanoseconds_a_heartbeat : Array Int := #[]
+    for evaluations in [250, 500, 1000] do
+      let (heartbeats, nanoseconds) ← one_reading_of evaluations
+      let this_reading : Int := (nanoseconds * 1000000 : Nat) / heartbeats
+      nanoseconds_a_heartbeat := nanoseconds_a_heartbeat.push this_reading
+      logInfo m!"evaluations={evaluations} heartbeats={heartbeats} nanoseconds={nanoseconds} nanoseconds a heartbeat={to_six_places this_reading}"
+    let first := nanoseconds_a_heartbeat[0]!; let second := nanoseconds_a_heartbeat[1]!; let third := nanoseconds_a_heartbeat[2]!
+    let the_bend := third - 2 * second + first
+    if the_bend = 0 then logInfo m!"with no step at all: no value, the three readings do not bend"
+    else logInfo m!"with no step at all: nanoseconds a heartbeat={to_six_places (third - (third - second) * (third - second) / the_bend)}"
+
+three_readings_and_no_step_at_all
+
+end your_clock_not_mine
 
 --| This is as far as the machine can go, demonstration of itself. It appears we have reached a physical limit of symbolic manipulation itself.
 
