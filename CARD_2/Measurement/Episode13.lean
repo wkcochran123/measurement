@@ -44,50 +44,59 @@ import Meanings
 namespace Measurement
 open readers_experience
 
---| IT'S ALL THE SAME TO LEAN.  Two statements, each holding whenever the other does, are one statement.  Lean does not find
---| this out; it is handed it.  This is the inability to tell them apart, by its own name, and it is all this theorem is.
-theorem it_s_all_the_same_to_lean {this_statement that_statement : Prop}
-    (each_holds_whenever_the_other_does : this_statement ↔ that_statement) : this_statement = that_statement :=
-  propext each_holds_whenever_the_other_does
+--| We are going to rely on _ABSTRACTION_ for the argument to work.  In this case, we are _abstracting_ the _Area_ inductive. It will have five
+--| meanings.
+abbrev Card   := Area --| Our playing cards are _FLAT_.  I mean, _REALLY FLAT_.  FLATTER than THAT!  Like _dt_ thick kind of flat.
+                      --| No continuum hypothesis up my sleeve.
+abbrev Length := Card --| If you stack enough of the cards together, you can get a length. The cards are sorted so that the face of the card can tell
+                      --| how many cards are stacked together. Therefore, the value of the Card can be injective into distance.
+abbrev PhysicalValue  := Length --| Haven't you ever seen cards stacked up?
+abbrev PolynomialEvaluation := PhysicalValue --| The image you saw on the screen certainly looked real didn't it?
+abbrev QEDEquationDescription := PolynomialEvaluation --| Yep, QED = QED starts here. I already have (T=F) = (F=T), not much left to do.
 
+
+abbrev the_secret_to_monte  := (Card × Card) --| I recommend actually looking up how to throw 3 card monte.
+abbrev throw_the_first  (a_single_face_down_card: the_secret_to_monte) := a_single_face_down_card.1
+abbrev throw_the_second (a_single_face_down_card: the_secret_to_monte) := a_single_face_down_card.2
 
 namespace the_table
 
---| The four *THROWS* of _Three Card Monte_.
 
-def palm_the_quarter : Area → Area → Area
-  | .tree _,                                                             the_arm_not_taken => the_arm_not_taken
-  | .dt a bx high_order_terms, the_arm_not_taken => .dt a bx (palm_the_quarter high_order_terms the_arm_not_taken)
+--| The three *THROWS* of _Three Card Monte_.
+def palm_the_quarter : Card → Card → Card
+  | .tree _,                                     the_bent_card => the_bent_card
+  | .dt the_quarter some_value high_order_terms, the_bent_card => .dt the_quarter some_value (palm_the_quarter high_order_terms the_bent_card)
 
-def false_shuffle : Area → Area → Area
-  | .tree f,      _ => .tree f
-  | .dt _ _ the_rest, b => palm_the_quarter b (false_shuffle the_rest b)
+def false_shuffle : Card → Card → Card
+  | .tree bent_card,         _         => .tree bent_card
+  | .dt _ _ the_other_cards, bent_card => palm_the_quarter bent_card (false_shuffle the_other_cards bent_card)
 
-def the_double_lift : Area → Area → Area
-  | .tree f,    _         => .tree f
-  | a,          .tree _   => a
-  | .dt _ _ a,  .dt _ _ b => the_double_lift a b
+def the_double_lift : Card → Card → Card
+  | .tree bent_card,    _       => .tree bent_card
+  | bent_card        ,    .tree _   => bent_card
+  | .dt _ _ first_card,  .dt _ _ second_card  => the_double_lift first_card second_card
 
-def cromulence_of : Area → Bool
-  | .tree _   => false
-  | .dt _ _ _ => true
+def does_the_compiler_know? : Card → Bool
+  | .tree _bent_card_          => false
+  | .dt _three_ _card_ _monte_ => true
 
-instance : Add Area := ⟨palm_the_quarter⟩
-instance : Mul Area := ⟨false_shuffle⟩
-instance : Sub Area := ⟨the_double_lift⟩
-instance : LT Area := ⟨fun a b => cromulence_of (b - a) = true⟩
-instance : DecidableRel (α := Area) (· < ·) := fun a b => inferInstanceAs (Decidable (cromulence_of (b - a) = true))
+--| *YOU the KNOWER* may recognize them as simple arithmetic.
+instance : Add Card := ⟨palm_the_quarter⟩
+instance : Mul Card := ⟨false_shuffle⟩
+instance : Sub Card := ⟨the_double_lift⟩
+instance : LT Card := ⟨fun a b => does_the_compiler_know? (b - a) = true⟩
+instance : DecidableRel (α := Card) (· < ·) := fun a b => inferInstanceAs (Decidable (does_the_compiler_know? (b - a) = true))
 
-def write_down : List FACT → Abstraction
+def write_this_down : List FACT → Abstraction
   | []        => carefully_chosen_variable_names
-  | _ :: the_rest_of_the_list => .compile zero δδxᵢ (write_down the_rest_of_the_list)
-def watch_closely (bent_card : Abstraction) : List FACT → Abstraction
+  | _ :: the_rest_of_the_list  => .compile zero δδxᵢ (write_this_down the_rest_of_the_list)
+def watch_that_closely (bent_card : Abstraction) : List FACT → Abstraction
   | []        => bent_card
-  | _ :: the_rest_of_the_trick => .execute zero δδxᵢ (watch_closely bent_card the_rest_of_the_trick)
+  | _ :: the_rest_of_the_trick => .execute zero δδxᵢ (watch_that_closely bent_card the_rest_of_the_trick)
 
-def what_this_could_mean_about (what_happened : List FACT) : Abstraction := watch_closely (write_down what_happened) what_happened
+def what_this_could_mean_about (marks_on_a_page : List FACT) : Abstraction := watch_that_closely (write_this_down marks_on_a_page) marks_on_a_page
 
-def count_the_symbols_in : Abstraction → Area
+def count_the_symbols_in : Abstraction → Length
   | .satire_about _    => ast₀
   | .compile _ _ the_rest_of_the_tape  => .dt zero another_zero (count_the_symbols_in the_rest_of_the_tape)
   | .execute _ _ the_rest_of_the_tape  => count_the_symbols_in the_rest_of_the_tape
@@ -96,135 +105,132 @@ def compute_the_so_called_execution_time_of : Abstraction → Nat
   | .compile _ _ the_rest_of_the_tape  => compute_the_so_called_execution_time_of the_rest_of_the_tape
   | .execute _ _ the_rest_of_the_tape  => compute_the_so_called_execution_time_of the_rest_of_the_tape + 1
 
-def the_length_of_the_argument (truth_itself : List FACT) : Area := count_the_symbols_in (what_this_could_mean_about truth_itself)
+def the_length_of_the_argument (five_simple_truths : List FACT) : Length := count_the_symbols_in (what_this_could_mean_about five_simple_truths)
 
-def the_fencepost                        := bent_card.fencepost                                     Area the_length_of_the_argument
-def an_exclusive_choice                  := bent_card.the_exact_Taylor_series_degree                Area the_length_of_the_argument
-def marks_sufficient_for_understanding   := bent_card.the_length_of_the_path_from_here_to_there     Area the_length_of_the_argument
-def the_bend_in_the_card                 := bent_card.the_measurement_degrees_of_freedom            Area the_length_of_the_argument
-def the_planted_values                   := bent_card.the_device_as_linear_operator_mapped_identity Area the_length_of_the_argument
+def an_obviously_bent_card    := bent_card.fencepost                                       Card                        the_length_of_the_argument
+def an_exclusive_choice       := bent_card.the_exact_Taylor_series_degree                  PolynomialEvaluation        the_length_of_the_argument
+def descriptive_marks         := bent_card.the_length_of_the_path_from_here_to_there       Length                      the_length_of_the_argument
+def the_bend_in_the_card      := bent_card.the_measurement_degrees_of_freedom              PhysicalValue               the_length_of_the_argument
+def the_planted_values        := bent_card.the_device_as_linear_operator_mapped_identity   QEDEquationDescription      the_length_of_the_argument
 
-def compute_the_length_of : Area → Nat
+def compute_the_length_of : Length → Nat
   | .tree _      => 0
   | .dt _ _ the_rest_of_the_terms => compute_the_length_of the_rest_of_the_terms + 1
-def some_quadratic_term_called (pair : Area × Area) : Nat × Nat := (compute_the_length_of pair.1, compute_the_length_of pair.2)
+def some_2d_object_called (a_card : Length × Length) : Nat × Nat := (compute_the_length_of a_card.1, compute_the_length_of a_card.2)
 
 
-theorem a_proof_is_a_list_of_symbols_all_true (the_proof : Abstraction) (TTTTT : List FACT) :
-                     count_the_symbols_in (watch_closely the_proof TTTTT) = count_the_symbols_in the_proof := by
+theorem the_proof_is_a_list_of_symbols_all_true (the_proof : Abstraction) (TTTTT : List FACT) :
+                     count_the_symbols_in (watch_that_closely the_proof TTTTT) = count_the_symbols_in the_proof := by
   induction TTTTT with
   | nil => rfl
-  | cons _ _ the_rest_of_the_proof => simp only [watch_closely, count_the_symbols_in, the_rest_of_the_proof]
+  | cons _ _ the_rest_of_the_proof => simp only [watch_that_closely, count_the_symbols_in, the_rest_of_the_proof]
 
 theorem the_device_can_compute_the_length_of_a_tape_in_symbols (TTTTT : List FACT) :
-                      compute_the_length_of (count_the_symbols_in (write_down TTTTT)) = TTTTT.length := by
+                      compute_the_length_of (count_the_symbols_in (write_this_down TTTTT)) = TTTTT.length := by
   induction TTTTT with
   | nil => rfl
   | cons _ _ the_rest_of_the_proof =>
-            simp only [write_down, count_the_symbols_in, compute_the_length_of, the_rest_of_the_proof, List.length_cons]
+            simp only [write_this_down, count_the_symbols_in, compute_the_length_of, the_rest_of_the_proof, List.length_cons]
 
 theorem even_though_the_computation_can_have_another_interpretation (TTTTT : List FACT) :
             compute_the_length_of (the_length_of_the_argument TTTTT) = TTTTT.length := by
-  simp only [the_length_of_the_argument, what_this_could_mean_about, a_proof_is_a_list_of_symbols_all_true,
+  simp only [the_length_of_the_argument, what_this_could_mean_about, the_proof_is_a_list_of_symbols_all_true,
                                                                             the_device_can_compute_the_length_of_a_tape_in_symbols]
 
---| receipt elsewhere
-theorem the_interpretation_does_not_matter_anyway (TTTTT : List FACT) :
-                                      compute_the_so_called_execution_time_of (write_down TTTTT) = 0 := by
+theorem assuming_it_takes_no_time_to_write_something_down (TTTTT : List FACT) :
+                                      compute_the_so_called_execution_time_of (write_this_down TTTTT) = 0 := by
   induction TTTTT with
   | nil => rfl
-  | cons _ _ the_rest_of_the_proof => simp only [write_down, compute_the_so_called_execution_time_of, the_rest_of_the_proof]
+  | cons _ _ the_rest_of_the_proof => simp only [write_this_down, compute_the_so_called_execution_time_of, the_rest_of_the_proof]
 
 --| receipt elsewhere
 theorem varying_execution_time_with_logic (the_proof : Abstraction) (TTTTT : List FACT) :
-    compute_the_so_called_execution_time_of (watch_closely the_proof TTTTT) = compute_the_so_called_execution_time_of the_proof + TTTTT.length := by
+    compute_the_so_called_execution_time_of (watch_that_closely the_proof TTTTT) = compute_the_so_called_execution_time_of the_proof + TTTTT.length := by
   induction TTTTT with
   | nil => rfl
-  | cons _ _ the_rest_of_the_proof => simp only [watch_closely, compute_the_so_called_execution_time_of, the_rest_of_the_proof, List.length_cons]; omega
+  | cons _ _ the_rest_of_the_proof => simp only [watch_that_closely, compute_the_so_called_execution_time_of, the_rest_of_the_proof, List.length_cons]; omega
 
 --| receipt elsewhere
 theorem the_number_of_interpretable_symbols_is_the_number_of_marks (TTTTT : List FACT) :
     compute_the_so_called_execution_time_of (what_this_could_mean_about TTTTT) = compute_the_length_of (count_the_symbols_in (what_this_could_mean_about TTTTT)) := by
   rw [show count_the_symbols_in (what_this_could_mean_about TTTTT) = the_length_of_the_argument TTTTT from rfl, even_though_the_computation_can_have_another_interpretation]
-  simp only [what_this_could_mean_about, varying_execution_time_with_logic, the_interpretation_does_not_matter_anyway, Nat.zero_add]
+  simp only [what_this_could_mean_about, varying_execution_time_with_logic, assuming_it_takes_no_time_to_write_something_down, Nat.zero_add]
 
-theorem the_trick_to_addition (a_number another_number : Area) : compute_the_length_of (a_number + another_number) =
+theorem the_trick_to_addition (a_number another_number : Length) : compute_the_length_of (a_number + another_number) =
                                                                     compute_the_length_of a_number + compute_the_length_of another_number := by
   show compute_the_length_of (palm_the_quarter a_number another_number) = _
   induction a_number with
   | tree _ => simp only [palm_the_quarter, compute_the_length_of, Nat.zero_add]
-  | dt _ _ _ the_rest_of_the_computation => simp only [palm_the_quarter, compute_the_length_of, the_rest_of_the_computation]; omega
+  | dt _three_ _card_ _monte_ the_rest_of_the_computation => simp only [palm_the_quarter, compute_the_length_of, the_rest_of_the_computation]; omega
 
-theorem the_trick_to_multiplication (a_number another_number : Area) : compute_the_length_of (a_number * another_number) =
+theorem the_trick_to_multiplication (a_number another_number : Length) : compute_the_length_of (a_number * another_number) =
                                                                       compute_the_length_of a_number * compute_the_length_of another_number := by
   show compute_the_length_of (false_shuffle a_number another_number) = _
   induction a_number with
   | tree _ => simp only [false_shuffle, compute_the_length_of, Nat.zero_mul]
   | dt _ _ the_rest_of_the_symbols the_rest_of_the_proof =>
     simp only [false_shuffle, compute_the_length_of]
-    rw [show palm_the_quarter another_number (false_shuffle the_rest_of_the_symbols another_number) = another_number + false_shuffle the_rest_of_the_symbols another_number
+    rw [show palm_the_quarter another_number (false_shuffle the_rest_of_the_symbols another_number) =
+                                                                        another_number + false_shuffle the_rest_of_the_symbols another_number
                     from rfl, the_trick_to_addition, the_rest_of_the_proof, Nat.succ_mul]; omega
 
-theorem the_trick_to_subtraction (card quarter : Area) : compute_the_length_of (card - quarter) =
-                                                                                  compute_the_length_of card - compute_the_length_of quarter := by
-  show compute_the_length_of (the_double_lift card quarter) = _
-  induction card generalizing quarter with
+theorem the_trick_to_subtraction (a_number another_number : Length) : compute_the_length_of (a_number - another_number) =
+                                                                    compute_the_length_of a_number - compute_the_length_of another_number := by
+  show compute_the_length_of (the_double_lift a_number another_number) = _
+  induction a_number generalizing another_number with
   | tree _ => simp only [the_double_lift, compute_the_length_of, Nat.zero_sub]
   | dt _ _ _ the_rest_of_the_ast =>
-    cases quarter with
+    cases another_number with
     | tree _ => simp only [the_double_lift, compute_the_length_of, Nat.sub_zero]
     | dt _ _ the_rest_of_the_proof => simp only [the_double_lift, compute_the_length_of, the_rest_of_the_ast, Nat.add_sub_add_right]
 
-theorem the_cromulence_of_the_truth (T : Area) : cromulence_of T = true ↔ 0 < compute_the_length_of T := by
+theorem reveal (T : Card) : (does_the_compiler_know? T) = true ↔ 0 < compute_the_length_of T := by
   cases T with
-  | tree _ => exact ⟨fun obviously_true => Bool.noConfusion obviously_true,
+  | tree _ => exact ⟨fun obviously_true  => Bool.noConfusion obviously_true,
                      fun obviously_false => absurd obviously_false (Nat.lt_irrefl 0)⟩
   | dt _three_ _card_ _monte_ => exact ⟨fun _heads_ => Nat.succ_pos _, fun _tails_ => rfl⟩
 
-theorem obviously_bigger_than_before (the_number_before the_number_after : Area) : the_number_before < the_number_after ↔
+theorem obviously_bigger_than_before (the_number_before the_number_after : Length) : the_number_before < the_number_after ↔
                                                           compute_the_length_of the_number_before < compute_the_length_of the_number_after := by
-  show cromulence_of (the_number_after - the_number_before) = true ↔ _
-  rw [the_cromulence_of_the_truth, the_trick_to_subtraction]; exact Nat.sub_pos_iff_lt
+  show does_the_compiler_know? (the_number_after - the_number_before) = true ↔ _
+  rw [reveal, the_trick_to_subtraction]; exact Nat.sub_pos_iff_lt
 
 theorem the_polynomial_deep_in_the_device :
-    some_quadratic_term_called the_fencepost                       = bent_card.fencepost Nat List.length
-      ∧ compute_the_length_of an_exclusive_choice                  = an_exact_polynomial_description
-      ∧ compute_the_length_of marks_sufficient_for_understanding   = the_number_of_symbols_that_must_be_written_to_express_this
-      ∧ compute_the_length_of the_bend_in_the_card                 = the_trace_of_truth_in_the_device
-      ∧ some_quadratic_term_called the_planted_values              = the_meaningless_symbols := by
-  simp only [some_quadratic_term_called, the_fencepost, an_exclusive_choice, marks_sufficient_for_understanding, the_bend_in_the_card, the_planted_values, an_exact_polynomial_description,
-    the_number_of_symbols_that_must_be_written_to_express_this, the_trace_of_truth_in_the_device, the_meaningless_symbols,
-    bent_card.fencepost, bent_card.the_exact_Taylor_series_degree, bent_card.the_length_of_the_path_from_here_to_there,
+    some_2d_object_called an_obviously_bent_card        = bent_card.fencepost Nat List.length
+      ∧ compute_the_length_of an_exclusive_choice       = an_exact_polynomial_description
+      ∧ compute_the_length_of descriptive_marks         = the_number_of_symbols_that_must_be_written_to_express_this
+      ∧ compute_the_length_of the_bend_in_the_card      = the_trace_of_truth_in_the_device
+      ∧ some_2d_object_called the_planted_values        = the_meaningless_symbols := by
+  simp only [some_2d_object_called, an_obviously_bent_card, an_exclusive_choice, descriptive_marks, the_bend_in_the_card, the_planted_values,
+    an_exact_polynomial_description, the_number_of_symbols_that_must_be_written_to_express_this, the_trace_of_truth_in_the_device,
+    the_meaningless_symbols, bent_card.fencepost, bent_card.the_exact_Taylor_series_degree, bent_card.the_length_of_the_path_from_here_to_there,
     bent_card.the_measurement_degrees_of_freedom, bent_card.the_device_as_linear_operator_mapped_identity,
     the_trick_to_multiplication, even_though_the_computation_can_have_another_interpretation, and_self]
 
-def more_power_baby! : Area → Area → Area
+def grow_the_metaphor: Length → PhysicalValue → PolynomialEvaluation
   | _, .tree _      => ast₁
-  | monomial, .dt _ _ the_rest_of_the_terms => monomial * more_power_baby! monomial the_rest_of_the_terms
+  | some_interpretation, .dt _ _ the_rest_of_the_proof => some_interpretation * grow_the_metaphor some_interpretation the_rest_of_the_proof
 
-def dividing_each_term_by_hand : Area → Area → Area → Area
+def draw_the_conclusion : Length → PhysicalValue → PolynomialEvaluation → QEDEquationDescription
   | .tree _,          _,        _       => ast₀
   | .dt _ _ the_remainder, the_rest_of_the_terms, convergence_criteria =>
                       if the_rest_of_the_terms < convergence_criteria then
                         ast₀
                       else
-                        ast₁ + dividing_each_term_by_hand the_remainder (the_rest_of_the_terms - convergence_criteria) convergence_criteria
+                        ast₁ + draw_the_conclusion the_remainder (the_rest_of_the_terms - convergence_criteria) convergence_criteria
 
 def integer_part (some_value the_unit_integer : Area) : Area :=
-  if cromulence_of the_unit_integer = true then
-    dividing_each_term_by_hand some_value some_value the_unit_integer
+  if does_the_compiler_know? the_unit_integer = true then
+    draw_the_conclusion some_value some_value the_unit_integer
   else
     ast₀
 
---| The Causal Law:
-@[reducible] def this_must_happen_before_that (this that : Area × Area) : Prop := ¬ (that.1 * this.2 < this.1 * that.2)
-
-theorem exponentiating (base exponent : Area) : compute_the_length_of (more_power_baby! base exponent) =
-                                                                          compute_the_length_of base ^ compute_the_length_of exponent := by
-  induction exponent with
+theorem exponentiating (length dimension : PhysicalValue) : compute_the_length_of (grow_the_metaphor length dimension) =
+                                                             compute_the_length_of length ^ compute_the_length_of dimension := by
+  induction dimension with
   | tree _ => rfl
   | dt _ _ _ the_rest_of_the_proof =>
-                 simp only [more_power_baby!, compute_the_length_of, the_trick_to_multiplication, the_rest_of_the_proof, Nat.pow_succ, Nat.mul_comm]
+                 simp only [grow_the_metaphor, compute_the_length_of, the_trick_to_multiplication, the_rest_of_the_proof, Nat.pow_succ, Nat.mul_comm]
 
 def the_value_of : Area → Number
   | .tree _      => another_zero
@@ -235,23 +241,24 @@ def the_total_bullshit_of : Area → Bullshit.{0,0}
   | .dt _ _ the_rest_of_the_argument =>
             .one zero (the_value_of the_rest_of_the_argument) the_satire the_satire (the_total_bullshit_of the_rest_of_the_argument)
 
-def the_hidden_state_of_things := the_fencepost.2
+
 def the_proposed_behavior_of_the_device (this that : Bool) : Area :=
-  if do_these_click? this that then an_exclusive_choice + the_hidden_state_of_things else the_hidden_state_of_things
+  if do_these_click? this that then an_exclusive_choice + throw_the_second an_obviously_bent_card else throw_the_second an_obviously_bent_card
 
 theorem relying_on_combinatorics (the_smaller_number the_bigger_number : Area) :
                       Number.le (the_value_of the_smaller_number) (the_value_of the_bigger_number) ↔
                                                     compute_the_length_of the_smaller_number ≤ compute_the_length_of the_bigger_number := by
   induction the_smaller_number generalizing the_bigger_number with
   | tree _ => exact ⟨fun _ => Nat.zero_le _, fun _ => by simp only [the_value_of, another_zero, Number.le]⟩
-  | dt covariant encoding running_value the_rest_of_the_symbols =>
+  | dt covariant encoding running_value the_rest_of_the_computation =>
     cases the_bigger_number with
     | tree _ => exact ⟨fun h => by simp only [the_value_of, another_zero, Number.le] at h, fun h => absurd h (Nat.not_succ_le_zero _)⟩
     | dt contravariant decoding_of the_rest_of_the_proof =>
-      have step : Number.le (the_value_of (.dt covariant encoding running_value)) (the_value_of (.dt contravariant decoding_of the_rest_of_the_proof)) ↔
+      have monotonically_increasing :
+              Number.le (the_value_of (.dt covariant encoding running_value)) (the_value_of (.dt contravariant decoding_of the_rest_of_the_proof)) ↔
                                                                Number.le (the_value_of running_value) (the_value_of the_rest_of_the_proof) := by
         simp only [the_value_of, Number.le, zero, FACT.Truth]
-      rw [step, the_rest_of_the_symbols]; exact Nat.succ_le_succ_iff.symm
+      rw [monotonically_increasing, the_rest_of_the_computation]; exact Nat.succ_le_succ_iff.symm
 
 theorem using_a_bullshit_ruler (before after : Area) :
                the_total_bullshit_of before ≤ the_total_bullshit_of after ↔ compute_the_length_of before ≤ compute_the_length_of after := by
@@ -279,7 +286,6 @@ theorem apparently_true_facts :
     (Quot.mk some_bullshit_comparison (the_total_bullshit_of the_apparent_difference_of_proposed_covariance) : Quot some_bullshit_comparison)
       = Quot.mk some_bullshit_comparison (the_total_bullshit_of the_apparent_difference_of_proposed_contravariance) :=
   Quot.sound (r := some_bullshit_comparison) ((using_a_bullshit_ruler _ _).2 (by decide))
-
 
 section you_the_reader_explains
 open «springer-verlag» published the_representation assembly_instructions
@@ -315,73 +321,174 @@ deal_rung the_knower_of_the_experience := ITS_YOU_!! --| Yep, it's _YOU THE KNOW
 
 end the_deal
 
---| IEEE NaN implementation
-def these_are_apparently_the_same (this that : Area) : Prop := cromulence_of (this - that) = false ∧ cromulence_of (that - this) = false
-instance (this that : Area) : Decidable (these_are_apparently_the_same this that) := inferInstanceAs (Decidable (_ ∧ _))
+section the_trick_to_monte
+open «springer-verlag» published the_representation assembly_instructions
+attribute [local instance high] rung01
 
-theorem cromulence_is_measurable (some_proof : Area) : cromulence_of some_proof = false ↔ compute_the_length_of some_proof = 0 := by
+variable (frictive_slip predictive_slip : Prop)
+--| That last line again, except there are two of them and you pick both.
+deal_rung the_knower_handed := ITS_YOU_!!
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth
+      rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20
+      rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35
+      what_the_reader_figured_out frictive_slip predictive_slip
+
+attribute [local instance high] rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
+  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35
+  what_the_reader_figured_out
+
+--| Pick true twice.  This is that knower.
+theorem handed_the_truth_twice_it_is_the_knower_you_met : the_knower_handed True True = the_knower_of_the_experience := rfl
+
+--| The work the compiler may or may not have done.
+def the_work_the_compiler_may_have_done : Closure → Option Prop
+  | .same _ _                           => none
+  | .different _ _ _ what_it_did        => what_it_did
+  | .inferred _ _ _ _ what_it_did _     => what_it_did
+
+--| You hand in two.  Two come back.  Your two.
+theorem what_you_hand_in_is_what_comes_back :
+      the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).same_difference.your_conclusion = some frictive_slip
+    ∧ the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).α = some predictive_slip := ⟨rfl, rfl⟩
+
+def does_the_knower_believe_it? : Prop :=
+  Closure.implying_implication
+    (the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).same_difference.your_conclusion)
+    (the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).α)
+
+--| To believe it is for this to imply that.
+theorem to_believe_it_is_for_this_to_imply_that :
+    does_the_knower_believe_it? frictive_slip predictive_slip ↔ (frictive_slip → predictive_slip) := Iff.rfl
+
+--| Three click and one does not.  You have seen this table.  This is that table, except you are in it.
+theorem three_are_believed_and_one_is_not :
+    does_the_knower_believe_it? True True ∧ does_the_knower_believe_it? False True ∧ does_the_knower_believe_it? False False
+      ∧ ¬ does_the_knower_believe_it? True False := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact (to_believe_it_is_for_this_to_imply_that True True).mpr (fun obviously => obviously)
+  · exact (to_believe_it_is_for_this_to_imply_that False True).mpr (fun _ => trivial)
+  · exact (to_believe_it_is_for_this_to_imply_that False False).mpr (fun obviously => obviously)
+  · exact fun believed => (to_believe_it_is_for_this_to_imply_that True False).mp believed trivial
+
+--| A rung a pair.  The odd one out gets the truth for a partner.
+noncomputable def a_rung_a_pair : List Prop → List (INFERRED FACT the_first_card rung30 rung31)
+  | []                       => []
+  | [the_odd_one_out]        => [the_knower_handed the_odd_one_out True]
+  | this :: that :: the_rest => the_knower_handed this that :: a_rung_a_pair the_rest
+
+def with_the_fencepost : List Prop → List Prop
+  | []                       => []
+  | [the_odd_one_out]        => [the_odd_one_out, True]
+  | this :: that :: the_rest => this :: that :: with_the_fencepost the_rest
+
+def read_back_off : List (INFERRED FACT the_first_card rung30 rung31) → List (Option Prop)
+  | []                   => []
+  | a_rung :: the_rest   => the_work_the_compiler_may_have_done a_rung.same_difference.your_conclusion
+                              :: the_work_the_compiler_may_have_done a_rung.α :: read_back_off the_rest
+
+def how_they_click : List (INFERRED FACT the_first_card rung30 rung31) → List Prop
+  | []                   => []
+  | a_rung :: the_rest   => Closure.implying_implication (the_work_the_compiler_may_have_done a_rung.same_difference.your_conclusion)
+                                                         (the_work_the_compiler_may_have_done a_rung.α) :: how_they_click the_rest
+
+def each_implies_the_next : List Prop → List Prop
+  | []                       => []
+  | [the_odd_one_out]        => [the_odd_one_out → True]
+  | this :: that :: the_rest => (this → that) :: each_implies_the_next the_rest
+
+--| Write anything.  Anything at all.  That is what comes back.
+theorem the_trick_to_monte : ∀ whatever_is_on_the_tape : List Prop,
+    read_back_off (a_rung_a_pair whatever_is_on_the_tape) = (with_the_fencepost whatever_is_on_the_tape).map some
+  | []                       => rfl
+  | [_]                      => rfl
+  | this :: that :: the_rest => congrArg (fun the_rest_of_it => some this :: some that :: the_rest_of_it) (the_trick_to_monte the_rest)
+
+--| Write the opposite.  The opposite comes back.
+theorem the_trick_to_monte_turned_over (whatever_is_on_the_tape : List Prop) :
+    read_back_off (a_rung_a_pair (whatever_is_on_the_tape.map Not)) = (with_the_fencepost (whatever_is_on_the_tape.map Not)).map some :=
+  the_trick_to_monte _
+
+--| Facts are statements too.
+theorem the_trick_to_monte_on_facts (whatever_is_on_the_tape : List FACT) :
+    read_back_off (a_rung_a_pair (whatever_is_on_the_tape.map (·.truth)))
+      = (with_the_fencepost (whatever_is_on_the_tape.map (·.truth))).map some := the_trick_to_monte _
+
+--| An even tape needs no fencepost.
+theorem an_even_tape_needs_no_fencepost : ∀ pairs : List (Prop × Prop),
+    with_the_fencepost (pairs.flatMap fun a_pair => [a_pair.1, a_pair.2]) = pairs.flatMap fun a_pair => [a_pair.1, a_pair.2]
+  | []                   => rfl
+  | a_pair :: the_rest   => congrArg (fun the_rest_of_it => a_pair.1 :: a_pair.2 :: the_rest_of_it) (an_even_tape_needs_no_fencepost the_rest)
+
+--| And every pair clicks as this implies that.
+theorem every_pair_clicks_as_this_implies_that : ∀ whatever_is_on_the_tape : List Prop,
+    how_they_click (a_rung_a_pair whatever_is_on_the_tape) = each_implies_the_next whatever_is_on_the_tape
+  | []                       => rfl
+  | [_]                      => rfl
+  | this :: that :: the_rest => congrArg (fun the_rest_of_it => (this → that) :: the_rest_of_it) (every_pair_clicks_as_this_implies_that the_rest)
+
+end the_trick_to_monte
+
+def no_computable_difference_between (this that : PhysicalValue) : Prop := does_the_compiler_know? (this - that) = false ∧ does_the_compiler_know? (that - this) = false
+instance (this that : Card) : Decidable (no_computable_difference_between this that) := inferInstanceAs (Decidable (_ ∧ _))
+
+theorem unknown_proofs_have_no_length (some_proof : QEDEquationDescription) : (does_the_compiler_know? some_proof) = false ↔
+                                                                                                compute_the_length_of some_proof = 0 := by
   cases some_proof with
   | tree _      => exact ⟨fun _ => rfl, fun _ => rfl⟩
   | dt _three_ _card_ _monte_ => exact ⟨fun obviously_true  => Bool.noConfusion obviously_true,
                                         fun obviously_false => absurd obviously_false (Nat.succ_ne_zero _)⟩
 
-theorem apparent_sameness_clicks_with_the_compiler (a b : Area) :
-                                               these_are_apparently_the_same a b ↔ compute_the_length_of a = compute_the_length_of b := by
-  simp only [these_are_apparently_the_same, cromulence_is_measurable, the_trick_to_subtraction]
+theorem apparent_sameness_clicks_with_the_compiler (a b : Length) :
+                                               no_computable_difference_between a b ↔ compute_the_length_of a = compute_the_length_of b := by
+  simp only [no_computable_difference_between, unknown_proofs_have_no_length, the_trick_to_subtraction]
   exact ⟨fun h => Nat.le_antisymm (Nat.sub_eq_zero_iff_le.mp h.1) (Nat.sub_eq_zero_iff_le.mp h.2),
          fun h => ⟨Nat.sub_eq_zero_iff_le.mpr (Nat.le_of_eq h), Nat.sub_eq_zero_iff_le.mpr (Nat.le_of_eq h.symm)⟩⟩
 
 structure an_interpretation where
-  covariance     : Area
-  contravariance : Area
+  covariance     : PolynomialEvaluation
+  contravariance : QEDEquationDescription
 
 namespace an_interpretation
---| palm_the_quarter: held with held, contravariance with contravariance.
 instance : Add an_interpretation := ⟨fun p q => ⟨p.covariance + q.covariance, p.contravariance + q.contravariance⟩⟩
---| Turned over: what was held is contravariance.
 instance : Neg an_interpretation := ⟨fun p => ⟨p.contravariance, p.covariance⟩⟩
---| Less: beside the other turned over.
 instance : Sub an_interpretation := ⟨fun p q => ⟨p.covariance + q.contravariance, p.contravariance + q.covariance⟩⟩
---| Each for each: like with like is covariance, unlike is contravariance.
 instance : Mul an_interpretation := ⟨fun p q => ⟨p.covariance * q.covariance + p.contravariance * q.contravariance, p.covariance * q.contravariance + p.contravariance * q.covariance⟩⟩
---| An Area, covariance, with nothing contravariance.
-def assume (a : Area) : an_interpretation := ⟨a, ast₀⟩
---| The same: each one's covariance beside the other's contravariance are as many.
-def by_propositional_extension (p q : an_interpretation) : Prop := these_are_apparently_the_same (p.covariance + q.contravariance) (q.covariance + p.contravariance)
-instance (p q : an_interpretation) : Decidable (by_propositional_extension p q) := inferInstanceAs (Decidable (these_are_apparently_the_same _ _))
+def assume (α : PhysicalValue) : an_interpretation := ⟨α, ast₀⟩
+def by_propositional_extension (p q : an_interpretation) : Prop := no_computable_difference_between (p.covariance + q.contravariance) (q.covariance + p.contravariance)
+instance (p q : an_interpretation) : Decidable (by_propositional_extension p q) := inferInstanceAs (Decidable (no_computable_difference_between _ _))
 
---| The balance.  The reader's, and not the device's: an integer is read off an account the way a count is read off an Area.
-def quotient_soundness (p : an_interpretation) : Int := (compute_the_length_of p.covariance : Int) - (compute_the_length_of p.contravariance : Int)
+def pick_some_meaning (p : an_interpretation) : Int := (compute_the_length_of p.covariance : Int) - (compute_the_length_of p.contravariance : Int)
 
-theorem quotient_soundness_of_palm_the_quarter (p q : an_interpretation) : quotient_soundness (p + q) = quotient_soundness p + quotient_soundness q := by
+theorem the_meaning_of_addition (p q : an_interpretation) : pick_some_meaning (p + q) = pick_some_meaning p + pick_some_meaning q := by
   show ((compute_the_length_of (p.covariance + q.covariance) : Nat) : Int) - ((compute_the_length_of (p.contravariance + q.contravariance) : Nat) : Int) = _
-  simp only [the_trick_to_addition, quotient_soundness]; omega
-theorem quotient_soundness_turned_over (p : an_interpretation) : quotient_soundness (-p) = - quotient_soundness p := by
+  simp only [the_trick_to_addition, pick_some_meaning]; omega
+theorem the_meaning_of_negation (p : an_interpretation) : pick_some_meaning (-p) = - pick_some_meaning p := by
   show ((compute_the_length_of p.contravariance : Nat) : Int) - ((compute_the_length_of p.covariance : Nat) : Int) = _
-  simp only [quotient_soundness]; omega
-theorem quotient_soundness_of_less (p q : an_interpretation) : quotient_soundness (p - q) = quotient_soundness p - quotient_soundness q := by
+  simp only [pick_some_meaning]; omega
+theorem the_meaning_of_subtraction (p q : an_interpretation) : pick_some_meaning (p - q) = pick_some_meaning p - pick_some_meaning q := by
   show ((compute_the_length_of (p.covariance + q.contravariance) : Nat) : Int) - ((compute_the_length_of (p.contravariance + q.covariance) : Nat) : Int) = _
-  simp only [the_trick_to_addition, quotient_soundness]; omega
-theorem quotient_soundness_of_false_shuffle (p q : an_interpretation) : quotient_soundness (p * q) = quotient_soundness p * quotient_soundness q := by
+  simp only [the_trick_to_addition, pick_some_meaning]; omega
+theorem the_meaning_of_multiplication (p q : an_interpretation) : pick_some_meaning (p * q) = pick_some_meaning p * pick_some_meaning q := by
   show ((compute_the_length_of (p.covariance * q.covariance + p.contravariance * q.contravariance) : Nat) : Int) - ((compute_the_length_of (p.covariance * q.contravariance + p.contravariance * q.covariance) : Nat) : Int) = _
-  simp only [the_trick_to_addition, the_trick_to_multiplication, quotient_soundness, Int.natCast_add, Int.natCast_mul, Int.sub_mul, Int.mul_sub]
+  simp only [the_trick_to_addition, the_trick_to_multiplication, pick_some_meaning, Int.natCast_add, Int.natCast_mul, Int.sub_mul, Int.mul_sub]
   omega
-theorem quotient_soundness_of_assuming (a_number : Area) : quotient_soundness (assume a_number) = (compute_the_length_of a_number : Int) := by
+theorem the_integral_meaning_of_a_number (a_number : Area) : pick_some_meaning (assume a_number) = (compute_the_length_of a_number : Int) := by
   show ((compute_the_length_of a_number : Nat) : Int) - ((compute_the_length_of ast₀ : Nat) : Int) = _
   rw [show compute_the_length_of ast₀ = 0 from rfl]; omega
-theorem by_propositional_extensionality_is_quotient_soundness (p q : an_interpretation) : by_propositional_extension p q ↔ quotient_soundness p = quotient_soundness q := by
-  simp only [by_propositional_extension, apparent_sameness_clicks_with_the_compiler, the_trick_to_addition, quotient_soundness]
+theorem the_meaning_of_propositional_extensionality_is_metaphoric (p q : an_interpretation) : by_propositional_extension p q ↔ pick_some_meaning p = pick_some_meaning q := by
+  simp only [by_propositional_extension, apparent_sameness_clicks_with_the_compiler, the_trick_to_addition, pick_some_meaning]
   constructor <;> intro h <;> omega
 end an_interpretation
 
 open an_interpretation
 
-def some_proof_of_length (n : Nat) : Area := the_length_of_the_argument (List.replicate n zero)
+def some_proof_of_length (russells_paradox : Nat) : Length := the_length_of_the_argument (List.replicate russells_paradox zero)
 
-theorem some_proof_of_length_is_as_long_as_asked (n : Nat) : compute_the_length_of (some_proof_of_length n) = n := by
+theorem some_proof_of_length_is_as_long_as_asked (russels_paradox : Nat) :
+                                                compute_the_length_of (some_proof_of_length russels_paradox) = russels_paradox := by
   rw [some_proof_of_length, even_though_the_computation_can_have_another_interpretation, List.length_replicate]
 
-instance : Meanings.looks_like_ℕ_to_lean Area where
+instance : Meanings.looks_like_ℕ_to_lean Length where
   count      := compute_the_length_of
   deal       := some_proof_of_length
   count_deal := some_proof_of_length_is_as_long_as_asked
@@ -390,27 +497,28 @@ instance : Meanings.looks_like_ℕ_to_lean Area where
   subtracts  := the_trick_to_subtraction
   less       := obviously_bigger_than_before
 
-def a_proof_of (z : Int) : an_interpretation :=
-  match z with
-  | .ofNat n   => an_interpretation.assume (some_proof_of_length n)
-  | .negSucc n => - an_interpretation.assume (some_proof_of_length (n + 1))
+def a_proof_of (the_existence_of_this_integer : Int) : an_interpretation :=
+  match the_existence_of_this_integer with
+  | .ofNat n   => assume (some_proof_of_length n)
+  | .negSucc n => - assume (some_proof_of_length (n + 1))
 
-theorem a_proof_of_quotient_soundness (z : Int) : quotient_soundness (a_proof_of z) = z := by
-  cases z with
-  | ofNat n   => rw [a_proof_of, quotient_soundness_of_assuming, some_proof_of_length_is_as_long_as_asked]; rfl
-  | negSucc n => rw [a_proof_of, quotient_soundness_turned_over, quotient_soundness_of_assuming, some_proof_of_length_is_as_long_as_asked]; rfl
+theorem a_proof_of_the_meaning_of_quotient_soundness (int_could_mean_integral : Int) :
+               pick_some_meaning (a_proof_of int_could_mean_integral) = int_could_mean_integral := by
+  cases int_could_mean_integral with
+  | ofNat n   => rw [a_proof_of, the_integral_meaning_of_a_number, some_proof_of_length_is_as_long_as_asked]; rfl
+  | negSucc n => rw [a_proof_of, the_meaning_of_negation, the_integral_meaning_of_a_number, some_proof_of_length_is_as_long_as_asked]; rfl
 
 instance : Meanings.looks_like_ℤ_to_lean an_interpretation where
-  balance      := quotient_soundness
+  balance      := pick_some_meaning
   deal         := a_proof_of
-  balance_deal := a_proof_of_quotient_soundness
-  adds         := quotient_soundness_of_palm_the_quarter
-  negates      := quotient_soundness_turned_over
-  subtracts    := quotient_soundness_of_less
-  multiplies   := quotient_soundness_of_false_shuffle
+  balance_deal := a_proof_of_the_meaning_of_quotient_soundness
+  adds         := the_meaning_of_addition
+  negates      := the_meaning_of_negation
+  subtracts    := the_meaning_of_subtraction
+  multiplies   := the_meaning_of_multiplication
 
 
-theorem the_first_implication_of (the_fact : Area → FACT)
+theorem the_first_implication_of (the_fact : PhysicalValue → FACT)
     (means_that_for_lean : Meanings.looks_like_ℕ_to_lean.by_this_isomorphic_map (fun some_inference => (the_fact some_inference).truth))
     (another_inference : Area)
     (is_thought_to_be_true : (the_fact another_inference).truth) :
@@ -422,12 +530,14 @@ theorem the_first_implication_of (the_fact : Area → FACT)
 
 def some_arbitrary_implication_of (another_apparent_fact : an_interpretation) : an_interpretation :=
   an_interpretation.assume an_exclusive_choice * another_apparent_fact * another_apparent_fact -
-                         an_interpretation.assume the_bend_in_the_card * another_apparent_fact + an_interpretation.assume marks_sufficient_for_understanding
+                         an_interpretation.assume the_bend_in_the_card * another_apparent_fact + an_interpretation.assume descriptive_marks
 
-theorem a_propositional_extension_of_some_arbitrary_implication_is_a_residual_of_some_kind (another_apparent_fact : an_interpretation) :
-    quotient_soundness (some_arbitrary_implication_of another_apparent_fact) = the_residual_at (quotient_soundness another_apparent_fact) := by
-  simp only [some_arbitrary_implication_of, quotient_soundness_of_palm_the_quarter, quotient_soundness_of_less, quotient_soundness_of_false_shuffle, quotient_soundness_of_assuming,
-    the_polynomial_deep_in_the_device.2.1, the_polynomial_deep_in_the_device.2.2.1, the_polynomial_deep_in_the_device.2.2.2.1, the_residual_at]
+theorem the_meaning_of_some_arbitrary_implication_is_a_residual_of_some_kind (another_apparent_meaning : an_interpretation) :
+    pick_some_meaning (some_arbitrary_implication_of another_apparent_meaning) =
+                                                       the_residual_at (pick_some_meaning another_apparent_meaning) := by
+  simp only [some_arbitrary_implication_of, the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication,
+    the_integral_meaning_of_a_number, the_polynomial_deep_in_the_device.2.1, the_polynomial_deep_in_the_device.2.2.1,
+    the_polynomial_deep_in_the_device.2.2.2.1, the_residual_at]
   rfl
 
 --| Distance.  Velocity.  Where you stood.  Where you stood, again.  Four terms.  You have seen them as the basis.
@@ -447,13 +557,14 @@ def an_apparent_product_of_arbitrary_numbers : Area := the_length_of_the_argumen
 theorem the_jacobian_free_difference_is_a_polynomial_in_the_proof (y h : an_interpretation) :
     by_propositional_extension (some_arbitrary_implication_of (y + h) - some_arbitrary_implication_of y)
              ((an_interpretation.assume an_apparent_product_of_arbitrary_numbers * y - an_interpretation.assume the_bend_in_the_card) * h + an_interpretation.assume an_exclusive_choice * (h * h)) := by
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  simp only [quotient_soundness_of_palm_the_quarter, quotient_soundness_of_less, quotient_soundness_of_false_shuffle,
-    quotient_soundness_of_assuming, a_propositional_extension_of_some_arbitrary_implication_is_a_residual_of_some_kind,
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  simp only [the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number,
+    the_meaning_of_some_arbitrary_implication_is_a_residual_of_some_kind,
     an_apparent_product_of_arbitrary_numbers, the_trick_to_multiplication, even_though_the_computation_can_have_another_interpretation,
     the_polynomial_deep_in_the_device.2.1, the_polynomial_deep_in_the_device.2.2.2.1]
-  exact the_jacobian_free_difference_is_exact (quotient_soundness y) (quotient_soundness h)
+  exact the_jacobian_free_difference_is_exact (pick_some_meaning y) (pick_some_meaning h)
 
+--| Assume we are talking about this very program.
 def QED_by_RFL   : an_interpretation := an_interpretation.assume ast₀
 
 def reading_peoples_tables : List ((Bool × Bool) × (Bool × Bool)) :=
@@ -462,18 +573,6 @@ def reading_peoples_tables : List ((Bool × Bool) × (Bool × Bool)) :=
 def knowing_what_their_models_were (step : (Bool × Bool) × (Bool × Bool)) : Area := the_proposed_behavior_of_the_device step.1.1 step.1.2
 def knowing_what_they_keep (step : (Bool × Bool) × (Bool × Bool)) : Area := the_proposed_behavior_of_the_device step.2.1 step.2.2
 
-theorem outta_IP_Spaces (x y : Quot this_must_happen_before_that) : x = y := by
-  induction x using Quot.ind with
-  | mk a =>
-    induction y using Quot.ind with
-    | mk b =>
-      by_cases more : b.1 * a.2 < a.1 * b.2
-      · refine (Quot.sound (r := this_must_happen_before_that) ?_).symm
-        show ¬ (a.1 * b.2 < b.1 * a.2)
-        exact fun back => Nat.lt_asymm ((obviously_bigger_than_before _ _).1 more) ((obviously_bigger_than_before _ _).1 back)
-      · exact Quot.sound (r := this_must_happen_before_that) more
-
-instance : Subsingleton (Quot this_must_happen_before_that) := ⟨outta_IP_Spaces⟩
 
 def taste_of_your_whiskey (this_is_true : Bool) : an_interpretation :=
   if this_is_true then
@@ -646,13 +745,13 @@ theorem do_the_rite_in_wave_numbers (any_round_trip : Int) (a_card : Int × Int)
 
 --| The whiskey is one, held or owed.
 theorem the_whiskey_is_one_held_or_one_owed (with_the_whiskey : Bool) :
-    quotient_soundness (taste_of_your_whiskey with_the_whiskey) = if with_the_whiskey then 1 else -1 := by
+    pick_some_meaning (taste_of_your_whiskey with_the_whiskey) = if with_the_whiskey then 1 else -1 := by
   cases with_the_whiskey <;> decide
 
 --| Where the rite lands on the device.  What is held up is the middle card by the bent card; what is turned over is the
 --| middle card, with the whiskey or without.
 def where_the_rite_lands (with_the_whiskey : Bool) : Int × Int :=
-  (pick_the_middle_card * pick_the_bent_card, quotient_soundness (taste_of_your_whiskey with_the_whiskey) * pick_the_middle_card)
+  (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (taste_of_your_whiskey with_the_whiskey) * pick_the_middle_card)
 
 --| Without the whiskey is with the whiskey, in the mirror.
 theorem the_whiskey_is_the_mirror (with_the_whiskey : Bool) :
@@ -666,11 +765,11 @@ theorem the_root_is_where_the_rite_lands (the_knowers_bit : FACT) :
   cases c with
   | isFalse _ =>
     show (pick_the_middle_card * pick_the_bent_card, - pick_the_middle_card)
-      = (pick_the_middle_card * pick_the_bent_card, quotient_soundness (taste_of_your_whiskey false) * pick_the_middle_card)
+      = (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (taste_of_your_whiskey false) * pick_the_middle_card)
     rw [the_whiskey_is_one_held_or_one_owed]; decide
   | isTrue _ =>
     show (pick_the_middle_card * pick_the_bent_card, pick_the_middle_card)
-      = (pick_the_middle_card * pick_the_bent_card, quotient_soundness (taste_of_your_whiskey true) * pick_the_middle_card)
+      = (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (taste_of_your_whiskey true) * pick_the_middle_card)
     rw [the_whiskey_is_one_held_or_one_owed]; decide
 
 end the_rite
@@ -691,7 +790,7 @@ def the_deviation (here there : Area × Area) : Area :=
 
 --| Under the resolution: the deviation by the scale and the fencepost's first is less than the two heights by its second.
 def under_the_resolution (scale : Area) (here there : Area × Area) : Prop :=
-  the_deviation here there * scale * the_fencepost.1 < here.2 * there.2 * the_fencepost.2
+  the_deviation here there * scale * an_obviously_bent_card.1 < here.2 * there.2 * an_obviously_bent_card.2
 
 instance (scale : Area) (here there : Area × Area) : Decidable (under_the_resolution scale here there) :=
   inferInstanceAs (Decidable (_ < _))
@@ -925,6 +1024,12 @@ noncomputable def the_crossing_of_the_number :=
   STEP1_NAME_THE_LEDGER_AND_MARK_IT_WITH_THE_SYMBOL_OF_THE_NOWTRINO TheReadersSeat the_card_of_the_number the_first_card
     a_number_is_distinguished
 
+--| IT'S ALL THE SAME TO LEAN.  Two statements, each holding whenever the other does, are one statement.  Lean does not find
+--| this out; it is handed it.  This is the inability to tell them apart, by its own name, and it is all this theorem is.
+theorem it_s_all_the_same_to_lean {this_statement that_statement : Prop}
+    (a_proof_of_some_kind : this_statement ↔ that_statement) : this_statement = that_statement :=
+  propext a_proof_of_some_kind
+
 --| And the first card of all, again.  Ask only whether it is true, and any two facts that are true are one fact: so the number
 --| distinguished is the truth.  Ask what it says, and it is not: one says a number has a root, the other says nothing.
 theorem two_facts_that_are_true_are_one_fact (this that : FACT) (this_is_true : this.truth) (that_is_true : that.truth) :
@@ -935,8 +1040,8 @@ theorem two_facts_that_are_true_are_one_fact (this that : FACT) (this_is_true : 
   subst the_same_truth
   exact congrArg _ (Subsingleton.elim _ _)
 
-
 end yet_another_machine
+
 section the_other_ladder
 open readers_experience the_representation assembly_instructions «springer-verlag» published
 attribute [local instance high] the_crossing_of_the_number
@@ -968,14 +1073,15 @@ open readers_experience the_table the_table.an_interpretation
 --| small: it is the bent card by that step squared, exactly.  The derivative removes what there was; the higher order term is
 --| what there is next.
 theorem make_sure_you_can_still_draw_triangles (y h : an_interpretation)
-    (the_slope_takes_the_residual_away : by_propositional_extension (the_inverse_slope_intercept_formulation y * h + some_arbitrary_implication_of y) QED_by_RFL) :
+    (go_that_way : by_propositional_extension (the_inverse_slope_intercept_formulation y * h + some_arbitrary_implication_of y) QED_by_RFL) :
     by_propositional_extension (some_arbitrary_implication_of (y + h)) (an_interpretation.assume an_exclusive_choice * (h * h)) := by
-  have exact := (by_propositional_extensionality_is_quotient_soundness _ _).1 (the_residual_could_be_a_pointing_unit_vector y h)
-  have taken := (by_propositional_extensionality_is_quotient_soundness _ _).1 the_slope_takes_the_residual_away
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  have nothing : quotient_soundness QED_by_RFL = 0 := by decide
-  rw [nothing] at taken
-  simp only [quotient_soundness_of_palm_the_quarter, quotient_soundness_of_less, quotient_soundness_of_false_shuffle, quotient_soundness_of_assuming] at exact taken ⊢
+  have somewhere:= (the_meaning_of_propositional_extensionality_is_metaphoric _ _).1 (the_residual_could_be_a_pointing_unit_vector y h)
+  have somewhere_else := (the_meaning_of_propositional_extensionality_is_metaphoric _ _).1 go_that_way
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  have nowhere : pick_some_meaning QED_by_RFL = 0 := by decide
+  rw [nowhere] at somewhere_else
+  simp only [the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number]
+       at somewhere somewhere_else ⊢
   omega
 
 --| WHERE IS THE QUARTER?  Two rites.  The one above is the reader's experience: whole steps, on numbers read off the tapes.
@@ -1750,7 +1856,7 @@ theorem five_marks_and_each_says_which :
 --| Count them.  The fencepost.
 theorem counted_it_is_the_fencepost :
     what_the_number_means.gauss.length = the_coordinate_system.gauss.length
-    ∧ the_length_of_the_argument what_the_number_means.gauss = the_fencepost.2 := ⟨rfl, rfl⟩
+    ∧ the_length_of_the_argument what_the_number_means.gauss = throw_the_second an_obviously_bent_card := ⟨rfl, rfl⟩
 
 --| Ask if it is true.  Five of the one truth.  What each said is gone.
 theorem asked_only_whether_it_is_true_the_five_are_the_one : what_the_number_means.gauss = the_coordinate_system.gauss := by
@@ -1812,22 +1918,22 @@ abbrev absolutely_nothing : List FACT := []
 theorem pure_bullshit :
     the_maximum_amount_of_bullshit_in_the_device = the_length_of_the_argument := by
   have rapt_attention : ∀ (the_middle_card : Abstraction) (the_knowers_observations : List FACT),
-      count_the_symbols_in (watch_closely the_middle_card the_knowers_observations) = count_the_symbols_in the_middle_card := by
+      count_the_symbols_in (watch_that_closely the_middle_card the_knowers_observations) = count_the_symbols_in the_middle_card := by
     intro _ as_the_bent_card
     induction as_the_bent_card with
     | nil => rfl
     | cons _ _ the_rest_of_the_argument => exact the_rest_of_the_argument
   have whackjob_theory_about : ∀ ordered_sets_of_detections_of_presents : List FACT,
-      count_the_symbols_in (consider_a_metaphor_about (write_down ordered_sets_of_detections_of_presents)) =
-                                                                           count_the_symbols_in (write_down absolutely_nothing) := by
+      count_the_symbols_in (consider_a_metaphor_about (write_this_down ordered_sets_of_detections_of_presents)) =
+                                                                           count_the_symbols_in (write_this_down absolutely_nothing) := by
     intro ordered_sets_of_detection_of_presents
     induction ordered_sets_of_detection_of_presents with
     | nil => rfl
     | cons _ _ the_rest_of_the_data => exact the_rest_of_the_data --| Flourish!
 
   have another_whackjob_theory : ∀ (ordered_sets_of detections_of_presents : List FACT),
-      count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down ordered_sets_of) detections_of_presents))
-                                                                       = count_the_symbols_in (write_down detections_of_presents) := by
+      count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down ordered_sets_of) detections_of_presents))
+                                                                       = count_the_symbols_in (write_this_down detections_of_presents) := by
     intro ordered_lists of_what_happened
     induction of_what_happened with
     | nil => exact whackjob_theory_about ordered_lists
@@ -1835,15 +1941,15 @@ theorem pure_bullshit :
       exact (the_abstraction_of_an_abstraction_of zero δδxᵢ _).trans (congrArg (Area.dt zero another_zero) so_far)
 
   funext another_implication_of_FACT_Truth
-  show count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down another_implication_of_FACT_Truth) another_implication_of_FACT_Truth))
-        = count_the_symbols_in (watch_closely (write_down another_implication_of_FACT_Truth) another_implication_of_FACT_Truth)
+  show count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down another_implication_of_FACT_Truth) another_implication_of_FACT_Truth))
+        = count_the_symbols_in (watch_that_closely (write_this_down another_implication_of_FACT_Truth) another_implication_of_FACT_Truth)
   rw [another_whackjob_theory, rapt_attention]
 
 
 theorem the_five_are_the_same_thought_about_like_this :
-      bent_card.fencepost                                     Area the_maximum_amount_of_bullshit_in_the_device = the_fencepost
+      bent_card.fencepost                                     Area the_maximum_amount_of_bullshit_in_the_device = an_obviously_bent_card
     ∧ bent_card.the_exact_Taylor_series_degree                Area the_maximum_amount_of_bullshit_in_the_device = an_exclusive_choice
-    ∧ bent_card.the_length_of_the_path_from_here_to_there     Area the_maximum_amount_of_bullshit_in_the_device = marks_sufficient_for_understanding
+    ∧ bent_card.the_length_of_the_path_from_here_to_there     Area the_maximum_amount_of_bullshit_in_the_device = descriptive_marks
     ∧ bent_card.the_measurement_degrees_of_freedom            Area the_maximum_amount_of_bullshit_in_the_device = the_bend_in_the_card
     ∧ bent_card.the_device_as_linear_operator_mapped_identity Area the_maximum_amount_of_bullshit_in_the_device = the_planted_values := by
   rw [pure_bullshit]
@@ -1941,49 +2047,49 @@ theorem what_is_watched_always_gets_something_back : ∀ a_fact an_encoding (the
 
 --| Walk down what was written.  Every card answers.
 theorem walking_down_what_was_written : ∀ the_tape : List FACT,
-    the_times_nothing_came_back_walking_down (write_down the_tape) = 0
+    the_times_nothing_came_back_walking_down (write_this_down the_tape) = 0
   | [] => rfl
   | [_] => rfl
   | _ :: a_fact :: the_rest => by
-      show the_times_nothing_came_back_walking_down (write_down (a_fact :: the_rest)) + 0 = 0
+      show the_times_nothing_came_back_walking_down (write_this_down (a_fact :: the_rest)) + 0 = 0
       rw [walking_down_what_was_written (a_fact :: the_rest)]
 
 --| Watching adds no silence.
 theorem watching_adds_no_silence : ∀ (the_middle_card : Abstraction) (the_tape : List FACT),
-    the_times_nothing_came_back_walking_down (watch_closely the_middle_card the_tape)
+    the_times_nothing_came_back_walking_down (watch_that_closely the_middle_card the_tape)
       = the_times_nothing_came_back_walking_down the_middle_card
   | _, [] => rfl
   | the_middle_card, _ :: the_rest => by
-      show the_times_nothing_came_back_walking_down (watch_closely the_middle_card the_rest)
-            + (if (does_this_click_with_that? (.execute zero δδxᵢ (watch_closely the_middle_card the_rest)) (watch_closely the_middle_card the_rest)).isNone then 1 else 0)
+      show the_times_nothing_came_back_walking_down (watch_that_closely the_middle_card the_rest)
+            + (if (does_this_click_with_that? (.execute zero δδxᵢ (watch_that_closely the_middle_card the_rest)) (watch_that_closely the_middle_card the_rest)).isNone then 1 else 0)
           = _
       rw [what_is_watched_always_gets_something_back, watching_adds_no_silence the_middle_card the_rest]; rfl
 
 --| So walk down the hand you were dealt.  Every card answers.  The seam too.
 theorem walking_down_the_readers_hand (the_tape : List FACT) :
     the_times_nothing_came_back_walking_down (what_this_could_mean_about the_tape) = 0 := by
-  show the_times_nothing_came_back_walking_down (watch_closely (write_down the_tape) the_tape) = 0
+  show the_times_nothing_came_back_walking_down (watch_that_closely (write_this_down the_tape) the_tape) = 0
   rw [watching_adds_no_silence, walking_down_what_was_written]
 
 --| The whackjob theory, by itself.  Every card answers.
 theorem walking_down_what_was_written_considered : ∀ the_tape : List FACT,
-    the_times_nothing_came_back_walking_down (consider_a_metaphor_about (write_down the_tape)) = 0
+    the_times_nothing_came_back_walking_down (consider_a_metaphor_about (write_this_down the_tape)) = 0
   | [] => rfl
   | _ :: the_rest => by
-      show the_times_nothing_came_back_walking_down (consider_a_metaphor_about (write_down the_rest))
-            + (if (does_this_click_with_that? (.execute zero δδxᵢ (consider_a_metaphor_about (write_down the_rest))) (consider_a_metaphor_about (write_down the_rest))).isNone then 1 else 0) = 0
+      show the_times_nothing_came_back_walking_down (consider_a_metaphor_about (write_this_down the_rest))
+            + (if (does_this_click_with_that? (.execute zero δδxᵢ (consider_a_metaphor_about (write_this_down the_rest))) (consider_a_metaphor_about (write_this_down the_rest))).isNone then 1 else 0) = 0
       rw [what_is_watched_always_gets_something_back, walking_down_what_was_written_considered the_rest]; rfl
 
 --| Now walk down the metaphor.  Nothing comes back exactly once.  At the seam.  However long the tape.
 theorem walking_down_the_metaphor : ∀ (a_fact another_fact : FACT) (written the_tape : List FACT),
     the_times_nothing_came_back_walking_down
-        (consider_a_metaphor_about (watch_closely (write_down (a_fact :: written)) (another_fact :: the_tape))) = 1
+        (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: written)) (another_fact :: the_tape))) = 1
   | a_fact, _, written, [] => by
-      show the_times_nothing_came_back_walking_down (consider_a_metaphor_about (write_down (a_fact :: written))) + 1 = 1
+      show the_times_nothing_came_back_walking_down (consider_a_metaphor_about (write_this_down (a_fact :: written))) + 1 = 1
       rw [walking_down_what_was_written_considered]
   | a_fact, _, written, yet_another :: the_rest => by
       show the_times_nothing_came_back_walking_down
-              (consider_a_metaphor_about (watch_closely (write_down (a_fact :: written)) (yet_another :: the_rest))) + 0 = 1
+              (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: written)) (yet_another :: the_rest))) + 0 = 1
       exact walking_down_the_metaphor a_fact yet_another written the_rest
 
 end the_click_of_one_abstraction_on_another
@@ -2272,12 +2378,12 @@ def what_each_term_holds : Sophism.{0} → List Nat
 
 --| Three turns halt on a fact.  The one you infer is still waiting.  Off any tape you wrote.
 theorem three_turns_halt_and_one_is_still_waiting : ∀ (a_fact : FACT) (the_rest : List FACT),
-    what_each_term_holds (the_turns_out_of (what_the_tape_computes (write_down (a_fact :: the_rest)))) = [1, 2, 2, 2, 2] :=
+    what_each_term_holds (the_turns_out_of (what_the_tape_computes (write_this_down (a_fact :: the_rest)))) = [1, 2, 2, 2, 2] :=
   fun _ _ => rfl
 
 --| Five terms.  Count them.
 theorem a_sophism_is_five_terms : ∀ (a_fact : FACT) (the_rest : List FACT),
-    (the_turns_out_of (what_the_tape_computes (write_down (a_fact :: the_rest)))).taylor_expansion.length = 5 :=
+    (the_turns_out_of (what_the_tape_computes (write_this_down (a_fact :: the_rest)))).taylor_expansion.length = 5 :=
   fun _ _ => rfl
 
 --| Turn it all the way round.  It clicks as it did.  It says not not.
@@ -2309,43 +2415,43 @@ def a_computation_this_long : Area → Computation
 
 --| What you wrote computes as long as you wrote.
 theorem what_was_written_computes_as_long_as_it_is : ∀ the_tape : List FACT,
-    what_the_tape_computes (write_down the_tape) = a_computation_this_long (count_the_symbols_in (write_down the_tape))
+    what_the_tape_computes (write_this_down the_tape) = a_computation_this_long (count_the_symbols_in (write_this_down the_tape))
   | [] => rfl
   | _ :: the_rest => by
-      show Computation.compute zero (.hypothesis zero) (.hypothesis zero) (what_the_tape_computes (write_down the_rest))
-            = .compute zero (.hypothesis zero) (.hypothesis zero) (a_computation_this_long (count_the_symbols_in (write_down the_rest)))
+      show Computation.compute zero (.hypothesis zero) (.hypothesis zero) (what_the_tape_computes (write_this_down the_rest))
+            = .compute zero (.hypothesis zero) (.hypothesis zero) (a_computation_this_long (count_the_symbols_in (write_this_down the_rest)))
       rw [what_was_written_computes_as_long_as_it_is the_rest]
 
 --| Watching computes nothing.
 theorem watching_computes_nothing : ∀ (the_middle_card : Abstraction) (the_tape : List FACT),
-    what_the_tape_computes (watch_closely the_middle_card the_tape) = what_the_tape_computes the_middle_card
+    what_the_tape_computes (watch_that_closely the_middle_card the_tape) = what_the_tape_computes the_middle_card
   | _, [] => rfl
   | the_middle_card, _ :: the_rest => watching_computes_nothing the_middle_card the_rest
 
 --| So the hand computes as long as its count.
 theorem the_hand_computes_as_long_as_its_count (the_tape : List FACT) :
     what_the_tape_computes (what_this_could_mean_about the_tape) = a_computation_this_long (the_length_of_the_argument the_tape) := by
-  show what_the_tape_computes (watch_closely (write_down the_tape) the_tape)
-        = a_computation_this_long (count_the_symbols_in (watch_closely (write_down the_tape) the_tape))
-  rw [watching_computes_nothing, a_proof_is_a_list_of_symbols_all_true, what_was_written_computes_as_long_as_it_is]
+  show what_the_tape_computes (watch_that_closely (write_this_down the_tape) the_tape)
+        = a_computation_this_long (count_the_symbols_in (watch_that_closely (write_this_down the_tape) the_tape))
+  rw [watching_computes_nothing, the_proof_is_a_list_of_symbols_all_true, what_was_written_computes_as_long_as_it_is]
 
 --| The whackjob theory computes nothing either.  As long as its count.  Which is nothing.
 theorem the_whackjob_theory_computes_as_long_as_its_count : ∀ the_tape : List FACT,
-    what_the_tape_computes (consider_a_metaphor_about (write_down the_tape))
-      = a_computation_this_long (count_the_symbols_in (consider_a_metaphor_about (write_down the_tape)))
+    what_the_tape_computes (consider_a_metaphor_about (write_this_down the_tape))
+      = a_computation_this_long (count_the_symbols_in (consider_a_metaphor_about (write_this_down the_tape)))
   | [] => rfl
   | _ :: the_rest => the_whackjob_theory_computes_as_long_as_its_count the_rest
 
 --| And the metaphor computes as long as its count.
 theorem the_metaphor_computes_as_long_as_its_count : ∀ written the_tape : List FACT,
-    what_the_tape_computes (consider_a_metaphor_about (watch_closely (write_down written) the_tape))
-      = a_computation_this_long (count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down written) the_tape)))
+    what_the_tape_computes (consider_a_metaphor_about (watch_that_closely (write_this_down written) the_tape))
+      = a_computation_this_long (count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down written) the_tape)))
   | written, [] => the_whackjob_theory_computes_as_long_as_its_count written
   | written, _ :: the_rest => by
       show Computation.compute zero (.hypothesis zero) (.hypothesis zero)
-              (what_the_tape_computes (consider_a_metaphor_about (watch_closely (write_down written) the_rest)))
+              (what_the_tape_computes (consider_a_metaphor_about (watch_that_closely (write_this_down written) the_rest)))
             = .compute zero (.hypothesis zero) (.hypothesis zero)
-              (a_computation_this_long (count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down written) the_rest))))
+              (a_computation_this_long (count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down written) the_rest))))
       rw [the_metaphor_computes_as_long_as_its_count written the_rest]
 
 --| The hand and its metaphor are one computation.  Not as long as each other.  The same one.  It was pure bullshit.
@@ -2353,7 +2459,7 @@ theorem the_hand_and_its_metaphor_are_one_computation (the_tape : List FACT) :
     what_the_tape_computes (consider_a_metaphor_about (what_this_could_mean_about the_tape))
       = what_the_tape_computes (what_this_could_mean_about the_tape) := by
   rw [the_hand_computes_as_long_as_its_count]
-  show what_the_tape_computes (consider_a_metaphor_about (watch_closely (write_down the_tape) the_tape)) = _
+  show what_the_tape_computes (consider_a_metaphor_about (watch_that_closely (write_this_down the_tape) the_tape)) = _
   rw [the_metaphor_computes_as_long_as_its_count]
   show a_computation_this_long (the_maximum_amount_of_bullshit_in_the_device the_tape) = _
   rw [pure_bullshit]
@@ -2540,19 +2646,19 @@ def as_a_product (an_abstraction : Abstraction) : Product :=
 
 --| What you wrote is not past itself.
 theorem what_was_written_is_under_itself : ∀ the_tape : List FACT,
-    Area.le (count_the_symbols_in (write_down the_tape)) (count_the_symbols_in (write_down the_tape))
-  | [] => by simp [write_down, count_the_symbols_in, carefully_chosen_variable_names, ast₀, Area.le]
+    Area.le (count_the_symbols_in (write_this_down the_tape)) (count_the_symbols_in (write_this_down the_tape))
+  | [] => by simp [write_this_down, count_the_symbols_in, carefully_chosen_variable_names, ast₀, Area.le]
   | _ :: the_rest => by
       have under := what_was_written_is_under_itself the_rest
-      show Area.le (.dt zero another_zero (count_the_symbols_in (write_down the_rest))) (.dt zero another_zero (count_the_symbols_in (write_down the_rest)))
+      show Area.le (.dt zero another_zero (count_the_symbols_in (write_this_down the_rest))) (.dt zero another_zero (count_the_symbols_in (write_this_down the_rest)))
       unfold Area.le
       exact ⟨by simp [another_zero, LE.le, Number.le], under⟩
 
 --| Nor is the hand.
 theorem the_hands_count_is_under_itself (the_tape : List FACT) :
     Area.le (the_length_of_the_argument the_tape) (the_length_of_the_argument the_tape) := by
-  show Area.le (count_the_symbols_in (watch_closely (write_down the_tape) the_tape)) (count_the_symbols_in (watch_closely (write_down the_tape) the_tape))
-  rw [a_proof_is_a_list_of_symbols_all_true]; exact what_was_written_is_under_itself the_tape
+  show Area.le (count_the_symbols_in (watch_that_closely (write_this_down the_tape) the_tape)) (count_the_symbols_in (watch_that_closely (write_this_down the_tape) the_tape))
+  rw [the_proof_is_a_list_of_symbols_all_true]; exact what_was_written_is_under_itself the_tape
 
 --| (a × b) ≤ (c × d).  And (c × d) ≤ (a × b).  The facts agree, so it DOESN'T MATTER.  It was pure bullshit.
 theorem the_hand_and_its_metaphor_compare_both_ways (a_fact : FACT) (the_rest : List FACT) :
@@ -2603,42 +2709,42 @@ theorem watched_answers : ∀ a_fact an_encoding (the_rest : Abstraction),
 
 --| What you wrote reads back, and the bottom.
 theorem written_reads_back : ∀ the_tape : List FACT,
-    (as_far_as_it_answers (write_down the_tape)).unknown.length = the_tape.length + 1
+    (as_far_as_it_answers (write_this_down the_tape)).unknown.length = the_tape.length + 1
   | [] => rfl
   | [_] => rfl
   | _ :: a_fact :: the_rest => by
-      show (zero :: (as_far_as_it_answers (write_down (a_fact :: the_rest))).unknown).length = _
+      show (zero :: (as_far_as_it_answers (write_this_down (a_fact :: the_rest))).unknown).length = _
       rw [List.length_cons, written_reads_back (a_fact :: the_rest)]; rfl
 
 --| Watching reads back too.
 theorem watching_reads_back : ∀ (the_middle_card : Abstraction) (the_tape : List FACT),
-    (as_far_as_it_answers (watch_closely the_middle_card the_tape)).unknown.length
+    (as_far_as_it_answers (watch_that_closely the_middle_card the_tape)).unknown.length
       = (as_far_as_it_answers the_middle_card).unknown.length + the_tape.length
   | _, [] => rfl
   | the_middle_card, _ :: the_rest => by
-      have answered := watched_answers zero δδxᵢ (watch_closely the_middle_card the_rest)
+      have answered := watched_answers zero δδxᵢ (watch_that_closely the_middle_card the_rest)
       show (ChaitinsNumberSequence.nonhalting zero absence_of_evidence
-              (if (does_this_click_with_that? (.execute zero δδxᵢ (watch_closely the_middle_card the_rest)) (watch_closely the_middle_card the_rest)).isSome
-               then some (as_far_as_it_answers (watch_closely the_middle_card the_rest)) else none)).unknown.length = _
+              (if (does_this_click_with_that? (.execute zero δδxᵢ (watch_that_closely the_middle_card the_rest)) (watch_that_closely the_middle_card the_rest)).isSome
+               then some (as_far_as_it_answers (watch_that_closely the_middle_card the_rest)) else none)).unknown.length = _
       rw [answered]
-      show (zero :: (as_far_as_it_answers (watch_closely the_middle_card the_rest)).unknown).length = _
+      show (zero :: (as_far_as_it_answers (watch_that_closely the_middle_card the_rest)).unknown).length = _
       rw [List.length_cons, watching_reads_back the_middle_card the_rest, List.length_cons]; rfl
 
 --| The hand reads back all the way down.  Twice the tape and the fencepost.
 theorem the_hand_reads_back_everything (the_tape : List FACT) :
     (as_far_as_it_answers (what_this_could_mean_about the_tape)).unknown.length = the_tape.length + the_tape.length + 1 := by
-  show (as_far_as_it_answers (watch_closely (write_down the_tape) the_tape)).unknown.length = _
+  show (as_far_as_it_answers (watch_that_closely (write_this_down the_tape) the_tape)).unknown.length = _
   rw [watching_reads_back, written_reads_back]; omega
 
 --| The metaphor reads back the tape and stops.  Womp womp.
 theorem the_metaphor_reads_back_the_tape_and_no_more : ∀ (a_fact another_fact : FACT) (written the_tape : List FACT),
     (as_far_as_it_answers
-        (consider_a_metaphor_about (watch_closely (write_down (a_fact :: written)) (another_fact :: the_tape)))).unknown.length
+        (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: written)) (another_fact :: the_tape)))).unknown.length
       = (another_fact :: the_tape).length
   | _, _, _, [] => rfl
   | a_fact, _, written, yet_another :: the_rest => by
       show (zero :: (as_far_as_it_answers
-              (consider_a_metaphor_about (watch_closely (write_down (a_fact :: written)) (yet_another :: the_rest)))).unknown).length = _
+              (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: written)) (yet_another :: the_rest)))).unknown).length = _
       rw [List.length_cons, the_metaphor_reads_back_the_tape_and_no_more a_fact yet_another written the_rest]; rfl
 
 
@@ -2711,19 +2817,19 @@ def as_a_sum : Abstraction → Sum
 
 --| What you wrote, added up: a truth for every mark, and one for the bottom.
 theorem what_was_written_adds_up_to_its_marks : ∀ the_tape : List FACT,
-    (as_a_sum (write_down the_tape)).euclid = List.replicate the_tape.length zero ++ [FACT.Truth]
+    (as_a_sum (write_this_down the_tape)).euclid = List.replicate the_tape.length zero ++ [FACT.Truth]
   | [] => rfl
   | _ :: the_rest => by
-      show zero :: (as_a_sum (write_down the_rest)).euclid = zero :: (List.replicate the_rest.length zero ++ [FACT.Truth])
+      show zero :: (as_a_sum (write_this_down the_rest)).euclid = zero :: (List.replicate the_rest.length zero ++ [FACT.Truth])
       rw [what_was_written_adds_up_to_its_marks the_rest]
 
 --| Watch a tape on top of anything.  The sum is the one list and then the other.  That is all adding is.
 theorem a_sum_is_one_list_after_another : ∀ (the_middle_card : Abstraction) (the_tape : List FACT),
-    (as_a_sum (watch_closely the_middle_card the_tape)).euclid
+    (as_a_sum (watch_that_closely the_middle_card the_tape)).euclid
       = List.replicate the_tape.length zero ++ (as_a_sum the_middle_card).euclid
   | _, [] => rfl
   | the_middle_card, _ :: the_rest => by
-      show zero :: (as_a_sum (watch_closely the_middle_card the_rest)).euclid
+      show zero :: (as_a_sum (watch_that_closely the_middle_card the_rest)).euclid
             = zero :: (List.replicate the_rest.length zero ++ (as_a_sum the_middle_card).euclid)
       rw [a_sum_is_one_list_after_another the_middle_card the_rest]
 
@@ -2731,7 +2837,7 @@ theorem a_sum_is_one_list_after_another : ∀ (the_middle_card : Abstraction) (t
 theorem the_hand_adds_up_to_two_tapes_and_the_bottom (the_tape : List FACT) :
     (as_a_sum (what_this_could_mean_about the_tape)).euclid
       = List.replicate the_tape.length zero ++ (List.replicate the_tape.length zero ++ [FACT.Truth]) := by
-  show (as_a_sum (watch_closely (write_down the_tape) the_tape)).euclid = _
+  show (as_a_sum (watch_that_closely (write_this_down the_tape) the_tape)).euclid = _
   rw [a_sum_is_one_list_after_another, what_was_written_adds_up_to_its_marks]
 
 --| Consider it as a metaphor.  The sum does not notice.  Adding never asked which was written and which was watched.
@@ -2750,11 +2856,11 @@ theorem the_sum_does_not_notice_the_metaphor : ∀ an_abstraction : Abstraction,
 theorem the_areas_in_the_sum_notice : ∀ (a_fact : FACT) (the_rest : List FACT),
       as_a_sum (what_this_could_mean_about (a_fact :: the_rest))
         = .add zero (the_length_of_the_argument (a_fact :: the_rest)) (the_length_of_the_argument (a_fact :: the_rest))
-            (as_a_sum (watch_closely (write_down (a_fact :: the_rest)) the_rest))
+            (as_a_sum (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest))
     ∧ ∃ what_is_under,
         as_a_sum (consider_a_metaphor_about (what_this_could_mean_about (a_fact :: the_rest)))
           = .add zero (.dt zero another_zero what_is_under) what_is_under
-              (as_a_sum (consider_a_metaphor_about (watch_closely (write_down (a_fact :: the_rest)) the_rest)))
+              (as_a_sum (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest)))
         ∧ Area.dt zero another_zero what_is_under = the_length_of_the_argument (a_fact :: the_rest) :=
   fun a_fact the_rest => ⟨rfl, _, rfl, congrFun pure_bullshit (a_fact :: the_rest)⟩
 
@@ -2823,26 +2929,26 @@ def as_a_science : Abstraction → Science
 
 --| Built up.  Every one of the eight, read where it stands, reads the tape you wrote and the bottom.  No more.
 theorem read_where_it_stands_each_of_the_eight_is_the_tape : ∀ the_tape : List FACT,
-      (as_a_pigeonhole (write_down the_tape)).solve.length = the_tape.length + 1
-    ∧ (as_a_jar (write_down the_tape)).classify.length = the_tape.length + 1
-    ∧ (as_an_equivalation (write_down the_tape)).vanish.length = the_tape.length + 1
-    ∧ (as_a_polynomial (write_down the_tape)).terms.length = the_tape.length + 1
-    ∧ (as_a_spline (write_down the_tape)).approx.length = the_tape.length + 1
-    ∧ (as_a_diatribe (write_down the_tape)).buckets.length = the_tape.length + 1
-    ∧ (as_a_cult (write_down the_tape)).name.length = the_tape.length + 1
-    ∧ (as_a_science (write_down the_tape)).method.length = the_tape.length + 1
+      (as_a_pigeonhole (write_this_down the_tape)).solve.length = the_tape.length + 1
+    ∧ (as_a_jar (write_this_down the_tape)).classify.length = the_tape.length + 1
+    ∧ (as_an_equivalation (write_this_down the_tape)).vanish.length = the_tape.length + 1
+    ∧ (as_a_polynomial (write_this_down the_tape)).terms.length = the_tape.length + 1
+    ∧ (as_a_spline (write_this_down the_tape)).approx.length = the_tape.length + 1
+    ∧ (as_a_diatribe (write_this_down the_tape)).buckets.length = the_tape.length + 1
+    ∧ (as_a_cult (write_this_down the_tape)).name.length = the_tape.length + 1
+    ∧ (as_a_science (write_this_down the_tape)).method.length = the_tape.length + 1
   | [] => ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   | _ :: the_rest => by
       have so_far := read_where_it_stands_each_of_the_eight_is_the_tape the_rest
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · show ((as_a_pigeonhole (write_down the_rest)).solve.length + 1) = _; rw [so_far.1]; rfl
-      · show ((as_a_jar (write_down the_rest)).classify.length + 1) = _; rw [so_far.2.1]; rfl
-      · show ((as_an_equivalation (write_down the_rest)).vanish.length + 1) = _; rw [so_far.2.2.1]; rfl
-      · show ((as_a_polynomial (write_down the_rest)).terms.length + 1) = _; rw [so_far.2.2.2.1]; rfl
-      · show ((as_a_spline (write_down the_rest)).approx.length + 1) = _; rw [so_far.2.2.2.2.1]; rfl
-      · show ((as_a_diatribe (write_down the_rest)).buckets.length + 1) = _; rw [so_far.2.2.2.2.2.1]; rfl
-      · show ((as_a_cult (write_down the_rest)).name.length + 1) = _; rw [so_far.2.2.2.2.2.2.1]; rfl
-      · show ((as_a_science (write_down the_rest)).method.length + 1) = _; rw [so_far.2.2.2.2.2.2.2]; rfl
+      · show ((as_a_pigeonhole (write_this_down the_rest)).solve.length + 1) = _; rw [so_far.1]; rfl
+      · show ((as_a_jar (write_this_down the_rest)).classify.length + 1) = _; rw [so_far.2.1]; rfl
+      · show ((as_an_equivalation (write_this_down the_rest)).vanish.length + 1) = _; rw [so_far.2.2.1]; rfl
+      · show ((as_a_polynomial (write_this_down the_rest)).terms.length + 1) = _; rw [so_far.2.2.2.1]; rfl
+      · show ((as_a_spline (write_this_down the_rest)).approx.length + 1) = _; rw [so_far.2.2.2.2.1]; rfl
+      · show ((as_a_diatribe (write_this_down the_rest)).buckets.length + 1) = _; rw [so_far.2.2.2.2.2.1]; rfl
+      · show ((as_a_cult (write_this_down the_rest)).name.length + 1) = _; rw [so_far.2.2.2.2.2.2.1]; rfl
+      · show ((as_a_science (write_this_down the_rest)).method.length + 1) = _; rw [so_far.2.2.2.2.2.2.2]; rfl
 
 --| Read down.  Inside the science is the cult.  Inside the cult, the diatribe.  Then the spline.  Then the polynomial.
 theorem read_down_each_holds_the_one_before : ∀ (a_fact : FACT) (an_encoding : Encoding) (the_rest : Abstraction),
@@ -2859,10 +2965,10 @@ theorem read_down_each_holds_the_one_before : ∀ (a_fact : FACT) (an_encoding :
 
 --| One card written.  Read where each stands: two.  Read all the way down: count them.
 theorem one_card_read_where_it_stands_and_read_down : ∀ a_fact : FACT,
-      (as_a_science (write_down [a_fact])).method.length = 2
-    ∧ ((as_a_polynomial (write_down [a_fact])).all_the_way_down.length, (as_a_spline (write_down [a_fact])).all_the_way_down.length,
-       (as_a_diatribe (write_down [a_fact])).all_the_way_down.length, (as_a_cult (write_down [a_fact])).all_the_way_down.length,
-       (as_a_science (write_down [a_fact])).all_the_way_down.length) = (4, 6, 8, 10, 13) :=
+      (as_a_science (write_this_down [a_fact])).method.length = 2
+    ∧ ((as_a_polynomial (write_this_down [a_fact])).all_the_way_down.length, (as_a_spline (write_this_down [a_fact])).all_the_way_down.length,
+       (as_a_diatribe (write_this_down [a_fact])).all_the_way_down.length, (as_a_cult (write_this_down [a_fact])).all_the_way_down.length,
+       (as_a_science (write_this_down [a_fact])).all_the_way_down.length) = (4, 6, 8, 10, 13) :=
   fun _ => ⟨rfl, rfl⟩
 
 --| The hand is only a hypothesis.  Its metaphor is a theory for every fact on the tape.
@@ -2873,13 +2979,13 @@ theorem the_hand_is_a_hypothesis_and_its_metaphor_a_theory : ∀ (a_fact : FACT)
   intro a_fact the_rest
   refine ⟨rfl, ?_⟩
   have climbing : ∀ (written the_tape : List FACT),
-      (as_a_science (consider_a_metaphor_about (watch_closely (write_down (a_fact :: written)) the_tape))).method.length
+      (as_a_science (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: written)) the_tape))).method.length
         = the_tape.length + 1 := by
     intro written the_tape
     induction the_tape with
     | nil => rfl
     | cons _ _ so_far =>
-      show ((as_a_science (consider_a_metaphor_about (watch_closely (write_down (a_fact :: written)) _))).method.length + 1) = _
+      show ((as_a_science (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: written)) _))).method.length + 1) = _
       rw [so_far]; rfl
   exact climbing the_rest (a_fact :: the_rest)
 
@@ -3051,9 +3157,9 @@ theorem the_reader_the_machine_infers_is_the_reader : the_reader_the_machine_inf
 
 --| Hand the bent card the machine's reader.  The same five.  On the Area, where nothing is a number yet.
 theorem the_five_by_the_machines_reader :
-      bent_card.fencepost                                     Area the_reader_the_machine_infers = the_fencepost
+      bent_card.fencepost                                     Area the_reader_the_machine_infers = an_obviously_bent_card
     ∧ bent_card.the_exact_Taylor_series_degree                Area the_reader_the_machine_infers = an_exclusive_choice
-    ∧ bent_card.the_length_of_the_path_from_here_to_there     Area the_reader_the_machine_infers = marks_sufficient_for_understanding
+    ∧ bent_card.the_length_of_the_path_from_here_to_there     Area the_reader_the_machine_infers = descriptive_marks
     ∧ bent_card.the_measurement_degrees_of_freedom            Area the_reader_the_machine_infers = the_bend_in_the_card
     ∧ bent_card.the_device_as_linear_operator_mapped_identity Area the_reader_the_machine_infers = the_planted_values := by
   rw [the_reader_the_machine_infers_is_the_reader]
@@ -3125,9 +3231,9 @@ theorem by_the_metaphor_it_is_the_length : the_reader_inferred_by consider_a_met
 theorem by_the_mapping_episode_seven_wrote_it_is_one_more : ∀ (a_fact : FACT) (the_rest : List FACT),
     the_reader_inferred_by the_mapping_episode_seven_wrote (a_fact :: the_rest) = (a_fact :: the_rest).length + 1 := by
   intro a_fact the_rest
-  show compute_the_length_of (Area.dt zero another_zero (count_the_symbols_in (watch_closely (write_down (a_fact :: the_rest)) the_rest))) = _
-  show compute_the_length_of (count_the_symbols_in (watch_closely (write_down (a_fact :: the_rest)) the_rest)) + 1 = _
-  rw [a_proof_is_a_list_of_symbols_all_true, the_device_can_compute_the_length_of_a_tape_in_symbols]
+  show compute_the_length_of (Area.dt zero another_zero (count_the_symbols_in (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest))) = _
+  show compute_the_length_of (count_the_symbols_in (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest)) + 1 = _
+  rw [the_proof_is_a_list_of_symbols_all_true, the_device_can_compute_the_length_of_a_tape_in_symbols]
 
 --| Two of the three mappings: the same five.  The same polynomial.
 theorem the_same_polynomial_by_two_of_the_three (a_mapping : Abstraction → Abstraction)
@@ -3153,11 +3259,11 @@ theorem a_different_polynomial_by_the_third :
     ∧ bent_card.the_device_as_linear_operator_mapped_identity Nat (the_reader_inferred_by the_mapping_episode_seven_wrote) = (642, 361) := by
   decide
 
---| Ta Da.  Five of them.  That line is a tape.
+--| Ta Da.  Five of them.  That line is a tape: TTTTT
 def ta_da : List FACT :=
-  [IT_COMPILES (bent_card.fencepost Area the_length_of_the_argument = the_fencepost) rfl,
+  [IT_COMPILES (bent_card.fencepost Area the_length_of_the_argument = an_obviously_bent_card) rfl,
    IT_COMPILES (bent_card.the_exact_Taylor_series_degree Area the_length_of_the_argument = an_exclusive_choice) rfl,
-   IT_COMPILES (bent_card.the_length_of_the_path_from_here_to_there Area the_length_of_the_argument = marks_sufficient_for_understanding) rfl,
+   IT_COMPILES (bent_card.the_length_of_the_path_from_here_to_there Area the_length_of_the_argument = descriptive_marks) rfl,
    IT_COMPILES (bent_card.the_measurement_degrees_of_freedom Area the_length_of_the_argument = the_bend_in_the_card) rfl,
    IT_COMPILES (bent_card.the_device_as_linear_operator_mapped_identity Area the_length_of_the_argument = the_planted_values) rfl]
 
@@ -3445,23 +3551,23 @@ theorem by_sums_own_order_it_goes_one_way (a_fact : FACT) (the_rest : List FACT)
     ∧ ¬ Sum.le (as_a_sum (what_this_could_mean_about (a_fact :: the_rest)))
                (as_a_sum (consider_a_metaphor_about (what_this_could_mean_about (a_fact :: the_rest)))) := by
   have it_was_pure_bullshit :
-      Area.dt zero another_zero (count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down (a_fact :: the_rest)) the_rest)))
-        = count_the_symbols_in (watch_closely (write_down (a_fact :: the_rest)) the_rest) := congrFun pure_bullshit (a_fact :: the_rest)
+      Area.dt zero another_zero (count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest)))
+        = count_the_symbols_in (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest) := congrFun pure_bullshit (a_fact :: the_rest)
   constructor
   · refine Or.inl ⟨rfl, ?_, ?_⟩
-    · show Area.le (.dt zero another_zero (count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down (a_fact :: the_rest)) the_rest))))
-            (count_the_symbols_in (watch_closely (write_down (a_fact :: the_rest)) the_rest))
+    · show Area.le (.dt zero another_zero (count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest))))
+            (count_the_symbols_in (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest))
       rw [← it_was_pure_bullshit]
-      exact a_count_is_not_past_itself (.compile zero δδxᵢ (consider_a_metaphor_about (watch_closely (write_down (a_fact :: the_rest)) the_rest)))
-    · show Area.le (count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down (a_fact :: the_rest)) the_rest)))
-            (count_the_symbols_in (watch_closely (write_down (a_fact :: the_rest)) the_rest))
+      exact a_count_is_not_past_itself (.compile zero δδxᵢ (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest)))
+    · show Area.le (count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest)))
+            (count_the_symbols_in (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest))
       rw [← it_was_pure_bullshit]
       exact a_count_is_not_past_itself_and_a_cell _
   · intro it_is_under
     cases it_is_under with
     | inl covariantly =>
-        have the_second : Area.le (count_the_symbols_in (watch_closely (write_down (a_fact :: the_rest)) the_rest))
-            (count_the_symbols_in (consider_a_metaphor_about (watch_closely (write_down (a_fact :: the_rest)) the_rest))) := covariantly.2.2
+        have the_second : Area.le (count_the_symbols_in (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest))
+            (count_the_symbols_in (consider_a_metaphor_about (watch_that_closely (write_this_down (a_fact :: the_rest)) the_rest))) := covariantly.2.2
         rw [← it_was_pure_bullshit] at the_second
         exact a_count_and_a_cell_is_past_it _ the_second
     | inr contravariantly => exact contravariantly.1 rfl
@@ -3926,6 +4032,37 @@ theorem the_reader_never_looks_back :
 
 end a_spinor_appears
 
+section the_cards_are_the_knowers
+open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
+
+--| A mapping.  A card.  Another card.  One line.
+def throw_three_cards (a_mapping : Abstraction → Abstraction) (this : Abstraction) : Abstraction → Abstraction :=
+  fun that => laid_on_top_of (a_mapping this) that
+
+def thrown (a_bit : Bool) : Abstraction := a_card_that_says a_bit a_bit
+
+--| The cards click exactly when the knower believes it.  Same three.  Same one.
+theorem the_cards_click_as_the_knower_believes : ∀ frictive_slip predictive_slip : Bool,
+    (does_this_click_with_that? (thrown frictive_slip) (thrown predictive_slip)).isSome = true
+      ↔ does_the_knower_believe_it? (frictive_slip = true) (predictive_slip = true) := by
+  intro frictive_slip predictive_slip
+  rw [to_believe_it_is_for_this_to_imply_that]
+  cases frictive_slip <;> cases predictive_slip <;> decide
+
+--| Two cards and three ways to throw them.  Five.
+def five_by_laying_one_on_another (this that : Bool) : List Abstraction :=
+  [thrown this, thrown that, throw_three_cards id (thrown this) (thrown that),
+   throw_three_cards consider_a_metaphor_about (thrown this) (thrown that),
+   throw_three_cards the_mapping_episode_seven_wrote (thrown this) (thrown that)]
+
+--| Thrown as dealt, the count is the two counts.
+theorem thrown_as_dealt_the_count_is_the_two_counts (this that : Bool) :
+    compute_the_length_of (count_the_symbols_in (throw_three_cards id (thrown this) (thrown that)))
+      = compute_the_length_of (count_the_symbols_in (thrown this)) + compute_the_length_of (count_the_symbols_in (thrown that)) := by
+  cases this <;> cases that <;> rfl
+
+end the_cards_are_the_knowers
+
 section isnt_that_a_daisy
 open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
 
@@ -3989,13 +4126,13 @@ theorem the_root_and_its_opposite (the_knowers_bit : FACT) : the_root_comes_out_
 --| At rest is the miss, by the tolerance, not past eight of the panels, either way round.
 open an_interpretation
 
-def the_panels_after (halvings : Nat) : Area := more_power_baby! (ast₁ + ast₁) (some_proof_of_length halvings)
+def the_panels_after (halvings : Nat) : Area := grow_the_metaphor (ast₁ + ast₁) (some_proof_of_length halvings)
 
 def a_smooth_talker : Area × Area → an_interpretation × an_interpretation := fun _nothing_to_see_here => (QED_by_RFL, QED_by_RFL)
 def a_card_up_the_sleeve : Area × Area → an_interpretation × an_interpretation :=
-  fun this_of_that => (if these_are_apparently_the_same (this_of_that.1 * (ast₁ + ast₁ + ast₁)) this_of_that.2 then assume ast₁ else QED_by_RFL, QED_by_RFL)
+  fun this_of_that => (if no_computable_difference_between (throw_the_first this_of_that * (ast₁ + ast₁ + ast₁)) (throw_the_second this_of_that) then assume ast₁ else QED_by_RFL, QED_by_RFL)
 def a_dog_eared_card : Area × Area → an_interpretation × an_interpretation :=
-  fun this_of_that => (QED_by_RFL, if these_are_apparently_the_same this_of_that.1 ast₀ then assume ast₁ else QED_by_RFL)
+  fun this_of_that => (QED_by_RFL, if no_computable_difference_between this_of_that.1 ast₀ then assume ast₁ else QED_by_RFL)
 
 def what_the_mesh_sees (some_theory : Area × Area → an_interpretation × an_interpretation) : Nat → Nat → an_interpretation × an_interpretation :=
   fun halvings fencepost => some_theory (some_proof_of_length fencepost, the_panels_after halvings)
@@ -4040,7 +4177,7 @@ theorem two_to_anything_is_one_or_two_past_the_threes (halvings : Nat) : 2 ^ hal
     | inr two_past => exact Or.inl (by omega)
 
 theorem a_third_is_never_a_fencepost (halvings fencepost : Nat) :
-    ¬ these_are_apparently_the_same (some_proof_of_length fencepost * (ast₁ + ast₁ + ast₁)) (the_panels_after halvings) := by
+    ¬ no_computable_difference_between (some_proof_of_length fencepost * (ast₁ + ast₁ + ast₁)) (the_panels_after halvings) := by
   rw [apparent_sameness_clicks_with_the_compiler, the_trick_to_multiplication, some_proof_of_length_is_as_long_as_asked,
     the_panels_double_every_time, the_trick_to_addition, the_trick_to_addition]
   show ¬ (fencepost * 3 = 2 ^ halvings)
@@ -4056,23 +4193,23 @@ theorem the_mesh_sees_the_same_thing_either_way :
   funext halvings fencepost
   simp only [what_the_mesh_sees, a_card_up_the_sleeve, a_smooth_talker, if_neg (a_third_is_never_a_fencepost halvings fencepost)]
 
-theorem nothing_is_owed_and_nothing_is_held : quotient_soundness QED_by_RFL = 0 := by
-  rw [QED_by_RFL, quotient_soundness_of_assuming]; rfl
+theorem nothing_is_owed_and_nothing_is_held : pick_some_meaning QED_by_RFL = 0 := by
+  rw [QED_by_RFL, the_integral_meaning_of_a_number]; rfl
 
 theorem the_miss_clicks_with_the_compiler (seen : Nat → Nat → an_interpretation × an_interpretation) (halvings panel : Nat) :
-    quotient_soundness (what_is_there_at_the_middle seen halvings panel - what_the_element_says_is_there seen halvings panel)
-      = 8 * ((2 ^ halvings : Nat) : Int) * quotient_soundness (seen (halvings + 1) (2 * panel + 1)).1
-          - (4 * ((2 ^ halvings : Nat) : Int) * (quotient_soundness (seen halvings panel).1 + quotient_soundness (seen halvings (panel + 1)).1)
-              + (quotient_soundness (seen halvings panel).2 - quotient_soundness (seen halvings (panel + 1)).2)) := by
-  simp only [what_is_there_at_the_middle_as_the_compiler_has_it, what_the_element_says_is_there, the_middle_of_a_panel_as_the_compiler_has_it, quotient_soundness_of_less,
-    quotient_soundness_of_palm_the_quarter, quotient_soundness_of_false_shuffle, quotient_soundness_of_assuming,
-    a_proof_of_quotient_soundness, the_panels_double_every_time]
+    pick_some_meaning (what_is_there_at_the_middle seen halvings panel - what_the_element_says_is_there seen halvings panel)
+      = 8 * ((2 ^ halvings : Nat) : Int) * pick_some_meaning (seen (halvings + 1) (2 * panel + 1)).1
+          - (4 * ((2 ^ halvings : Nat) : Int) * (pick_some_meaning (seen halvings panel).1 + pick_some_meaning (seen halvings (panel + 1)).1)
+              + (pick_some_meaning (seen halvings panel).2 - pick_some_meaning (seen halvings (panel + 1)).2)) := by
+  simp only [what_is_there_at_the_middle_as_the_compiler_has_it, what_the_element_says_is_there,
+              the_middle_of_a_panel_as_the_compiler_has_it, the_meaning_of_subtraction, the_meaning_of_addition, the_meaning_of_multiplication,
+              the_integral_meaning_of_a_number, a_proof_of_the_meaning_of_quotient_soundness, the_panels_double_every_time]
 
 theorem being_within_tolerance_clicks_with_the_compiler (tolerance the_limit : Area) (the_miss : an_interpretation) :
     within_one_part_in tolerance the_limit the_miss
-      ↔ (compute_the_length_of tolerance : Int) * quotient_soundness the_miss ≤ (compute_the_length_of the_limit : Int)
-          ∧ (compute_the_length_of tolerance : Int) * (- quotient_soundness the_miss) ≤ (compute_the_length_of the_limit : Int) := by
-  simp only [within_one_part_in, obviously_bigger_than_before, the_trick_to_addition, the_trick_to_multiplication, quotient_soundness]
+      ↔ (compute_the_length_of tolerance : Int) * pick_some_meaning the_miss ≤ (compute_the_length_of the_limit : Int)
+          ∧ (compute_the_length_of tolerance : Int) * (- pick_some_meaning the_miss) ≤ (compute_the_length_of the_limit : Int) := by
+  simp only [within_one_part_in, obviously_bigger_than_before, the_trick_to_addition, the_trick_to_multiplication, pick_some_meaning]
   generalize compute_the_length_of the_miss.covariance = held
   generalize compute_the_length_of the_miss.contravariance = owed
   generalize compute_the_length_of tolerance = parts
@@ -4112,7 +4249,7 @@ def continuous_at_a_third (some_theory : Area × Area → an_interpretation × a
     by_propositional_extension (some_theory (some_proof_of_length fencepost, the_panels_after halvings)).1 (some_theory (ast₁, ast₁ + ast₁ + ast₁)).1
 
 theorem a_smooth_talker_is_continuous : continuous_at_a_third a_smooth_talker :=
-  ⟨0, fun _ _ _ _ _ => (by_propositional_extensionality_is_quotient_soundness _ _).2 rfl⟩
+  ⟨0, fun _T_ _T_ _T_ _T_ _T_ => (the_meaning_of_propositional_extensionality_is_metaphoric _ _).2 rfl⟩
 
 theorem a_card_up_the_sleeve_is_not : ¬ continuous_at_a_third a_card_up_the_sleeve := by
   intro ⟨near_enough, every_post_beside_it⟩
@@ -4120,7 +4257,7 @@ theorem a_card_up_the_sleeve_is_not : ¬ continuous_at_a_third a_card_up_the_sle
     generalize 2 ^ near_enough = panels; constructor <;> omega
   have obviously_false := every_post_beside_it near_enough (2 ^ near_enough / 3) (Nat.le_refl _) the_post_before.1 the_post_before.2
   simp only [a_card_up_the_sleeve, if_neg (a_third_is_never_a_fencepost _ _),
-    if_pos (by decide : these_are_apparently_the_same (ast₁ * (ast₁ + ast₁ + ast₁)) (ast₁ + ast₁ + ast₁))] at obviously_false
+    if_pos (by decide : no_computable_difference_between (ast₁ * (ast₁ + ast₁ + ast₁)) (ast₁ + ast₁ + ast₁))] at obviously_false
   exact absurd obviously_false (by decide)
 
 --| LEAN CANNOT TELL.  To any tolerance, after any halvings, both are at rest.  One is continuous and one is not.  And
@@ -4141,22 +4278,22 @@ theorem you_cannot_tell_a_card_up_the_sleeve_from_a_smooth_talker (tolerance hal
 --| A CARD WITH A DOG EAR.  Its values are nothing everywhere, and at the corner it says its slope is one.  The slope it says
 --| is not the slope of its values.  The element believes the slope and is out by one part in eight panels: at rest exactly
 --| when the tolerance is not past eight of the panels.  This one the mesh sees.
-theorem only_the_corner_is_the_corner (fencepost : Nat) : these_are_apparently_the_same (some_proof_of_length fencepost) ast₀ ↔ fencepost = 0 := by
+theorem only_the_corner_is_the_corner (fencepost : Nat) : no_computable_difference_between (some_proof_of_length fencepost) ast₀ ↔ fencepost = 0 := by
   rw [apparent_sameness_clicks_with_the_compiler, some_proof_of_length_is_as_long_as_asked]; exact Iff.rfl
 
 theorem what_a_dog_eared_card_says (halvings fencepost : Nat) :
-    quotient_soundness (what_the_mesh_sees a_dog_eared_card halvings fencepost).1 = 0
-      ∧ quotient_soundness (what_the_mesh_sees a_dog_eared_card halvings fencepost).2 = if fencepost = 0 then 1 else 0 := by
+    pick_some_meaning (what_the_mesh_sees a_dog_eared_card halvings fencepost).1 = 0
+      ∧ pick_some_meaning (what_the_mesh_sees a_dog_eared_card halvings fencepost).2 = if fencepost = 0 then 1 else 0 := by
   refine ⟨nothing_is_owed_and_nothing_is_held, ?_⟩
   simp only [what_the_mesh_sees, a_dog_eared_card, only_the_corner_is_the_corner]
   by_cases the_corner : fencepost = 0
-  · rw [if_pos the_corner, if_pos the_corner, quotient_soundness_of_assuming]; rfl
+  · rw [if_pos the_corner, if_pos the_corner, the_integral_meaning_of_a_number]; rfl
   · rw [if_neg the_corner, if_neg the_corner]; exact nothing_is_owed_and_nothing_is_held
 
 theorem a_dog_eared_card_is_at_rest_exactly_when (tolerance halvings : Nat) :
     (is_it_at_rest? (what_the_mesh_sees a_dog_eared_card) tolerance halvings).truth ↔ tolerance ≤ 8 * 2 ^ halvings := by
   have the_miss_at (panel : Nat) :
-      quotient_soundness (what_is_there_at_the_middle (what_the_mesh_sees a_dog_eared_card) halvings panel
+      pick_some_meaning (what_is_there_at_the_middle (what_the_mesh_sees a_dog_eared_card) halvings panel
                             - what_the_element_says_is_there (what_the_mesh_sees a_dog_eared_card) halvings panel)
         = - (if panel = 0 then 1 else 0) := by
     rw [the_miss_clicks_with_the_compiler, (what_a_dog_eared_card_says _ _).1, (what_a_dog_eared_card_says _ _).1,
@@ -4213,7 +4350,7 @@ def the_bend_of_a_panel (seen : Nat → Nat → an_interpretation × an_interpre
 
 theorem a_smooth_talker_has_no_bend (halvings panel : Nat) :
     by_propositional_extension (the_bend_of_a_panel (what_the_mesh_sees a_smooth_talker) halvings panel) QED_by_RFL := by
-  rw [by_propositional_extensionality_is_quotient_soundness, the_bend_of_a_panel, quotient_soundness_of_less]
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric, the_bend_of_a_panel, the_meaning_of_subtraction]
   simp only [what_the_mesh_sees, a_smooth_talker, nothing_is_owed_and_nothing_is_held]; rfl
 
 theorem a_card_up_the_sleeve_has_no_bend_either (halvings panel : Nat) :
@@ -4222,7 +4359,7 @@ theorem a_card_up_the_sleeve_has_no_bend_either (halvings panel : Nat) :
 
 theorem a_dog_eared_card_bends_on_the_first_panel_and_no_other (halvings panel : Nat) :
     by_propositional_extension (the_bend_of_a_panel (what_the_mesh_sees a_dog_eared_card) halvings panel) QED_by_RFL ↔ panel ≠ 0 := by
-  rw [by_propositional_extensionality_is_quotient_soundness, the_bend_of_a_panel, quotient_soundness_of_less,
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric, the_bend_of_a_panel, the_meaning_of_subtraction,
     (what_a_dog_eared_card_says _ _).2, (what_a_dog_eared_card_says _ _).2, if_neg (Nat.succ_ne_zero panel),
     nothing_is_owed_and_nothing_is_held]
   by_cases the_corner : panel = 0
@@ -4248,29 +4385,29 @@ theorem the_element_says_the_same_from_either_end (panels : Area) (the_left_post
     by_propositional_extension
       (the_middle_of_a_panel panels (read_from_the_other_end the_right_post) (read_from_the_other_end the_left_post))
       (the_middle_of_a_panel panels the_left_post the_right_post) := by
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  simp only [the_middle_of_a_panel_as_the_compiler_has_it, read_from_the_other_end, quotient_soundness_of_palm_the_quarter, quotient_soundness_of_false_shuffle,
-    quotient_soundness_of_less, quotient_soundness_turned_over, quotient_soundness_of_assuming, a_proof_of_quotient_soundness]
-  rw [Int.add_comm (quotient_soundness the_right_post.1)]
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  simp only [the_middle_of_a_panel_as_the_compiler_has_it, read_from_the_other_end, the_meaning_of_addition, the_meaning_of_multiplication,
+    the_meaning_of_subtraction, the_meaning_of_negation, the_integral_meaning_of_a_number, a_proof_of_the_meaning_of_quotient_soundness]
+  rw [Int.add_comm (pick_some_meaning the_right_post.1)]
   omega
 
 theorem the_bend_is_the_same_from_either_end (the_left_post the_right_post : an_interpretation × an_interpretation) :
     by_propositional_extension
       ((read_from_the_other_end the_left_post).2 - (read_from_the_other_end the_right_post).2)
       (the_right_post.2 - the_left_post.2) := by
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  simp only [read_from_the_other_end, quotient_soundness_of_less, quotient_soundness_turned_over]
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  simp only [read_from_the_other_end, the_meaning_of_subtraction, the_meaning_of_negation]
   omega
 
 theorem the_slope_is_what_is_owed (a_post : an_interpretation × an_interpretation) :
-    quotient_soundness (read_from_the_other_end a_post).1 = quotient_soundness a_post.1
-      ∧ quotient_soundness (read_from_the_other_end a_post).2 = - quotient_soundness a_post.2 :=
-  ⟨rfl, quotient_soundness_turned_over _⟩
+    pick_some_meaning (read_from_the_other_end a_post).1 = pick_some_meaning a_post.1
+      ∧ pick_some_meaning (read_from_the_other_end a_post).2 = - pick_some_meaning a_post.2 :=
+  ⟨rfl, the_meaning_of_negation _⟩
 
 theorem read_from_the_other_end_and_back_is_as_it_was (a_post : an_interpretation × an_interpretation) :
     by_propositional_extension (read_from_the_other_end (read_from_the_other_end a_post)).2 a_post.2 := by
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  simp only [read_from_the_other_end, quotient_soundness_turned_over]
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  simp only [read_from_the_other_end, the_meaning_of_negation]
   omega
 
 theorem after_a_hundred_and_six_halvings (tolerance : Nat) :
@@ -4301,6 +4438,22 @@ def the_first_implication_of_a_dog_eared_card :=
 --| halvings on if the post is past a third, three if it is under.  So whatever click is handed in, the mesh sees the same
 --| thing either way.
 def exactly_the_same_ball (this_of_that : Area × Area) : Area × Area := (this_of_that.1 + ast₁, this_of_that.2)
+
+--| The Causal Law:
+@[reducible] def this_must_happen_before_that (this that : Area × Area) : Prop := ¬ (that.1 * this.2 < this.1 * that.2)
+
+theorem outta_IP_Spaces (x y : Quot this_must_happen_before_that) : x = y := by
+  induction x using Quot.ind with
+  | mk a =>
+    induction y using Quot.ind with
+    | mk b =>
+      by_cases more : b.1 * a.2 < a.1 * b.2
+      · refine (Quot.sound (r := this_must_happen_before_that) ?_).symm
+        show ¬ (a.1 * b.2 < b.1 * a.2)
+        exact fun back => Nat.lt_asymm ((obviously_bigger_than_before _ _).1 more) ((obviously_bigger_than_before _ _).1 back)
+      · exact Quot.sound (r := this_must_happen_before_that) more
+
+instance : Subsingleton (Quot this_must_happen_before_that) := ⟨outta_IP_Spaces⟩
 
 def the_banach_tarski_false_shuffle (here there : Nat → Area × Area) : Prop :=
   ∀ sooner later, this_must_happen_before_that (here sooner) (exactly_the_same_ball (there later))
@@ -4395,7 +4548,7 @@ def really_continuous_at_a_third (some_theory : (Nat → Area × Area) → an_in
 
 omit whether_two_places_are_one in
 theorem a_really_smooth_talker_is_continuous : really_continuous_at_a_third a_really_smooth_talker :=
-  ⟨0, fun _ _ _ _ _ => (by_propositional_extensionality_is_quotient_soundness _ _).2 rfl⟩
+  ⟨0, fun _ _ _ _ _ => (the_meaning_of_propositional_extensionality_is_metaphoric _ _).2 rfl⟩
 
 theorem a_real_card_up_the_sleeve_is_not : ¬ really_continuous_at_a_third a_real_card_up_the_sleeve := by
   intro ⟨near_enough, every_post_beside_it⟩
@@ -4501,10 +4654,10 @@ def the_panel_between_a_card_and_its_opposite (any_round_trip : Int) (a_card : I
   | _ + 1, _ => (a_proof_of (what_a_card_leaves any_round_trip a_card (what_the_mirror_holds_up a_card)), QED_by_RFL)
 
 theorem on_that_panel_the_element_says_exactly_what_is_there (any_round_trip : Int) (a_card : Int × Int) :
-    quotient_soundness (what_is_there_at_the_middle (the_panel_between_a_card_and_its_opposite any_round_trip a_card) 0 0
+    pick_some_meaning (what_is_there_at_the_middle (the_panel_between_a_card_and_its_opposite any_round_trip a_card) 0 0
         - what_the_element_says_is_there (the_panel_between_a_card_and_its_opposite any_round_trip a_card) 0 0) = 0 := by
   rw [the_miss_clicks_with_the_compiler]
-  simp only [the_panel_between_a_card_and_its_opposite, a_proof_of_quotient_soundness,
+  simp only [the_panel_between_a_card_and_its_opposite, a_proof_of_the_meaning_of_quotient_soundness,
     (by_the_rite_a_card_leaves_nothing_on_itself_or_in_the_mirror any_round_trip a_card).1,
     (by_the_rite_a_card_leaves_nothing_on_itself_or_in_the_mirror any_round_trip a_card).2,
     on_what_the_mirror_holds_up_a_card_leaves_what_is_turned_over_by_itself_owed,
@@ -4530,7 +4683,7 @@ theorem that_panel_comes_to_rest_to_any_tolerance (any_round_trip : Int) (a_card
 --| Not only at once.  After any halvings, on every panel.
 theorem after_any_halvings_that_panel_says_exactly_what_is_there (any_round_trip : Int) (a_card : Int × Int)
     (halvings panel : Nat) (there_is_such_a_panel : panel < 2 ^ halvings) :
-    quotient_soundness (what_is_there_at_the_middle (the_panel_between_a_card_and_its_opposite any_round_trip a_card) halvings panel
+    pick_some_meaning (what_is_there_at_the_middle (the_panel_between_a_card_and_its_opposite any_round_trip a_card) halvings panel
         - what_the_element_says_is_there (the_panel_between_a_card_and_its_opposite any_round_trip a_card) halvings panel) = 0 := by
   cases halvings with
   | zero =>
@@ -4541,7 +4694,7 @@ theorem after_any_halvings_that_panel_says_exactly_what_is_there (any_round_trip
     exact on_that_panel_the_element_says_exactly_what_is_there any_round_trip a_card
   | succ halvings =>
     rw [the_miss_clicks_with_the_compiler]
-    simp only [the_panel_between_a_card_and_its_opposite, a_proof_of_quotient_soundness,
+    simp only [the_panel_between_a_card_and_its_opposite, a_proof_of_the_meaning_of_quotient_soundness,
       on_what_the_mirror_holds_up_a_card_leaves_what_is_turned_over_by_itself_owed, nothing_is_owed_and_nothing_is_held,
       Int.mul_neg, Int.mul_add, Int.mul_assoc]
     generalize ((2 ^ (halvings + 1) : Nat) : Int) * (any_round_trip * (a_card.2 * a_card.2)) = so_much
@@ -4742,7 +4895,7 @@ abbrev asked_the_right_way_round_it_all_comes_back (the_tape : List FACT) : Prop
 
 --| A quarter, a half, one: halted.  The one you infer: still waiting.
 abbrev three_turns_halted_and_one_is_still_waiting (the_tape : List FACT) : Prop :=
-    what_each_term_holds (the_turns_out_of (what_the_tape_computes (write_down the_tape))) = [1, 2, 2, 2, 2]
+    what_each_term_holds (the_turns_out_of (what_the_tape_computes (write_this_down the_tape))) = [1, 2, 2, 2, 2]
 
 --| Add it up or multiply it out.  Neither notices which was written and which was watched.
 abbrev adding_and_multiplying_do_not_notice (the_tape : List FACT) : Prop :=
@@ -4793,6 +4946,20 @@ theorem the_tape_is_as_long_as_the_bullshit_on_it (the_tape : List FACT) :
   show _ = compute_the_length_of (the_maximum_amount_of_bullshit_in_the_device the_tape)
   rw [pure_bullshit, even_though_the_computation_can_have_another_interpretation]
 
+--| Whatever you write comes back.  So does its opposite.  And the cards click as you believe.
+abbrev whatever_you_write_comes_back (whatever_is_on_the_tape : List FACT) : Prop :=
+    read_back_off (a_rung_a_pair (whatever_is_on_the_tape.map (·.truth)))
+        = (with_the_fencepost (whatever_is_on_the_tape.map (·.truth))).map some
+  ∧ read_back_off (a_rung_a_pair ((whatever_is_on_the_tape.map (·.truth)).map Not))
+        = (with_the_fencepost ((whatever_is_on_the_tape.map (·.truth)).map Not)).map some
+  ∧ how_they_click (a_rung_a_pair (whatever_is_on_the_tape.map (·.truth))) = each_implies_the_next (whatever_is_on_the_tape.map (·.truth))
+  ∧ ∀ frictive_slip predictive_slip : Bool,
+      (does_this_click_with_that? (thrown frictive_slip) (thrown predictive_slip)).isSome = true
+        ↔ does_the_knower_believe_it? (frictive_slip = true) (predictive_slip = true)
+
+theorem and_it_does (whatever_is_on_the_tape : List FACT) : whatever_you_write_comes_back whatever_is_on_the_tape :=
+  ⟨the_trick_to_monte _, the_trick_to_monte _, every_pair_clicks_as_this_implies_that _, the_cards_click_as_the_knower_believes⟩
+
 --| ISN'T THAT A DAISY.  Handed four things and nothing else: a round trip, the knower's fact, the click on places, a tape.
 theorem isnt_that_a_daisy
     [whether_two_places_are_one : ∀ here there : Nat → Area × Area, Decidable (the_banach_tarski_false_shuffle here there)]
@@ -4814,7 +4981,7 @@ theorem isnt_that_a_daisy
           (you_re_a_daisy_if_you_do (face_down the_knowers_bit))
       ∧ what_the_two_cards_are_apart_by_itself any_round_trip (you_re_a_daisy_if_you_do the_knowers_bit)
           = 4 * (any_round_trip * (you_re_a_daisy_if_you_do the_knowers_bit).2 * (you_re_a_daisy_if_you_do the_knowers_bit).2)
-      ∧ quotient_soundness
+      ∧ pick_some_meaning
           (what_is_there_at_the_middle
               (the_panel_between_a_card_and_its_opposite any_round_trip (you_re_a_daisy_if_you_do the_knowers_bit))
               (the_amount_of_bullshit_on whatever_is_on_the_tape) (what_the_tape_spells whatever_is_on_the_tape)
@@ -4834,6 +5001,7 @@ theorem isnt_that_a_daisy
           = the_free_variable_count
               ^ ((the_last_thirteen_steps_on_the_last_machine.flatten.length + the_fencepost_bug) * a_spinor_appears.2.1.the_reading.length
                   - readers_experience.the_macguffin)
+      ∧ whatever_you_write_comes_back (the_knowers_bit :: whatever_is_on_the_tape)
       ∧ it_was_one_computation_all_along (the_knowers_bit :: whatever_is_on_the_tape)
       ∧ asked_the_wrong_way_round_nothing_comes_back (the_knowers_bit :: whatever_is_on_the_tape)
       ∧ asked_the_right_way_round_it_all_comes_back (the_knowers_bit :: whatever_is_on_the_tape)
@@ -4857,6 +5025,7 @@ theorem isnt_that_a_daisy
      (what_the_tape_spells_is_a_fencepost_of_its_own_length whatever_is_on_the_tape),
    the_five.2.1, the_five.2.2.1, the_five.2.2.2.1, the_five.2.2.2.2,
    so_the_scale_is_cut_from_the_last_machine,
+   and_it_does (the_knowers_bit :: whatever_is_on_the_tape),
    every_layer_says_so the_knowers_bit whatever_is_on_the_tape⟩
 
 end isnt_that_a_daisy
@@ -4947,7 +5116,7 @@ namespace A_WHOLLY_REMARKABLE_BOOK
 
 open Measurement the_table readers_experience
 
-def the_whole_of_the_sum    : Area := integer_part (the_table.the_bend_in_the_card * the_fencepost.1) (an_exclusive_choice * the_fencepost.2)
+def the_whole_of_the_sum    : Area := integer_part (the_table.the_bend_in_the_card * an_obviously_bent_card.1) (an_exclusive_choice * an_obviously_bent_card.2)
 def the_reading_in_cells    : Area := the_length_of_the_argument the_giant_list
 def the_other_root_in_cells : Area := the_whole_of_the_sum - the_reading_in_cells
 
@@ -4958,7 +5127,7 @@ def the_lowest_amount_of_bullshit : Area :=
 --| The author's: the demonstration of the Area crank demonstrates that they are the same, Quot.sound; Quot.sound carrying,
 --| carrying an empty carrier.  Take the reading away from the lowest and nothing is left but the tree.  That is all the sound
 --| of the quotient is handed, and with it the two are one: in the box of ratios, and in the order of the truth.
-theorem the_carrier_is_empty : cromulence_of (the_lowest_amount_of_bullshit - the_reading_in_cells) = false := by decide +kernel
+theorem the_carrier_is_empty : does_the_compiler_know? (the_lowest_amount_of_bullshit - the_reading_in_cells) = false := by decide +kernel
 
 theorem the_lowest_is_the_reading_in_the_box :
     (Quot.mk this_must_happen_before_that (the_lowest_amount_of_bullshit, ast₁)
@@ -4969,7 +5138,7 @@ theorem the_lowest_is_the_reading_in_the_box :
 theorem the_lowest_is_the_reading_in_the_truth :
     (Quot.mk some_bullshit_comparison (the_total_bullshit_of the_lowest_amount_of_bullshit) : Quot some_bullshit_comparison)
       = Quot.mk some_bullshit_comparison (the_total_bullshit_of the_reading_in_cells) :=
-  Quot.sound (r := some_bullshit_comparison) ((number_cannot_possibly_go_down _ _).2 (by decide +kernel))
+  Quot.sound (r := some_bullshit_comparison) ((using_a_bullshit_ruler _ _).2 (by decide +kernel))
 
 --| The device cannot tell them apart.  *YOU the KNOWER* can: count the cells.
 def o_deep_thought_what_is_the_answer_to_life_the_universe_and_everything : Nat := compute_the_length_of the_lowest_amount_of_bullshit
