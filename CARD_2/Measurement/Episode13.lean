@@ -86,6 +86,9 @@ instance : Mul Card := ⟨false_shuffle⟩
 instance : Sub Card := ⟨the_double_lift⟩
 instance : LT Card := ⟨fun a b => does_the_compiler_know? (b - a) = true⟩
 instance : DecidableRel (α := Card) (· < ·) := fun a b => inferInstanceAs (Decidable (does_the_compiler_know? (b - a) = true))
+--| Basic arithmetic!
+--| (wait for applause)
+--| The trick gets better...
 
 def write_this_down : List FACT → Abstraction
   | []        => carefully_chosen_variable_names
@@ -132,7 +135,7 @@ theorem the_device_can_compute_the_length_of_a_tape_in_symbols (TTTTT : List FAC
   | cons _ _ the_rest_of_the_proof =>
             simp only [write_this_down, count_the_symbols_in, compute_the_length_of, the_rest_of_the_proof, List.length_cons]
 
-theorem even_though_the_computation_can_have_another_interpretation (TTTTT : List FACT) :
+theorem describes_a_natural_number (TTTTT : List FACT) :
             compute_the_length_of (the_length_of_the_argument TTTTT) = TTTTT.length := by
   simp only [the_length_of_the_argument, what_this_could_mean_about, the_proof_is_a_list_of_symbols_all_true,
                                                                             the_device_can_compute_the_length_of_a_tape_in_symbols]
@@ -153,7 +156,7 @@ theorem varying_execution_time_with_logic (the_proof : Abstraction) (TTTTT : Lis
 --| receipt elsewhere
 theorem the_number_of_interpretable_symbols_is_the_number_of_marks (TTTTT : List FACT) :
     compute_the_so_called_execution_time_of (what_this_could_mean_about TTTTT) = compute_the_length_of (count_the_symbols_in (what_this_could_mean_about TTTTT)) := by
-  rw [show count_the_symbols_in (what_this_could_mean_about TTTTT) = the_length_of_the_argument TTTTT from rfl, even_though_the_computation_can_have_another_interpretation]
+  rw [show count_the_symbols_in (what_this_could_mean_about TTTTT) = the_length_of_the_argument TTTTT from rfl, describes_a_natural_number]
   simp only [what_this_could_mean_about, varying_execution_time_with_logic, assuming_it_takes_no_time_to_write_something_down, Nat.zero_add]
 
 theorem the_trick_to_addition (a_number another_number : Length) : compute_the_length_of (a_number + another_number) =
@@ -205,7 +208,7 @@ theorem the_polynomial_deep_in_the_device :
     an_exact_polynomial_description, the_number_of_symbols_that_must_be_written_to_express_this, the_trace_of_truth_in_the_device,
     the_meaningless_symbols, bent_card.fencepost, bent_card.the_exact_Taylor_series_degree, bent_card.the_length_of_the_path_from_here_to_there,
     bent_card.the_measurement_degrees_of_freedom, bent_card.the_device_as_linear_operator_mapped_identity,
-    the_trick_to_multiplication, even_though_the_computation_can_have_another_interpretation, and_self]
+    the_trick_to_multiplication, describes_a_natural_number, and_self]
 
 def grow_the_metaphor: Length → PhysicalValue → PolynomialEvaluation
   | _, .tree _      => ast₁
@@ -287,12 +290,15 @@ theorem apparently_true_facts :
       = Quot.mk some_bullshit_comparison (the_total_bullshit_of the_apparent_difference_of_proposed_contravariance) :=
   Quot.sound (r := some_bullshit_comparison) ((using_a_bullshit_ruler _ _).2 (by decide))
 
-section you_the_reader_explains
+section you_the_reader_figures_out_the_key
 open «springer-verlag» published the_representation assembly_instructions
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35
-noncomputable def what_the_reader_figured_out : A_TRUTH_ABOUT FACT the_first_card rung30 rung31 :=
-  { you_the_reader := rung36.you_the_reader
+attribute [local instance high]
+               argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10
+               argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20
+               argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32
+               argument33 argument34 argument35
+noncomputable def what_the_reader_figured_out : A_TRUTH_ABOUT FACT the_first_card argument30 argument31 :=
+  { you_the_reader := argument36.you_the_reader
     TRUE := the_total_bullshit_of.{0,0} the_apparent_difference_of_proposed_covariance
     a_constant := the_total_bullshit_of.{0,0} the_apparent_difference_of_proposed_contravariance
     the_constant_is_at_least_true := (using_a_bullshit_ruler.{0,0} _ _).2 (by decide) }
@@ -305,123 +311,138 @@ noncomputable def presents_appeared : FACT :=
 --                                                                   ---
 --                                                                    |
 --                                                                    +----------- Check my math, but I believe we received presents:
-         (Box := FACT) (Pigeon := the_first_card) (fact := rung30) (about_the_world := rung31) (guano := what_the_reader_figured_out)
+         (Box := FACT) (Pigeon := the_first_card) (fact := argument30) (about_the_world := argument31) (guano := what_the_reader_figured_out)
 
 theorem it_clicked_with_the_reader : presents_appeared.truth := apparently_true_facts.{0,0}
-end you_the_reader_explains
+end you_the_reader_figures_out_the_key
 
-section the_deal
+section the_reader_supplies_the_two_trues_for_true_equals_true
 open «springer-verlag» published the_representation assembly_instructions
-attribute [local instance high] rung01
-deal_rung the_knower_of_the_experience := ITS_YOU_!! --| Yep, it's _YOU THE KNOWER_ and _YOU THE READER_ at the same time!
+attribute [local instance high] argument01
+monkey_patch _YOU_THE_READER_ := ITS_YOU_!!
     FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth
-      rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20
-      rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35
+               argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10
+               argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20
+               argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30
+               argument31 argument32 argument33 argument34 argument35
       what_the_reader_figured_out True True
-
-end the_deal
+end the_reader_supplies_the_two_trues_for_true_equals_true
 
 section the_trick_to_monte
 open «springer-verlag» published the_representation assembly_instructions
-attribute [local instance high] rung01
+attribute [local instance high] argument01 --| Give just a _DISTINGUISHABLE FACT_
 
-variable (frictive_slip predictive_slip : Prop)
---| That last line again, except there are two of them and you pick both.
-deal_rung the_knower_handed := ITS_YOU_!!
+--| Since the machine has no false defined anywhere, _YOU the KNOWER_ can provide our two _SUBJUNCTIVE_ cases for the indirect proof!
+variable (trues_are_false falses_are_true : Prop)
+monkey_patch _YOU_THE_KNOWERS_understanding := ITS_YOU_!!
     FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth
-      rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20
-      rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35
-      what_the_reader_figured_out frictive_slip predictive_slip
+      argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20
+      argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 argument35
+      what_the_reader_figured_out trues_are_false falses_are_true
 
-attribute [local instance high] rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35
-  what_the_reader_figured_out
+attribute [local instance high]
+                            argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10
+                 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20
+                 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30
+                 argument31 argument32 argument33 argument34 argument35 what_the_reader_figured_out
+--| See? the two true values are now gone!
 
---| Pick true twice.  This is that knower.
-theorem handed_the_truth_twice_it_is_the_knower_you_met : the_knower_handed True True = the_knower_of_the_experience := rfl
+--| And are completely in the control of the knower
+theorem handed_the_truth_twice_it_is_the_knower_you_met : _YOU_THE_KNOWERS_understanding True True = _YOU_THE_READER_ := rfl
+--| (wait for applause)
+
 
 --| The work the compiler may or may not have done.
-def the_work_the_compiler_may_have_done : Closure → Option Prop
-  | .same _ _                           => none
-  | .different _ _ _ what_it_did        => what_it_did
-  | .inferred _ _ _ _ what_it_did _     => what_it_did
+def the_compiler_can_figure_out : Closure → Option Prop
+  | .same _ _                                 => none
+  | .different _ _ _ T_eq_F        => T_eq_F
+  | .inferred _ _ _ _ F_eq_T _     => F_eq_T
 
 --| You hand in two.  Two come back.  Your two.
-theorem what_you_hand_in_is_what_comes_back :
-      the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).same_difference.your_conclusion = some frictive_slip
-    ∧ the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).α = some predictive_slip := ⟨rfl, rfl⟩
+theorem some_trues_just_might_equal_some_falses :
+      the_compiler_can_figure_out (_YOU_THE_KNOWERS_understanding trues_are_false falses_are_true).same_difference.your_conclusion =
+                        some trues_are_false
 
-def does_the_knower_believe_it? : Prop :=
-  Closure.implying_implication
-    (the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).same_difference.your_conclusion)
-    (the_work_the_compiler_may_have_done (the_knower_handed frictive_slip predictive_slip).α)
+    ∧ the_compiler_can_figure_out (_YOU_THE_KNOWERS_understanding trues_are_false falses_are_true).α = some falses_are_true := ⟨rfl, rfl⟩
+
+def the_knower_logically_infers_b_from_a : Prop := Closure.implying_implication
+              (the_compiler_can_figure_out (_YOU_THE_KNOWERS_understanding trues_are_false falses_are_true).same_difference.your_conclusion)
+              (the_compiler_can_figure_out (_YOU_THE_KNOWERS_understanding trues_are_false falses_are_true).α)
 
 --| To believe it is for this to imply that.
-theorem to_believe_it_is_for_this_to_imply_that :
-    does_the_knower_believe_it? frictive_slip predictive_slip ↔ (frictive_slip → predictive_slip) := Iff.rfl
+theorem yo_dawg_we_put_a_theorem_prover_in_your_theorem_prover :
+    the_knower_logically_infers_b_from_a trues_are_false falses_are_true ↔ (trues_are_false → falses_are_true) := Iff.rfl
 
---| Three click and one does not.  You have seen this table.  This is that table, except you are in it.
-theorem three_are_believed_and_one_is_not :
-    does_the_knower_believe_it? True True ∧ does_the_knower_believe_it? False True ∧ does_the_knower_believe_it? False False
-      ∧ ¬ does_the_knower_believe_it? True False := by
+theorem the_xzibit_construction_theorem :
+    the_knower_logically_infers_b_from_a True  True ∧
+    the_knower_logically_infers_b_from_a False True ∧
+    the_knower_logically_infers_b_from_a False False ∧
+  ¬ the_knower_logically_infers_b_from_a True False := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · exact (to_believe_it_is_for_this_to_imply_that True True).mpr (fun obviously => obviously)
-  · exact (to_believe_it_is_for_this_to_imply_that False True).mpr (fun _ => trivial)
-  · exact (to_believe_it_is_for_this_to_imply_that False False).mpr (fun obviously => obviously)
-  · exact fun believed => (to_believe_it_is_for_this_to_imply_that True False).mp believed trivial
+  · exact (yo_dawg_we_put_a_theorem_prover_in_your_theorem_prover True True).mpr (fun obviously => obviously)
+  · exact (yo_dawg_we_put_a_theorem_prover_in_your_theorem_prover False True).mpr (fun _ => trivial)
+  · exact (yo_dawg_we_put_a_theorem_prover_in_your_theorem_prover False False).mpr (fun obviously => obviously)
+  · exact fun believed => (yo_dawg_we_put_a_theorem_prover_in_your_theorem_prover True False).mp believed trivial
+--| Modus Ponens, eveyone!
+--| (wait for applause)
 
---| A rung a pair.  The odd one out gets the truth for a partner.
-noncomputable def a_rung_a_pair : List Prop → List (INFERRED FACT the_first_card rung30 rung31)
+
+--| A argument a pair.  The odd one out gets the truth for a partner.
+noncomputable def pimp_my_proof : List Prop → List (INFERRED FACT the_first_card argument30 argument31)
+  | []                                         => []
+  | [could_be_either]        => [_YOU_THE_KNOWERS_understanding could_be_either True]
+  | could_be_true :: could_be_false :: the_rest_of_the_proof =>
+                       _YOU_THE_KNOWERS_understanding could_be_true could_be_false :: pimp_my_proof the_rest_of_the_proof
+
+def pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here : List Prop → List Prop
   | []                       => []
-  | [the_odd_one_out]        => [the_knower_handed the_odd_one_out True]
-  | this :: that :: the_rest => the_knower_handed this that :: a_rung_a_pair the_rest
+  | [always_true_could_mean_anything]        => [always_true_could_mean_anything, True]
+  | this :: that :: who_s_counting? => this :: that :: pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here who_s_counting?
 
-def with_the_fencepost : List Prop → List Prop
-  | []                       => []
-  | [the_odd_one_out]        => [the_odd_one_out, True]
-  | this :: that :: the_rest => this :: that :: with_the_fencepost the_rest
-
-def read_back_off : List (INFERRED FACT the_first_card rung30 rung31) → List (Option Prop)
+def let_the_compiler_cook : List (INFERRED FACT the_first_card argument30 argument31) → List (Option Prop)
   | []                   => []
-  | a_rung :: the_rest   => the_work_the_compiler_may_have_done a_rung.same_difference.your_conclusion
-                              :: the_work_the_compiler_may_have_done a_rung.α :: read_back_off the_rest
+  | a_logical_argument :: the_rest   => the_compiler_can_figure_out a_logical_argument.same_difference.your_conclusion
+                                                       :: the_compiler_can_figure_out a_logical_argument.α :: let_the_compiler_cook the_rest
 
-def how_they_click : List (INFERRED FACT the_first_card rung30 rung31) → List Prop
+def the_knower_can_logically_infer : List (INFERRED FACT the_first_card argument30 argument31) → List Prop
   | []                   => []
-  | a_rung :: the_rest   => Closure.implying_implication (the_work_the_compiler_may_have_done a_rung.same_difference.your_conclusion)
-                                                         (the_work_the_compiler_may_have_done a_rung.α) :: how_they_click the_rest
+  | any_argument :: the_rest_of_the_proof   => Closure.implying_implication (the_compiler_can_figure_out any_argument.same_difference.your_conclusion)
+                                                         (the_compiler_can_figure_out any_argument.α) :: the_knower_can_logically_infer the_rest_of_the_proof
 
-def each_implies_the_next : List Prop → List Prop
+def by_the_xzibit_construction_theorem : List Prop → List Prop
   | []                       => []
-  | [the_odd_one_out]        => [the_odd_one_out → True]
-  | this :: that :: the_rest => (this → that) :: each_implies_the_next the_rest
+  | [TRUE_BY_RFL]        => [TRUE_BY_RFL → True]
+  | this :: that :: the_rest => (this → that) :: by_the_xzibit_construction_theorem the_rest
 
---| Write anything.  Anything at all.  That is what comes back.
-theorem the_trick_to_monte : ∀ whatever_is_on_the_tape : List Prop,
-    read_back_off (a_rung_a_pair whatever_is_on_the_tape) = (with_the_fencepost whatever_is_on_the_tape).map some
+theorem watch_the_bent_card : ∀ an_ordinary_proof : List Prop,
+    let_the_compiler_cook (pimp_my_proof an_ordinary_proof) =
+                    (pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here an_ordinary_proof).map some
   | []                       => rfl
   | [_]                      => rfl
-  | this :: that :: the_rest => congrArg (fun the_rest_of_it => some this :: some that :: the_rest_of_it) (the_trick_to_monte the_rest)
+  | this :: that :: the_rest_of_the_trick => congrArg (fun the_rest_of_it => some this :: some that :: the_rest_of_it) (watch_the_bent_card the_rest_of_the_trick)
 
---| Write the opposite.  The opposite comes back.
-theorem the_trick_to_monte_turned_over (whatever_is_on_the_tape : List Prop) :
-    read_back_off (a_rung_a_pair (whatever_is_on_the_tape.map Not)) = (with_the_fencepost (whatever_is_on_the_tape.map Not)).map some :=
-  the_trick_to_monte _
+theorem the_compiler_trivially_agrees_with_the_knower_on_orindary_proofs (an_ordinary_proof : List Prop) :
+    let_the_compiler_cook (pimp_my_proof (an_ordinary_proof.map Not)) =
+                    (pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here (an_ordinary_proof.map Not)).map some :=
+  watch_the_bent_card _
 
---| Facts are statements too.
-theorem the_trick_to_monte_on_facts (whatever_is_on_the_tape : List FACT) :
-    read_back_off (a_rung_a_pair (whatever_is_on_the_tape.map (·.truth)))
-      = (with_the_fencepost (whatever_is_on_the_tape.map (·.truth))).map some := the_trick_to_monte _
+theorem the_compiler_trivially_agrees_with_FACTs_implied_in_ordinary_proofs (an_ordinary_proof : List FACT) :
+    let_the_compiler_cook (pimp_my_proof (an_ordinary_proof.map (·.truth)))
+      = (pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here (an_ordinary_proof.map (·.truth))).map some :=
+  watch_the_bent_card _
 
---| An even tape needs no fencepost.
+/-
 theorem an_even_tape_needs_no_fencepost : ∀ pairs : List (Prop × Prop),
-    with_the_fencepost (pairs.flatMap fun a_pair => [a_pair.1, a_pair.2]) = pairs.flatMap fun a_pair => [a_pair.1, a_pair.2]
+    pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here (pairs.flatMap fun a_pair => [a_pair.1, a_pair.2]) =
+                      pairs.flatMap fun a_pair => [a_pair.1, a_pair.2]
   | []                   => rfl
   | a_pair :: the_rest   => congrArg (fun the_rest_of_it => a_pair.1 :: a_pair.2 :: the_rest_of_it) (an_even_tape_needs_no_fencepost the_rest)
+-/
 
 --| And every pair clicks as this implies that.
-theorem every_pair_clicks_as_this_implies_that : ∀ whatever_is_on_the_tape : List Prop,
-    how_they_click (a_rung_a_pair whatever_is_on_the_tape) = each_implies_the_next whatever_is_on_the_tape
+theorem every_pair_clicks_as_this_implies_that : ∀ an_ordinary_proof : List Prop,
+    the_knower_can_logically_infer (pimp_my_proof an_ordinary_proof) =
+                                                      by_the_xzibit_construction_theorem an_ordinary_proof
   | []                       => rfl
   | [_]                      => rfl
   | this :: that :: the_rest => congrArg (fun the_rest_of_it => (this → that) :: the_rest_of_it) (every_pair_clicks_as_this_implies_that the_rest)
@@ -486,7 +507,7 @@ def some_proof_of_length (russells_paradox : Nat) : Length := the_length_of_the_
 
 theorem some_proof_of_length_is_as_long_as_asked (russels_paradox : Nat) :
                                                 compute_the_length_of (some_proof_of_length russels_paradox) = russels_paradox := by
-  rw [some_proof_of_length, even_though_the_computation_can_have_another_interpretation, List.length_replicate]
+  rw [some_proof_of_length, describes_a_natural_number, List.length_replicate]
 
 instance : Meanings.looks_like_ℕ_to_lean Length where
   count      := compute_the_length_of
@@ -496,6 +517,8 @@ instance : Meanings.looks_like_ℕ_to_lean Length where
   multiplies := the_trick_to_multiplication
   subtracts  := the_trick_to_subtraction
   less       := obviously_bigger_than_before
+--| Ladies and gentlemen, the ℕatural numbers (tm)!
+--| (wait for applause)
 
 def a_proof_of (the_existence_of_this_integer : Int) : an_interpretation :=
   match the_existence_of_this_integer with
@@ -516,7 +539,8 @@ instance : Meanings.looks_like_ℤ_to_lean an_interpretation where
   negates      := the_meaning_of_negation
   subtracts    := the_meaning_of_subtraction
   multiplies   := the_meaning_of_multiplication
-
+--| And their friends, the Integers (tm)!
+--| (wait for applause)
 
 theorem the_first_implication_of (the_fact : PhysicalValue → FACT)
     (means_that_for_lean : Meanings.looks_like_ℕ_to_lean.by_this_isomorphic_map (fun some_inference => (the_fact some_inference).truth))
@@ -540,29 +564,6 @@ theorem the_meaning_of_some_arbitrary_implication_is_a_residual_of_some_kind (an
     the_polynomial_deep_in_the_device.2.2.2.1, the_residual_at]
   rfl
 
---| Distance.  Velocity.  Where you stood.  Where you stood, again.  Four terms.  You have seen them as the basis.
-def the_first_relative_position : Measurement.{0} := .origin zero another_zero Prop
-def the_second_relative_position : Measurement.{0} := .origin zero another_zero Prop
-def the_distance : Measurement.{0} := .distance_to zero another_zero another_zero Prop Type the_first_relative_position
-def the_velocity : Measurement.{0} :=
-  .speed zero another_zero another_zero another_zero Prop Type Prop the_distance the_second_relative_position
-def a_spinor_appears : Measurement.{0} × Measurement.{0} × Measurement.{0} × Measurement.{0} :=
-  (the_distance, the_velocity, the_first_relative_position, the_second_relative_position)
-
---| Put the four back together.  This is that basis.
-theorem the_four_put_back_together_are_the_basis : a_spinor_appears.2.1 = the_basis := rfl
-
-def an_apparent_product_of_arbitrary_numbers : Area := the_length_of_the_argument a_spinor_appears.2.1.the_reading * an_exclusive_choice
-
-theorem the_jacobian_free_difference_is_a_polynomial_in_the_proof (y h : an_interpretation) :
-    by_propositional_extension (some_arbitrary_implication_of (y + h) - some_arbitrary_implication_of y)
-             ((an_interpretation.assume an_apparent_product_of_arbitrary_numbers * y - an_interpretation.assume the_bend_in_the_card) * h + an_interpretation.assume an_exclusive_choice * (h * h)) := by
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
-  simp only [the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number,
-    the_meaning_of_some_arbitrary_implication_is_a_residual_of_some_kind,
-    an_apparent_product_of_arbitrary_numbers, the_trick_to_multiplication, even_though_the_computation_can_have_another_interpretation,
-    the_polynomial_deep_in_the_device.2.1, the_polynomial_deep_in_the_device.2.2.2.1]
-  exact the_jacobian_free_difference_is_exact (pick_some_meaning y) (pick_some_meaning h)
 
 --| Assume we are talking about this very program.
 def QED_by_RFL   : an_interpretation := an_interpretation.assume ast₀
@@ -774,6 +775,29 @@ theorem the_root_is_where_the_rite_lands (the_knowers_bit : FACT) :
 
 end the_rite
 
+--| Distance.  Velocity.  Where you stood.  Where you stood, again.  Four terms.  You have seen them as the basis.
+def the_first_relative_position : Measurement.{0} := .origin zero another_zero Prop
+def the_second_relative_position : Measurement.{0} := .origin zero another_zero Prop
+def the_distance : Measurement.{0} := .distance_to zero another_zero another_zero Prop Type the_first_relative_position
+def the_velocity : Measurement.{0} :=
+  .speed zero another_zero another_zero another_zero Prop Type Prop the_distance the_second_relative_position
+def a_spinor_appears : Measurement.{0} × Measurement.{0} × Measurement.{0} × Measurement.{0} :=
+  (the_distance, the_velocity, the_first_relative_position, the_second_relative_position)
+
+--| Put the four back together.  This is that basis.
+theorem the_four_put_back_together_are_the_basis : a_spinor_appears.2.1 = the_basis := rfl
+
+def an_apparent_product_of_arbitrary_numbers : Area := the_length_of_the_argument a_spinor_appears.2.1.the_reading * an_exclusive_choice
+
+theorem the_jacobian_free_difference_is_a_polynomial_in_the_proof (y h : an_interpretation) :
+    by_propositional_extension (some_arbitrary_implication_of (y + h) - some_arbitrary_implication_of y)
+             ((an_interpretation.assume an_apparent_product_of_arbitrary_numbers * y - an_interpretation.assume the_bend_in_the_card) * h + an_interpretation.assume an_exclusive_choice * (h * h)) := by
+  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  simp only [the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number,
+    the_meaning_of_some_arbitrary_implication_is_a_residual_of_some_kind,
+    an_apparent_product_of_arbitrary_numbers, the_trick_to_multiplication, describes_a_natural_number,
+    the_polynomial_deep_in_the_device.2.1, the_polynomial_deep_in_the_device.2.2.2.1]
+  exact the_jacobian_free_difference_is_exact (pick_some_meaning y) (pick_some_meaning h)
 
 def the_inverse_slope_intercept_formulation (y : an_interpretation) : an_interpretation :=
                  an_interpretation.assume an_apparent_product_of_arbitrary_numbers * y - an_interpretation.assume the_bend_in_the_card
@@ -1018,8 +1042,8 @@ instance the_mark_of_the_number : DISTINGUISHABLE TheReadersSeat the_card_of_the
     different? := fun _ => there_is_a_root_for List.length = true ∧ there_is_a_root_for (fun _ => [FACT.Truth].length) = false
     not_the_same := fun _ => inferInstance }
 
---| The crossing: Episode 9's first step, on the new card.  It is a first rung, of the type the old first rung has.  The card
---| between dealt the old rung by rfl, and so did the pair.  This one does not: rfl is refused.  That is the other machine.
+--| The crossing: Episode 9's first step, on the new card.  It is a first argument, of the type the old first argument has.  The card
+--| between dealt the old argument by rfl, and so did the pair.  This one does not: rfl is refused.  That is the other machine.
 noncomputable def the_crossing_of_the_number :=
   STEP1_NAME_THE_LEDGER_AND_MARK_IT_WITH_THE_SYMBOL_OF_THE_NOWTRINO TheReadersSeat the_card_of_the_number the_first_card
     a_number_is_distinguished
@@ -1178,12 +1202,12 @@ end gausss_equation
 --| as you do, you should see the proof come together.
 section the_processes_constructed
 open «springer-verlag» published the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35 what_the_reader_figured_out
 
 --| HELD.  The equivalence process of the knower of the experience holds a process, which holds a process, thirty-six deep.
 --| Take them out one at a time, from the top.
-noncomputable def the_equivalence_process_held := the_knower_of_the_experience.same_difference
+noncomputable def the_equivalence_process_held := _YOU_THE_READER_.same_difference
 noncomputable def the_atreyu_process_held := the_equivalence_process_held.you_the_knower
 noncomputable def the_compiler_output_held := the_atreyu_process_held.in_a_giant_book
 noncomputable def the_lean_process_held := the_compiler_output_held.too_good_to_be_true
@@ -1619,7 +1643,7 @@ section the_opposite_of_the_knowers_bit
 --| THE OPPOSITE OF THE KNOWER'S BIT.  The author's, 24 November 2026: the device computes the opposite of the knower's bit,
 --| though there is not a single false in the machine; it hands them back their bit as not what they chose, whatever they
 --| choose, though there is only TRUE in the machine; and the knower's clock is the only clock in the device, the same clock
---| as the computer's (declared).  What is checked.  The device's own facts all click true: every rung, every inference,
+--| as the computer's (declared).  What is checked.  The device's own facts all click true: every argument, every inference,
 --| every proposal.  Handed the knower's fact, the device returns its opposite, built from the knower's own statement by
 --| Lean's not, and its click is the other way, whichever way the knower's clicked: the device mints no false fact; the
 --| false is the knower's, turned over.  And on rows of the knower's bits the opposite of the diagonal is none of the rows:
@@ -2293,9 +2317,9 @@ theorem the_hand_and_its_metaphor_compute_as_long (the_tape : List FACT) :
   constructor
   · rw [the_computation_is_as_long_as_what_was_written_and_one]
     show compute_the_length_of (the_length_of_the_argument the_tape) + 1 = _
-    rw [even_though_the_computation_can_have_another_interpretation]
+    rw [describes_a_natural_number]
   · rw [the_computation_is_as_long_as_what_was_written_and_one, it_was_pure_bullshit,
-        even_though_the_computation_can_have_another_interpretation]
+        describes_a_natural_number]
 --| The nowtrino's own path, forks and all.
 theorem the_nowtrinos_path_is_a_computation :
     (the_path_is_a_computation.{0} the_nowtrino_path).elaborate = the_nowtrino_path.stokes :=
@@ -2482,14 +2506,14 @@ theorem four_terms_a_cell_and_five : ∀ an_area : Area,
 theorem the_hands_sophism_is_four_a_fact_and_five (the_tape : List FACT) :
     (the_turns_out_of_all_of (what_the_tape_computes (what_this_could_mean_about the_tape))).taylor_expansion.length
       = 4 * the_tape.length + 5 := by
-  rw [the_hand_computes_as_long_as_its_count, four_terms_a_cell_and_five, even_though_the_computation_can_have_another_interpretation]
+  rw [the_hand_computes_as_long_as_its_count, four_terms_a_cell_and_five, describes_a_natural_number]
 
 end a_sophism_of_four_turns
 
 section the_metaphor_put_into_the_machine
 open «springer-verlag» published the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35 what_the_reader_figured_out
 
 --| The machine has a slot that says Abstraction → Abstraction.  Literally.  The ladder left it empty.
 theorem the_machines_own_mapping_does_nothing : ∀ an_abstraction : Abstraction,
@@ -3174,7 +3198,7 @@ theorem the_decoding_of_the_map_is_the_length_of_the_tape : the_decoding_of_the_
   funext truth_itself
   show how_tall (as_a_natural (consider_a_metaphor_about (what_this_could_mean_about truth_itself))) = _
   rw [the_hand_and_its_metaphor_decode_alike, the_natural_decodes_the_count]
-  exact even_though_the_computation_can_have_another_interpretation truth_itself
+  exact describes_a_natural_number truth_itself
 
 --| Episode 8's bent card, on the machine's reader decoded.  The same polynomial.
 theorem the_polynomial_built_this_way :
@@ -3219,13 +3243,13 @@ def the_reader_inferred_by (a_mapping : Abstraction → Abstraction) : List FACT
 
 --| The ladder left the slot empty.  The reader is the length of the tape.
 theorem by_the_mapping_the_ladder_wrote_it_is_the_length : the_reader_inferred_by (fun an_abstraction => an_abstraction) = List.length :=
-  funext even_though_the_computation_can_have_another_interpretation
+  funext describes_a_natural_number
 
 --| Put the metaphor in.  The reader is the length of the tape.  It was pure bullshit.
 theorem by_the_metaphor_it_is_the_length : the_reader_inferred_by consider_a_metaphor_about = List.length := by
   funext truth_itself
   show compute_the_length_of (the_maximum_amount_of_bullshit_in_the_device truth_itself) = _
-  rw [pure_bullshit]; exact even_though_the_computation_can_have_another_interpretation truth_itself
+  rw [pure_bullshit]; exact describes_a_natural_number truth_itself
 
 --| Put in the one Episode 7 wrote.  The reader is one more.  There is your fencepost.
 theorem by_the_mapping_episode_seven_wrote_it_is_one_more : ∀ (a_fact : FACT) (the_rest : List FACT),
@@ -4042,11 +4066,11 @@ def throw_three_cards (a_mapping : Abstraction → Abstraction) (this : Abstract
 def thrown (a_bit : Bool) : Abstraction := a_card_that_says a_bit a_bit
 
 --| The cards click exactly when the knower believes it.  Same three.  Same one.
-theorem the_cards_click_as_the_knower_believes : ∀ frictive_slip predictive_slip : Bool,
-    (does_this_click_with_that? (thrown frictive_slip) (thrown predictive_slip)).isSome = true
-      ↔ does_the_knower_believe_it? (frictive_slip = true) (predictive_slip = true) := by
+theorem proving_theorems_about_proving_theorems : ∀ trues falses : Bool,
+    (does_this_click_with_that? (thrown trues) (thrown falses)).isSome = true
+      ↔ the_knower_logically_infers_b_from_a (trues = true) (falses = true) := by
   intro frictive_slip predictive_slip
-  rw [to_believe_it_is_for_this_to_imply_that]
+  rw [yo_dawg_we_put_a_theorem_prover_in_your_theorem_prover]
   cases frictive_slip <;> cases predictive_slip <;> decide
 
 --| Two cards and three ways to throw them.  Five.
@@ -4998,7 +5022,7 @@ def the_amount_of_bullshit_on (the_tape : List FACT) : Nat :=
 theorem the_tape_is_as_long_as_the_bullshit_on_it (the_tape : List FACT) :
     the_tape.length = the_amount_of_bullshit_on the_tape := by
   show _ = compute_the_length_of (the_maximum_amount_of_bullshit_in_the_device the_tape)
-  rw [pure_bullshit, even_though_the_computation_can_have_another_interpretation]
+  rw [pure_bullshit, describes_a_natural_number]
 
 --| Written down, it is all the truth.  Whatever you wrote.
 theorem written_down_it_is_all_the_truth : ∀ whatever_is_on_the_tape : List FACT,
@@ -5025,25 +5049,26 @@ abbrev the_reader_never_sees_a_false_and_the_knower_can (whatever_is_on_the_tape
     (what_this_could_mean_about whatever_is_on_the_tape).equivalation
         = List.replicate whatever_is_on_the_tape.length zero ++ List.replicate (whatever_is_on_the_tape.length + 1) zero
   ∧ zero.truth
-  ∧ the_work_the_compiler_may_have_done (the_knower_handed True False).α = some False
-  ∧ ¬ does_the_knower_believe_it? True False
+  ∧ the_compiler_can_figure_out (_YOU_THE_KNOWERS_understanding True False).α = some False
+  ∧ ¬ the_knower_logically_infers_b_from_a True False
 
 theorem and_there_it_is (whatever_is_on_the_tape : List FACT) : the_reader_never_sees_a_false_and_the_knower_can whatever_is_on_the_tape :=
-  ⟨the_reader_never_sees_a_false _, rfl, (what_you_hand_in_is_what_comes_back True False).2, three_are_believed_and_one_is_not.2.2.2⟩
+  ⟨the_reader_never_sees_a_false _, rfl, (some_trues_just_might_equal_some_falses True False).2, the_xzibit_construction_theorem.2.2.2⟩
 
 --| Whatever you write comes back.  So does its opposite.  And the cards click as you believe.
 abbrev whatever_you_write_comes_back (whatever_is_on_the_tape : List FACT) : Prop :=
-    read_back_off (a_rung_a_pair (whatever_is_on_the_tape.map (·.truth)))
-        = (with_the_fencepost (whatever_is_on_the_tape.map (·.truth))).map some
-  ∧ read_back_off (a_rung_a_pair ((whatever_is_on_the_tape.map (·.truth)).map Not))
-        = (with_the_fencepost ((whatever_is_on_the_tape.map (·.truth)).map Not)).map some
-  ∧ how_they_click (a_rung_a_pair (whatever_is_on_the_tape.map (·.truth))) = each_implies_the_next (whatever_is_on_the_tape.map (·.truth))
-  ∧ ∀ frictive_slip predictive_slip : Bool,
-      (does_this_click_with_that? (thrown frictive_slip) (thrown predictive_slip)).isSome = true
-        ↔ does_the_knower_believe_it? (frictive_slip = true) (predictive_slip = true)
+    let_the_compiler_cook (pimp_my_proof (whatever_is_on_the_tape.map (·.truth)))
+        = (pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here (whatever_is_on_the_tape.map (·.truth))).map some
+  ∧ let_the_compiler_cook (pimp_my_proof ((whatever_is_on_the_tape.map (·.truth)).map Not))
+        = (pad_the_list_mod_2_which_is_perfectly_legit_nothing_to_see_here ((whatever_is_on_the_tape.map (·.truth)).map Not)).map some
+  ∧ the_knower_can_logically_infer (pimp_my_proof (whatever_is_on_the_tape.map (·.truth))) =
+                                    by_the_xzibit_construction_theorem (whatever_is_on_the_tape.map (·.truth))
+  ∧ ∀ trues falses : Bool,
+      (does_this_click_with_that? (thrown trues) (thrown falses)).isSome = true
+        ↔ the_knower_logically_infers_b_from_a (trues = true) (falses = true)
 
 theorem and_it_does (whatever_is_on_the_tape : List FACT) : whatever_you_write_comes_back whatever_is_on_the_tape :=
-  ⟨the_trick_to_monte _, the_trick_to_monte _, every_pair_clicks_as_this_implies_that _, the_cards_click_as_the_knower_believes⟩
+  ⟨watch_the_bent_card _, watch_the_bent_card _, every_pair_clicks_as_this_implies_that _, proving_theorems_about_proving_theorems⟩
 
 --| ISN'T THAT A DAISY.  Handed four things and nothing else: a round trip, the knower's fact, the click on places, a tape.
 theorem isnt_that_a_daisy
@@ -5189,7 +5214,7 @@ end your_clock_not_mine
 --| kept apart: the RESIDUAL error is what the quadratic is not satisfied by, under one place at the reading and printed as
 --| the digits past 360; the READING error is the bracket's width, under one place, with both walls truncating to the same
 --| integer. What is not established is written where it fails to be: the table is written down and not yet forced; the
---| census is computed from the seats PRESENT forces, and agrees with the hand count on every rung; Cook's step is exclusive-or within a cell. The polynomial is primitive and irreducible, and that is
+--| census is computed from the seats PRESENT forces, and agrees with the hand count on every argument; Cook's step is exclusive-or within a cell. The polynomial is primitive and irreducible, and that is
 --| the whole of "fundamental" claimed.
 
 --|                                                        t²(c−t)x²  −  2ctr²x  +  cr⁴  =  0

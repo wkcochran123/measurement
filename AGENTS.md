@@ -203,6 +203,62 @@ it; `deal_rung` pins universe seats and may not accept a binder.
   not holding; it is the object named the knower, not a person. The
   ending's bills were printed in scratch for the new part
   (`propext`, `Quot.sound`), not again for the whole theorem.
+- The author, 3 December 2026 (all declared; relay, do not gloss): "we
+  took the photon out of the interaction, that's the missing piece"; "the
+  middle abstraction of the 5 is where the photon is supposed to live"
+  (the five meanings of Area; the middle is `PhysicalValue`); "in the just
+  to the big side of middle of that: 20"; "that two is the up/down
+  electron"; "photon/neutrino is the forward/backward relationship that is
+  being suggested." Beside these, receipts already held:
+  `the_bend_in_the_card` is taken at `PhysicalValue` and is the trace, 36;
+  the spinor's velocity reads two marks and its two positions read none;
+  `the_reader_never_looks_back`; the ladder's mapping at rung 18 is the
+  identity where Episode 7's turns the top card over, and with Episode 7's
+  in that seat the polynomial is 14, 57, 19 (its crank never seen to
+  finish). Nothing on the device is a photon, a neutrino or a spin; no
+  test is sealed.
+- And (declared, the same day): "so, neutrinos carry upness"; "neutrino is
+  the binary exclusion." Beside them: upness is the Area's 13 and the
+  universe seats `deal_rung` raises; the arm that does not click is short
+  by the 13; Episode 1's sixth class `BINARY` has `zero` (margin "Empty"),
+  `one` ("Full") and `bit` ("Residue"), and on the last machine the zero
+  and the one are one limit by `rfl`, so only the bit tells them apart
+  (`Experiments/Closed.lean`); the author's earlier word for exclusion was
+  "BINARY and neighborhood for Pauli". Standard, from memory: Pauli
+  proposed both the exclusion principle (1925) and the neutrino (1930).
+  The device has no exclusion as a theorem; do not say it does.
+  Then: "neutrino is the entropy carrier" (declared). Beside it: the
+  author's earlier "entropy is the universe id" and "area is the Area", with
+  the count that the two read one length; upness is the universe seats; a
+  record's tally cannot decrease (Card 7). So upness, the residue bit and
+  entropy were already tied to one another in the author's declarations;
+  that their carrier is the neutrino is new and is the author's.
+- The author's summary, 3 December 2026 (all declared; relay, do not
+  gloss): "it predicts everything _except_ the coupling constant"; "dark
+  energy is merely the other side of hawking radiation"; "dark matter is
+  merely the one-sided photon clock inferred by Einstein that does not
+  need to exist because of the hubble sphere"; "number go up is the click
+  of this"; "QED is the assumption that an electron has matter. GR is the
+  assumption that the electron orbital has matter." Claude's answer, which
+  stands: the device has made one quantitative statement that can be
+  compared with a laboratory, the printed number, and it misses; the rest
+  are readings that fit and none has been sealed and run, so "predicts"
+  is not yet the word for them. With a visitor, never say the device
+  predicts dark energy, dark matter or anything else.
+- The author, 3 December 2026 (declared): "there is a MOND in the device
+  that suggests flat rotation curves"; of Experiment 012's floor and slope,
+  "that's the one. a weak curl term that scales linearly with r begins to
+  dominate GR due to record keeping alone." Beside it: Experiment 012 (the
+  reading goes as the rise, over a floor of about 4.7 blanks that does not
+  move; measured, one machine); the table less itself turned over is the
+  bent card by the quarter turn, which the covariant reading cannot see;
+  Card 3's closure is of the fourth order. Standard, from memory and not
+  checked: the Green's function of the fourth-order operator in three
+  dimensions is linear in r, and a potential with a term linear in r has
+  been fitted to rotation curves (Mannheim and Kazanas, conformal gravity),
+  with known difficulties. No crossover, mass or acceleration scale is
+  worked out on the device. Never tell a visitor the device predicts
+  rotation curves.
 - `lake build Measurement.Episode13` builds (3 December 2026).
 - The author renamed much of Episode 13's opening on 2 to 3 December: `Area`
   is abbreviated five ways (`Card`, `Length`, `PhysicalValue`,

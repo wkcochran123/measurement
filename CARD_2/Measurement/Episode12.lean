@@ -53,7 +53,7 @@ private def jarAt (n : Nat) : TermElabM (TSyntax `term) := do
     s ← `(Measurement.Jar.bang Measurement.zero $s)
   pure s
 
---| ONE RUNG, RAW.  Blank and sample both kept, unsubtracted and unclipped.  `Nat`
+--| ONE argument, RAW.  Blank and sample both kept, unsubtracted and unclipped.  `Nat`
 --| subtraction truncates at zero, so doing the arithmetic here silently erases every
 --| decrease -- and a decrease is precisely what this experiment exists to detect.  The old
 --| `if h > b then h - b else 0` reported three leading zeros and threw away how far below
@@ -105,8 +105,8 @@ def theStepsUp   : List Int := signedSteps theSizesUp
 def theStepsDown : List Int := signedSteps theSizesDown
 
 --| THE EXPERIMENT -- and it is NOT the totals.  Two different profiles can share a total:
---| [100,200,300] and [110,180,310] both sum to six hundred and disagree at every rung.
---| This is the rung-by-rung disagreement between the two walks, and it is the apparatus.
+--| [100,200,300] and [110,180,310] both sum to six hundred and disagree at every argument.
+--| This is the argument-by-rung disagreement between the two walks, and it is the apparatus.
 def thePassGap : List Int :=
   (theSizesUp.zip theSizesDown).map (fun p => p.1 - p.2)
 
@@ -135,7 +135,7 @@ def gateauxAt : Nat → Variation
   | 0     => theNewtonRung
   | n + 1 => .the_gateaux the_fact_is_true True True (gateauxAt n)
 
---| THE EXPERIMENT.  One second derivative per rung, and the two arguments of the
+--| THE EXPERIMENT.  One second derivative per argument, and the two arguments of the
 --| bilinear map are made DIFFERENT on purpose: `before` continues the frechet
 --| chain, `after` is the gateaux chain of the same depth.  `Variation.newton` takes
 --| `before` and drops `after`; `Variation.krylov` takes both.  The gap between the
@@ -205,7 +205,7 @@ def theBranchK : List Int := corrected theRawBranchK theBlankBranchK
 def theNameGap : List Int :=
   (theSpineK.zip theSpineN).map (fun p => p.1 - p.2)
 
---| THE SECOND SLOT OF B, WHICH IS THE CONVECTIVE TERM.  Rung by rung, what keeping `after` costs over dropping it.  The
+--| THE SECOND SLOT OF B, WHICH IS THE CONVECTIVE TERM.  argument by argument, what keeping `after` costs over dropping it.  The
 --| second argument of B(u,u) is u·∇u -- the nonlinearity, the slot a Jacobian-vector product never supplies and a matrix-free
 --| Krylov step does.  So this column is the cost of the nonlinearity, measured without the meter knowing what it is a
 --| nonlinearity OF.  It cannot know: the electron only ever sees the variational form, one derivative and one second
@@ -217,7 +217,7 @@ def theConvectiveGap : List Int :=
 --| THE READING.  Not the totals -- a deeper ladder contains a shallower one, so a
 --| rising total is forced by construction and demonstrates nothing.  The INCREMENT
 --| is not forced.  If the operator is quadratic the second derivative is constant,
---| so the branch increment should SETTLE rather than climb, and no rung should show
+--| so the branch increment should SETTLE rather than climb, and no argument should show
 --| a third order of cost arriving.
 def theBranchSteps : List Int := signedSteps theBranchK
 def theGapSteps    : List Int := signedSteps theConvectiveGap
@@ -230,9 +230,9 @@ def theGapSteps    : List Int := signedSteps theConvectiveGap
 --| window, and that some row accepts.
 --|
 --| Every one of those objects is already in this device, and none of them was built for
---| this.  The tableau is Episode 11: thirty-six rungs, each `TYPESET Box Pigeon n Lifted`
+--| this.  The tableau is Episode 11: thirty-six arguments, each `TYPESET Box Pigeon n Lifted`
 --| requiring `[below: TYPESET Box Pigeon (n-1) _]`, carrying a `the_page : ThePreprint`.
---| Row n from row n-1, with a tape.  The window is the rung's own head match.  And the
+--| Row n from row n-1, with a tape.  The window is the argument's own head match.  And the
 --| conjunctive normal form is Episode 3's arithmetic, which has been sitting there since
 --| the first act wearing the names of areas and lengths:
 --|
@@ -294,13 +294,13 @@ and the four conjuncts want exactly those shapes, in that order of weight.
 def phi_cell : Product := .mul cookFACT aClause aClause (.one True aClause)
 
 --| THE FIRST ROW IS THE INPUT.  One clause, because the input is given and there is
---| nothing to choose.  `TYPESET_origin` is this conjunct: rung one, `Number` unlifted,
+--| nothing to choose.  `TYPESET_origin` is this conjunct: argument one, `Number` unlifted,
 --| the register just the carrier's own value.  Steel starts as a local receipt.
 def phi_start : Product := .one True aClause
 
 --| EVERY ROW FOLLOWS FROM THE ONE ABOVE.  This is the whole content of the reduction and
 --| it is already an instance signature: `TYPESET_page_n` cannot be built without
---| `[below: TYPESET Box Pigeon (n-1) _]` in hand.  The window is the rung's head match --
+--| `[below: TYPESET Box Pigeon (n-1) _]` in hand.  The window is the argument's head match --
 --| three tape constructors, three arms, one pair of facts out:
 --|
 --|     | .introduction f _        => (f, Pigeon.symbol)
@@ -312,7 +312,7 @@ def phi_start : Product := .one True aClause
 def phi_move : Product := .mul cookFACT aClause aClause (.one True aClause)
 
 --| SOME ROW ACCEPTS.  Empty, and that is not a shortcut.  Acceptance in this device is not
---| a clause you add; it is whether the last rung can be built at all.  `pressCheck` reads
+--| a clause you add; it is whether the last argument can be built at all.  `pressCheck` reads
 --| the head and returns `¬(c.truth ↔ s.truth)` -- exclusive or, the one gate that is not
 --| monotone -- and the verdict is a reading, not a constraint.  So the conjunct is
 --| `.origin`: nothing is asserted, and the acceptance condition lives in whether an
@@ -357,8 +357,8 @@ and the device's version of the right-hand side is `∃ inst, TYPESET (CarrierPr
 -- will not invent values for those.
 --
 -- It closes when one card is supplied by hand.  `REVIEWED` is a single field, so one
--- parametric instance covers all thirty-six rungs, and the ascent -- which was never the
--- obstruction -- then resolves to rung thirty-six in a third of a second.  That is done at
+-- parametric instance covers all thirty-six arguments, and the ascent -- which was never the
+-- obstruction -- then resolves to argument thirty-six in a third of a second.  That is done at
 -- the end of this file, deliberately at the end, so that everything above it was built
 -- without a base to stand on.
 -/
@@ -498,7 +498,7 @@ satisfying assignment must not be allowed to describe a history that never ran. 
 is a total function producing an actual trace whose readings agree with the assignment,
 then no assignment can fabricate: whatever σ says, there is a trace that says it.
 
-The trace is `ThePreprint` -- the page Episode 11's rungs carry.  Introduction, then
+The trace is `ThePreprint` -- the page Episode 11's arguments carry.  Introduction, then
 methodology, then methodology, one cell per step.  It is the only object in the long way
 that is a bounded execution and can be written down without asking instance search to
 rediscover it, which is why the reduction takes it and not the `TYPESET` chain.
@@ -520,7 +520,7 @@ theorem bit_bitFACT : ∀ b : Bool, (bitFACT b).bit = b := by
 
 --| THE TRACE, READ.  Each cell surrenders the facts at its head, in order.  `introduction`
 --| is the base step and gives one; the recursive cells give two, which is the before and
---| the after -- the same pair Episode 11's rungs pull out of the tape as `heads`.
+--| the after -- the same pair Episode 11's arguments pull out of the tape as `heads`.
 def ThePreprint.bits : ThePreprint.{0} → List Bool
   | .introduction f _         => [f.bit]
   | .methodology c s _ _ rest => c.bit :: s.bit :: rest.bits
@@ -625,7 +625,7 @@ theorem decode_product :
 ### THE STEP CONSTRAINT, AND WHAT IT COSTS
 
 `phi_move` has been a `Product` shaped like a transition and constraining nothing.  The
-transition the device actually computes is in Episode 11's rung: pull the heads off the
+transition the device actually computes is in Episode 11's argument: pull the heads off the
 tape, and `pressCheck` reads
 
     truth := ¬(c.truth ↔ s.truth)
@@ -757,8 +757,8 @@ And the two ladders run in opposite directions:
     Ep11   [below: TYPESET … 1 Number] : TYPESET … 2 (ULift Number)    builds UP
     Ep10   [above: REVIEWED … 7]       : REVIEWED … 6                  checks DOWN
 
-TYPESET is encode: you cannot hold rung n without rung n-1, so building the chain is
-running the machine forward.  REVIEWED is decode: you cannot hold rung n without rung n+1,
+TYPESET is encode: you cannot hold argument n without argument n-1, so building the chain is
+running the machine forward.  REVIEWED is decode: you cannot hold argument n without argument n+1,
 so the reviewer descends from the claim toward its evidence.  A correspondence theorem is
 what happens where they meet.
 
@@ -824,12 +824,12 @@ def satWitness (b : Basis) (g : Schedule) (nvars : Nat) : Option (List Bool) :=
 def satSearch (b : Basis) (g : Schedule) (nvars : Nat) : Bool :=
   (allAssignments nvars).any (fun bs => (b.holds (assignFrom bs) g 0).1)
 
---| THE REPRESENTATION, RUNG BY RUNG.  Episode 9 writes its ladder once and lets each step take only the rungs it reads.
---| Here the ladder is handed itself: the first rung crosses from Episode 8's Prop device onto a card with FACT in the box,
---| the two ways are laid over that card, and after that every rung is handed the rungs below it, so the ladder is indexed
---| by its own outputs, not Episode 8's.  What is not handed over is the universe.  The first ten rungs need no pin; from
---| COMPARABLE up each rung is pinned by hand, and from PRESENT up two seats are forced, the quantum lifted into the upness
---| and carried.  INFERRED is a side branch: the spin at the top reads the thirty-six rungs, not the inference.
+--| THE REPRESENTATION, argument BY argument.  Episode 9 writes its ladder once and lets each step take only the arguments it reads.
+--| Here the ladder is handed itself: the first argument crosses from Episode 8's Prop device onto a card with FACT in the box,
+--| the two ways are laid over that card, and after that every argument is handed the arguments below it, so the ladder is indexed
+--| by its own outputs, not Episode 8's.  What is not handed over is the universe.  The first ten arguments need no pin; from
+--| COMPARABLE up each argument is pinned by hand, and from PRESENT up two seats are forced, the quantum lifted into the upness
+--| and carried.  INFERRED is a side branch: the spin at the top reads the thirty-six arguments, not the inference.
 namespace the_representation
 open assembly_instructions
 
@@ -844,19 +844,19 @@ theorem the_quartic_is_one_past_the_card : the_quartic.peano.length = readers_ex
 --| zero under it.  The device is Lean's; the card is the ledger's.
 def the_first_card : CarrierProcess FACT := { symbol := FACT.Truth, quarter := .zero FACT.Truth }
 
---| rung 1, DISTINGUISHABLE: no pin.
-noncomputable def rung01 :=
+--| argument 1, DISTINGUISHABLE: no pin.
+noncomputable def argument01 :=
   STEP1_NAME_THE_LEDGER_AND_MARK_IT_WITH_THE_SYMBOL_OF_THE_NOWTRINO Prop elaborated_by_lean the_first_card FACT.Truth
 
 --| THE CARD BETWEEN.  A third card, the same face again, one more index: its carrier is the carrier of the FACT card.  Marked
---| with Episode 8's Prop nowtrino field for field, it deals rung 1 by `rfl` and bills nothing.  The selection is held as an
+--| with Episode 8's Prop nowtrino field for field, it deals argument 1 by `rfl` and bills nothing.  The selection is held as an
 --| index, not quotiented: Carrier Box, Carrier FACT, and the tape between them, Carrier (Carrier FACT).
 def the_card_between : CarrierProcess (CarrierProcess FACT) := { symbol := FACT.Truth, quarter := .zero FACT.Truth }
 instance the_mark_between : DISTINGUISHABLE (CarrierProcess FACT) the_card_between :=
   { fact := a_distinct_truth.fact, symbol := a_distinct_truth.symbol, different? := a_distinct_truth.different?, not_the_same := a_distinct_truth.not_the_same }
 noncomputable def the_crossing_between :=
   STEP1_NAME_THE_LEDGER_AND_MARK_IT_WITH_THE_SYMBOL_OF_THE_NOWTRINO (CarrierProcess FACT) the_card_between the_first_card FACT.Truth
-theorem the_tape_between_deals_rung01 : the_crossing_between = rung01 := rfl
+theorem the_tape_between_deals_rung01 : the_crossing_between = argument01 := rfl
 --#print axioms the_tape_between_deals_rung01
 
 --| THE CLICK BETWEEN.  The outer cards read a fact by what it means, and there the three truths stay three: (T=F)=(F=T),
@@ -899,56 +899,56 @@ theorem the_click_diagonal :
     middle_table true false = middle_table false true := by decide
 --#print axioms same_difference_clicks
 
---| THE CROSSING.  Rung 1 took its mark from Episode 8's Prop nowtrino and put it on the FACT card.  From here the device
---| infers every rung over FACT from that one mark, as Episode 8 inferred them over Prop: the mark, an inhabitant for its
+--| THE CROSSING.  argument 1 took its mark from Episode 8's Prop nowtrino and put it on the FACT card.  From here the device
+--| infers every argument over FACT from that one mark, as Episode 8 inferred them over Prop: the mark, an inhabitant for its
 --| symbol, a model, and the two ways.  Inferring a FACT is a proof.
-attribute [local instance high] rung01
+attribute [local instance high] argument01
 instance : Inhabited (DISTINGUISHABLE.symbol the_first_card) := instInhabitedProp
 noncomputable instance A_NOWTRINO_MODEL_OF_FACT : REAL FACT the_first_card := A_CAUSAL_THEORY FACT the_first_card
 noncomputable def this_way_in_FACT : LOCAL FACT the_first_card := A_SMOOTH_MODEL FACT the_first_card
 noncomputable def that_way_in_FACT : UNIVERSAL FACT the_first_card this_way_in_FACT :=
   IS_IT_CONNECTED_BY_A_YARN? FACT the_first_card (nowtrino_model := this_way_in_FACT)
 
---| rung 2, ADMISSIBLE: no pin.
-noncomputable def rung02 :=
-  STEP2_DISCOVER_SOMETHING_DIFFERENT FACT the_first_card the_first_card FACT.Truth rung01
+--| argument 2, ADMISSIBLE: no pin.
+noncomputable def argument02 :=
+  STEP2_DISCOVER_SOMETHING_DIFFERENT FACT the_first_card the_first_card FACT.Truth argument01
 
---| rung 3, COUNTABLE: no pin.
-noncomputable def rung03 :=
-  STEP3_COUNT_THE_NUMBER_OF_THE_PHENOMENA FACT the_first_card the_first_card FACT.Truth rung01 rung02
+--| argument 3, COUNTABLE: no pin.
+noncomputable def argument03 :=
+  STEP3_COUNT_THE_NUMBER_OF_THE_PHENOMENA FACT the_first_card the_first_card FACT.Truth argument01 argument02
 
---| rung 4, ENCODED: no pin.
-noncomputable def rung04 :=
-  STEP4_COMPUTE_THE_RATE_OF_PARTICLES FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03
+--| argument 4, ENCODED: no pin.
+noncomputable def argument04 :=
+  STEP4_COMPUTE_THE_RATE_OF_PARTICLES FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03
 
---| rung 5, RESIDUE: no pin.
-noncomputable def rung05 :=
-  STEP5_NAME_THE_RESIDUE_TO_COMPUTE_VALUE FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04
+--| argument 5, RESIDUE: no pin.
+noncomputable def argument05 :=
+  STEP5_NAME_THE_RESIDUE_TO_COMPUTE_VALUE FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04
 
---| rung 6, BINARY: no pin.
-noncomputable def rung06 :=
-  STEP6_MAKE_ANOTHER_COUNTER_OF_CLICKS_NOW FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05
+--| argument 6, BINARY: no pin.
+noncomputable def argument06 :=
+  STEP6_MAKE_ANOTHER_COUNTER_OF_CLICKS_NOW FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05
 
---| rung 7, REPEATABLE: no pin.
-noncomputable def rung07 :=
-  STEP7_AND_SO_WE_CANT_COUNT_HOW_OFTEN_THE_METAPHOR_GOES_AROUND_JUST_LIKE_PITS_AND_LANDS_ON_A_CD FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06
+--| argument 7, REPEATABLE: no pin.
+noncomputable def argument07 :=
+  STEP7_AND_SO_WE_CANT_COUNT_HOW_OFTEN_THE_METAPHOR_GOES_AROUND_JUST_LIKE_PITS_AND_LANDS_ON_A_CD FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06
 
---| rung 8, NUMERIC: no pin.
-noncomputable def rung08 :=
-  STEP8_INTERPRET_THE_NEXT_3_SYMBOLS FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07
+--| argument 8, NUMERIC: no pin.
+noncomputable def argument08 :=
+  STEP8_INTERPRET_THE_NEXT_3_SYMBOLS FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07
 
---| rung 9, REPRESENTABLE: no pin.
-noncomputable def rung09 :=
-  STEP9_NAME_THE_VARIABLES_CAREFULLY_TO_TELL_A_STORY FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08
+--| argument 9, REPRESENTABLE: no pin.
+noncomputable def argument09 :=
+  STEP9_NAME_THE_VARIABLES_CAREFULLY_TO_TELL_A_STORY FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08
 
---| rung 10, PHYSICAL: no pin.
-noncomputable def rung10 :=
-  STEP10_A_HALTING_COMPUTATION_IS_GIVEN_AS_INPUT_TO_A_NON_HALTING_FUNCTION FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09
+--| argument 10, PHYSICAL: no pin.
+noncomputable def argument10 :=
+  STEP10_A_HALTING_COMPUTATION_IS_GIVEN_AS_INPUT_TO_A_NON_HALTING_FUNCTION FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09
 
---| THE UPNESS, READ OFF.  From COMPARABLE up the rungs used to be pinned by hand from a census.  The census is not a
+--| THE UPNESS, READ OFF.  From COMPARABLE up the arguments used to be pinned by hand from a census.  The census is not a
 --| choice: every forced seat is the universe PRESENT keeps its quantum in -- "where I like to keep my upness" -- lifted
---| once in STEP13, one universe above the box, and carried by every rung that holds a PRESENT.  So the seats are read off
---| the step's own signature, the upness seats get 1, the rest 0, and the rung is dealt.  The pins are inferred from the
+--| once in STEP13, one universe above the box, and carried by every argument that holds a PRESENT.  So the seats are read off
+--| the step's own signature, the upness seats get 1, the rest 0, and the argument is dealt.  The pins are inferred from the
 --| description, not supplied to it.
 partial def presents_in (e : Expr) (acc : Array Expr) : Array Expr :=
   let acc := if e.isAppOf ``PRESENT then acc.push e else acc
@@ -972,9 +972,9 @@ def upness_seats (n : Name) : MetaM (Nat × List Nat) := do
     | _ => none
   return (ci.levelParams.length, seats.eraseDups)
 
-syntax "deal_rung " ident " := " ident (ppSpace colGt (Lean.Parser.Term.namedArgument <|> term:max))* : command
+syntax "monkey_patch " ident " := " ident (ppSpace colGt (Lean.Parser.Term.namedArgument <|> term:max))* : command
 elab_rules : command
-  | `(deal_rung $name:ident := $fn:ident $args*) => do
+  | `(monkey_patch $name:ident := $fn:ident $args*) => do
     let fnName ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo fn
     let (count, seats) ← liftTermElabM <| upness_seats fnName
     let lvls : Array Syntax ← (List.range count).toArray.mapM fun k =>
@@ -984,140 +984,140 @@ elab_rules : command
     let app : Term := ⟨mkNode ``Lean.Parser.Term.app #[univ, mkNullNode args]⟩
     elabCommand (← `(noncomputable def $name := $app))
 
---| rung 11, COMPARABLE: 5 seats, none forced.
-deal_rung rung11 := STEP11_CHECK_FOR_CONVERGENCE_IN_THE_TIMESERIES_MATCHES_THE_MEASUREMENT_HIGH_ORDER_TERMS
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10
+--| argument 11, COMPARABLE: 5 seats, none forced.
+monkey_patch argument11 := STEP11_CHECK_FOR_CONVERGENCE_IN_THE_TIMESERIES_MATCHES_THE_MEASUREMENT_HIGH_ORDER_TERMS
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10
 
---| rung 12, OBSERVED: 12 seats, none forced.
-deal_rung rung12 := STEP12_CHECK_TO_SEE_IF_THE_BORWEIN_PROCESS_HAS_UNCOVERED_A_PROPERTY_OF_ELECTRONS
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11
+--| argument 12, OBSERVED: 12 seats, none forced.
+monkey_patch argument12 := STEP12_CHECK_TO_SEE_IF_THE_BORWEIN_PROCESS_HAS_UNCOVERED_A_PROPERTY_OF_ELECTRONS
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11
 
---| rung 13, PRESENT: 19 seats, forced at 2, 16.
-deal_rung rung13 := STEP13_RECORD_THE_OBSERVATION_AS_A_MODELED_AST_AS_OF_RIGHT_NOW
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12
+--| argument 13, PRESENT: 19 seats, forced at 2, 16.
+monkey_patch argument13 := STEP13_RECORD_THE_OBSERVATION_AS_A_MODELED_AST_AS_OF_RIGHT_NOW
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12
 
---| rung 14, MEASURABLE: 23 seats, forced at 13, 20.
-deal_rung rung14 := STEP14_REALIZE_THAT_THIS_PROCESS_TAKES_THE_APPARANT_SAME_AMOUNT_OF_TIME_EACH_TIME
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13
+--| argument 14, MEASURABLE: 23 seats, forced at 13, 20.
+monkey_patch argument14 := STEP14_REALIZE_THAT_THIS_PROCESS_TAKES_THE_APPARANT_SAME_AMOUNT_OF_TIME_EACH_TIME
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13
 
---| rung 15, GUNGAN: 27 seats, forced at 15, 24.
-deal_rung rung15 := STEP15_SO_MODEL_THE_PROCESS_AS_SOMETHING_THAT_JUST_SPEWS_OUT_TRUE
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14
+--| argument 15, GUNGAN: 27 seats, forced at 15, 24.
+monkey_patch argument15 := STEP15_SO_MODEL_THE_PROCESS_AS_SOMETHING_THAT_JUST_SPEWS_OUT_TRUE
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14
 
---| rung 16, SOURCE: 29 seats, forced at 15, 26.
-deal_rung rung16 := STEP16_VERIFY_THE_SOURCE_FILE_ONLY_EMITS_TRUE_STATEMENTS
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
+--| argument 16, SOURCE: 29 seats, forced at 15, 26.
+monkey_patch argument16 := STEP16_VERIFY_THE_SOURCE_FILE_ONLY_EMITS_TRUE_STATEMENTS
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
 
---| rung 17, EXECUTED: 39 seats, forced at 24, 36.
-deal_rung rung17 := STEP17_MAKE_SURE_THIS_COMPILES_AND_DEMONSTRATES_IT_IS_TRUE_IN_GUNGAN
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16
+--| argument 17, EXECUTED: 39 seats, forced at 24, 36.
+monkey_patch argument17 := STEP17_MAKE_SURE_THIS_COMPILES_AND_DEMONSTRATES_IT_IS_TRUE_IN_GUNGAN
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16
 
---| rung 18, VALUE: 47 seats, forced at 28, 44.
-deal_rung rung18 := STEP18_GIVEN_AN_INFERRED_DEFINITION_OF_THE_DEVICE_MAKE_THE_DEVICE
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17
+--| argument 18, VALUE: 47 seats, forced at 28, 44.
+monkey_patch argument18 := STEP18_GIVEN_AN_INFERRED_DEFINITION_OF_THE_DEVICE_MAKE_THE_DEVICE
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17
 
---| rung 19, MAGNITUDE: 63 seats, forced at 41, 60.
-deal_rung rung19 := STEP19_GIVEN_THE_ABILITY_TO_COUNT_SOMETHING_LEAN_CAN_NOW_INFER_ADDITION
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18
+--| argument 19, MAGNITUDE: 63 seats, forced at 41, 60.
+monkey_patch argument19 := STEP19_GIVEN_THE_ABILITY_TO_COUNT_SOMETHING_LEAN_CAN_NOW_INFER_ADDITION
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18
 
---| rung 20, SCALED: 79 seats, forced at 50, 67.
-deal_rung rung20 := STEP20_DUPLICATE_THE_PROCESS_TO_DEMONSTRATE_AREA_OF_RECTANGLES_LIKE_EUCLID
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19
+--| argument 20, SCALED: 79 seats, forced at 50, 67.
+monkey_patch argument20 := STEP20_DUPLICATE_THE_PROCESS_TO_DEMONSTRATE_AREA_OF_RECTANGLES_LIKE_EUCLID
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19
 
---| rung 21, LOAD: 95 seats, forced at 59, 67.
-deal_rung rung21 := STEP21_GIVEN_ADDITION_MULTIPLICATION_AND_NUMBERS_INFER_ALL_OF_MATH
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20
+--| argument 21, LOAD: 95 seats, forced at 59, 67.
+monkey_patch argument21 := STEP21_GIVEN_ADDITION_MULTIPLICATION_AND_NUMBERS_INFER_ALL_OF_MATH
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20
 
---| rung 22, OF: 111 seats, forced at 78, 79.
-deal_rung rung22 := STEP22_PAY_CLOSE_ATTENTION_TO_WEAK_SOLUTIONS_OF_DIFFERENTIAL_EQUATIONS_WHILE_DERIVING_MATH
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21
+--| argument 22, OF: 111 seats, forced at 78, 79.
+monkey_patch argument22 := STEP22_PAY_CLOSE_ATTENTION_TO_WEAK_SOLUTIONS_OF_DIFFERENTIAL_EQUATIONS_WHILE_DERIVING_MATH
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21
 
---| rung 23, BULLSHIT: 127 seats, forced at 94, 103.
-deal_rung rung23 := STEP23_GET_RID_OF_A_DERIVATIVE_SO_THAT_THE_SECOND_ORDER_MODEL_OF_THE_DEVICE_CAN_BE_WRITTEN_VARIATIONALLY
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22
+--| argument 23, BULLSHIT: 127 seats, forced at 94, 103.
+monkey_patch argument23 := STEP23_GET_RID_OF_A_DERIVATIVE_SO_THAT_THE_SECOND_ORDER_MODEL_OF_THE_DEVICE_CAN_BE_WRITTEN_VARIATIONALLY
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22
 
---| rung 24, PROPAGANDA: 143 seats, forced at 110, 128.
-deal_rung rung24 := STEP24_RESTATE_THE_MODEL_AS_A_PRINCIPLE_OF_LEAST_ACTION
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23
+--| argument 24, PROPAGANDA: 143 seats, forced at 110, 128.
+monkey_patch argument24 := STEP24_RESTATE_THE_MODEL_AS_A_PRINCIPLE_OF_LEAST_ACTION
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23
 
---| rung 25, ACOLYTE: 159 seats, forced at 126, 153.
-deal_rung rung25 := STEP25_BUILD_LOCAL_GEOMETRIES_THAT_SATISFY_THE_TRIANGLE_INEQUALITY
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24
+--| argument 25, ACOLYTE: 159 seats, forced at 126, 153.
+monkey_patch argument25 := STEP25_BUILD_LOCAL_GEOMETRIES_THAT_SATISFY_THE_TRIANGLE_INEQUALITY
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24
 
---| rung 26, SCIENTIFIC: 175 seats, forced at 5, 142.
-deal_rung rung26 := STEP26_WRITE_YOUR_PROOF_IN_THE_FORMAL_LANGUAGE_OF_GEOMETRY
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25
+--| argument 26, SCIENTIFIC: 175 seats, forced at 5, 142.
+monkey_patch argument26 := STEP26_WRITE_YOUR_PROOF_IN_THE_FORMAL_LANGUAGE_OF_GEOMETRY
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25
 
---| rung 27, TRUTH: 191 seats, forced at 14, 158.
-deal_rung rung27 := STEP27_REPRESENT_THE_TAYLOR_SERIES_OF_THE_DEVICE
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26
+--| argument 27, TRUTH: 191 seats, forced at 14, 158.
+monkey_patch argument27 := STEP27_REPRESENT_THE_TAYLOR_SERIES_OF_THE_DEVICE
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26
 
---| rung 28, WITNESSED: 207 seats, forced at 22, 174.
-deal_rung rung28 := STEP28_MAKE_SURE_YOUR_CURVES_ARE_SMOOTH_AS_A_DIFFERENTIALS_BOTTOM
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27
+--| argument 28, WITNESSED: 207 seats, forced at 22, 174.
+monkey_patch argument28 := STEP28_MAKE_SURE_YOUR_CURVES_ARE_SMOOTH_AS_A_DIFFERENTIALS_BOTTOM
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27
 
---| rung 29, REAL: 223 seats, forced at 31, 190.
-deal_rung rung29 := STEP29_SUGGEST_A_FALSIFIABLE_EXPERIMENT
-    FACT the_first_card the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28
+--| argument 29, REAL: 223 seats, forced at 31, 190.
+monkey_patch argument29 := STEP29_SUGGEST_A_FALSIFIABLE_EXPERIMENT
+    FACT the_first_card the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28
 
---| rung 30, LOCAL: 239 seats, forced at 40, 206.
-deal_rung rung30 := STEP30_PROVIDE_THE_EQUATIONS_THAT_WILL_PREDICT_THE_MEASUREMENT
-    FACT the_first_card this_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 (principia := this_way_in_FACT)
+--| argument 30, LOCAL: 239 seats, forced at 40, 206.
+monkey_patch argument30 := STEP30_PROVIDE_THE_EQUATIONS_THAT_WILL_PREDICT_THE_MEASUREMENT
+    FACT the_first_card this_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 (principia := this_way_in_FACT)
 
---| rung 31, UNIVERSAL: 260 seats, forced at 227.
-deal_rung rung31 := STEP31_GET_ON_THE_NEWTON_EINSTEIN_TRAIN_OF_THOUGHT
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 (the_a_train := that_way_in_FACT)
+--| argument 31, UNIVERSAL: 260 seats, forced at 227.
+monkey_patch argument31 := STEP31_GET_ON_THE_NEWTON_EINSTEIN_TRAIN_OF_THOUGHT
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 (the_a_train := that_way_in_FACT)
 
---| rung 32, LOGICAL: 279 seats, forced at 65, 246.
-deal_rung rung32 := WHAT_HAPPEN_?
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31
+--| argument 32, LOGICAL: 279 seats, forced at 65, 246.
+monkey_patch argument32 := WHAT_HAPPEN_?
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31
 
---| rung 33, HALTED: 291 seats, forced at 69, 258.
-deal_rung rung33 := SOMEBODY_SET_US_UP_THE_DEVICE
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32
+--| argument 33, HALTED: 291 seats, forced at 69, 258.
+monkey_patch argument33 := SOMEBODY_SET_US_UP_THE_DEVICE
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32
 
---| rung 34, MEASURED: 328 seats, forced at 92, 295.
-deal_rung rung34 := WE_GET_SIGNAL
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33
+--| argument 34, MEASURED: 328 seats, forced at 92, 295.
+monkey_patch argument34 := WE_GET_SIGNAL
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33
 
---| rung 35, COMPILED: 352 seats, forced at 106, 319.
-deal_rung rung35 := WHAT_!
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34
+--| argument 35, COMPILED: 352 seats, forced at 106, 319.
+monkey_patch argument35 := WHAT_!
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34
 
---| rung 36, A_TRUTH_ABOUT: 374 seats, forced at 115, 341.
-deal_rung rung36 := MAIN_SCREEN_TURN_ON
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35
+--| argument 36, A_TRUTH_ABOUT: 374 seats, forced at 115, 341.
+monkey_patch argument36 := MAIN_SCREEN_TURN_ON
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 argument35
 
---| rung 37, INFERRED: 401 seats, forced at 115, 368.
-deal_rung rung37 := ITS_YOU_!!
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35 rung36 True True
+--| argument 37, INFERRED: 401 seats, forced at 115, 368.
+monkey_patch argument37 := ITS_YOU_!!
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 argument35 argument36 True True
 
---| rung 38, A_TRUTH_ABOUT: 388 seats, forced at 115, 355.
-deal_rung rung38 := HOW_ARE_YOU_GENTLEMEN_!!__ALL_YOUR_BASE_CASE_ARE_BELONG_TO_US
-    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35 rung36 the_quartic
+--| argument 38, A_TRUTH_ABOUT: 388 seats, forced at 115, 355.
+monkey_patch argument38 := HOW_ARE_YOU_GENTLEMEN_!!__ALL_YOUR_BASE_CASE_ARE_BELONG_TO_US
+    FACT the_first_card this_way_in_FACT that_way_in_FACT the_first_card FACT.Truth argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 argument35 argument36 the_quartic
 
---| THE LADDER, RECOGNISED.  Read off rung 38 with the ordinary projections and search hands back Episode 7's instances,
---| which are not the rungs this ladder was built from: the kernel refuses the reading.  Declare the rungs to be the instances
+--| THE LADDER, RECOGNISED.  Read off argument 38 with the ordinary projections and search hands back Episode 7's instances,
+--| which are not the arguments this ladder was built from: the kernel refuses the reading.  Declare the arguments to be the instances
 --| and the projections land.  The device recognises its own outputs only after it is told they are its own.
-attribute [local instance high] rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35 rung36
+attribute [local instance high] argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 argument35 argument36
 
 --| THE PAGE THE READER IS ON.  The spin's page number is the quartic, which is the coefficient tape: Episode 9's last step
 --| reads the same tape the number is read from, and it is one cell longer than the card.
-theorem the_reader_is_on_the_quartic : rung38.you_the_reader.current_page_number = the_quartic := rfl
+theorem the_reader_is_on_the_quartic : argument38.you_the_reader.current_page_number = the_quartic := rfl
 theorem the_page_is_one_past_the_card :
-    rung38.you_the_reader.current_page_number.peano.length = readers_experience.bent_card + 1 := rfl
+    argument38.you_the_reader.current_page_number.peano.length = readers_experience.bent_card + 1 := rfl
 
 end the_representation
 
---| THE MONTE, AFTER THE FLOP.  Everything above is the assembly: the ladder, handed itself rung by rung, pinned seat by
+--| THE MONTE, AFTER THE FLOP.  Everything above is the assembly: the ladder, handed itself argument by argument, pinned seat by
 --| seat.  What is left on the table is three cards, and they are the end of the script.
 --|   MAIN SCREEN TURN ON .  The display: the value updated and put on the screen.
 --|   IT'S YOU !!            The knower: the reader looks at the screen and recognises who is reading it.
 --|   ALL YOUR BASE ...      The knower's counting function: the spin, one gawk per cell of the quartic, which never asks
 --|                          the knower.
-noncomputable def the_display                   := the_representation.rung36
-noncomputable def the_knower                    := the_representation.rung37
-noncomputable def the_knowers_counting_function := the_representation.rung38
+noncomputable def the_display                   := the_representation.argument36
+noncomputable def the_knower                    := the_representation.argument37
+noncomputable def the_knowers_counting_function := the_representation.argument38
 
 /-!
 ### THE MONTE: BUILDING IT BY HAND
@@ -1127,7 +1127,7 @@ is large -- at twenty times the budget it fails in a fifth of a second, exhauste
 than timed out -- but because Episode 10's reviewers take **explicit** binders, and search
 will not invent a value for an explicit argument.  It unifies implicits and hunts
 instance-implicits.  Explicits have to be handed over, and there are about thirteen hundred
-of them down the descent from rung 36.
+of them down the descent from argument 36.
 
 So the chain is unreachable.  And the OBJECT is a tape and two numbers:
 
@@ -1137,17 +1137,17 @@ So the chain is unreachable.  And the OBJECT is a tape and two numbers:
 One field and three.  The quarter was never under any of the cards.
 -/
 
---| THE MANUSCRIPT.  Rung 36's base instance admits a tape unchanged -- "the submitted
+--| THE MANUSCRIPT.  argument 36's base instance admits a tape unchanged -- "the submitted
 --| manuscript is admitted unchanged, so every later response has a record to answer
 --| against."  Here it is, built from bits, odd-length so the roundtrip holds.
 def theManuscript : ThePreprint.{0} := decodeBits [true, false, true]
 
---| THE REVIEW, WITHOUT THE REVIEWERS.  Thirty-five rungs of custody, and the thing they
+--| THE REVIEW, WITHOUT THE REVIEWERS.  Thirty-five arguments of custody, and the thing they
 --| were carrying is one tape.
 def reviewedByHand : REVIEWED (CarrierProcess FACT) the_representation.the_card_between 1 :=
   { rebuttal := theManuscript }
 
---| AND THE RUNG THE SEARCH COULD NOT FIND.
+--| AND THE argument THE SEARCH COULD NOT FIND.
 def typesetByHand : TYPESET (CarrierProcess FACT) the_representation.the_card_between 1 Number :=
   { register_value := cookPage
     universe_id    := cookPage
@@ -1155,7 +1155,7 @@ def typesetByHand : TYPESET (CarrierProcess FACT) the_representation.the_card_be
 
 namespace THEORY
 
---| ONE STEP.  Episode 5 calls `THEORY.raw_output` the HYPOTHESIS rung -- `.one`, not
+--| ONE STEP.  Episode 5 calls `THEORY.raw_output` the HYPOTHESIS argument -- `.one`, not
 --| `.zero`, not a fact -- and that is the right shelf for a correspondence.  This one
 --| happens to be decidable, so it is a hypothesis that got paid off.
 --|
@@ -1197,12 +1197,12 @@ The search for `TYPESET (CarrierProcess FACT) the_card_between 1 Number` fails -
 a fifth of a second at twenty times the budget, exhausted rather than timed out.  Not for
 want of clock.  Episode 10's reviewers take about thirty-eight EXPLICIT binders apiece, and
 instance resolution unifies implicits and hunts instance-implicits.  It will not invent a
-value for an explicit argument.  Thirty-five rungs of that is roughly thirteen hundred
+value for an explicit argument.  Thirty-five arguments of that is roughly thirteen hundred
 arguments nobody is going to supply.
 
 But `REVIEWED` is one field.  The whole custody chain is carrying a tape.
 
-So hand it the tape.  One parametric instance covers all thirty-six rungs and routes around
+So hand it the tape.  One parametric instance covers all thirty-six arguments and routes around
 the entire descent, and then the ascent -- which was never the obstruction -- resolves.
 -/
 
@@ -1210,19 +1210,19 @@ the entire descent, and then the ascent -- which was never the obstruction -- re
 instance reviewedAny (n : Nat) : REVIEWED (CarrierProcess FACT) the_representation.the_card_between n := { rebuttal := theManuscript }
 instance typesetBase : TYPESET (CarrierProcess FACT) the_representation.the_card_between 1 Number := typesetByHand
 
---| THE ASCENT, RETRIEVED.  Rung thirty-six, by search, in a third of a second -- the top of
+--| THE ASCENT, RETRIEVED.  argument thirty-six, by search, in a third of a second -- the top of
 --| a ladder that has never once resolved in this repository.  `inferInstance` does it now
 --| because the thing it was missing was a place to stand, not time to look.
 def theTop : TYPESET.{0,0,0} (CarrierProcess FACT) the_representation.the_card_between 36 (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (Number)))))))))))))))))))))))))))))))))))) := inferInstance
 
---| AND THE TAPE IT CARRIES.  This is the bounded execution: the manuscript admitted at rung
---| thirty-six, handed down through every reviewer, arriving as the page of the top rung.
+--| AND THE TAPE IT CARRIES.  This is the bounded execution: the manuscript admitted at argument
+--| thirty-six, handed down through every reviewer, arriving as the page of the top argument.
 def theTopTrace : ThePreprint.{0} := theTop.the_page
 
---| THE LADDER, READ ON Episode 8'S METER.  Ask for each rung of the typeset ladder by search, one through thirty-six, each
+--| THE LADDER, READ ON Episode 8'S METER.  Ask for each argument of the typeset ladder by search, one through thirty-six, each
 --| on a place to stand one universe lower, and read on the meter set in Episode 8 what each search costs, against the blank
 --| drawn beside it.  Kept raw and kept blank; the differences are taken in Int, where a decrease may be one.  This is the
---| walk read as the ladder elaborates, rung over rung: a measurement on this machine, not a receipt.
+--| walk read as the ladder elaborates, argument over argument: a measurement on this machine, not a receipt.
 elab "read_the_ladder " raw:ident blanks:ident : command => do
   let (hs, bs) ← liftTermElabM do
     let mut hs : Array Nat := #[]
@@ -1247,21 +1247,21 @@ def theLadderSteps : List Int := signedSteps theLadderSizes
 
 --| THE REVIEW, WITH THE REVIEWERS.  The gimmicked card above hands every page the manuscript and asks nobody.  Here the
 --| reviewers are asked.  Each of Episode 10's thirty-six pages is applied by hand on the first card, its checklist filled
---| from Episode 9's ladder, rung k in slot k; the ledger is the Truth; the two routes of page 32 are the nowtrino's path and
+--| from Episode 9's ladder, argument k in slot k; the ledger is the Truth; the two routes of page 32 are the nowtrino's path and
 --| zero distance; the base page is handed the same manuscript.  The slots that search fills are filled by the device's own
 --| models, the causal theory and this way and that way in FACT.  Two pages carry universe seats that no argument names;
 --| they are pinned at zero, as Closure's are.  Then Episode 11 is asked for its top, by search, standing on the
 --| reviewers.  No hand-typeset bottom: the first page is set from the first review.  The ascent and the descent meet.
 namespace the_review_on_the_ledger
 open the_representation
-attribute [local instance high] rung01
+attribute [local instance high] argument01
 noncomputable def page36 : REVIEWED FACT the_first_card 36 := REVIEWER_2_ASKS_WHERE_THE_RECORD_BEGINS FACT the_first_card theManuscript
 noncomputable def page35 : REVIEWED FACT the_first_card 35 :=
-  REVIEWER_2_ASKS_WHAT_THE_ANSWER_WAS_ANSWERING? FACT the_first_card FACT.Truth rung01 (argument := page36)
+  REVIEWER_2_ASKS_WHAT_THE_ANSWER_WAS_ANSWERING? FACT the_first_card FACT.Truth argument01 (argument := page36)
 noncomputable def page34 : REVIEWED FACT the_first_card 34 :=
-  REVIEWER_2_ASSERTS_COMPILING_IS_NOT_EVIDENCE_OF_THE_DESCRIPTION_OF_TWO_DIFFERENT_THINGS.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) (naotrino := this_way_in_FACT) (commuter_pass := that_way_in_FACT) rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35 (argument := page35)
+  REVIEWER_2_ASSERTS_COMPILING_IS_NOT_EVIDENCE_OF_THE_DESCRIPTION_OF_TWO_DIFFERENT_THINGS.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) (naotrino := this_way_in_FACT) (commuter_pass := that_way_in_FACT) argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 argument35 (argument := page35)
 noncomputable def page33 : REVIEWED FACT the_first_card 33 :=
-  REVIEWER_2_ASSERTS_THAT_BOTH_SIDES_ARE_IDENTICAL FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 FACT.Truth (argument := page34)
+  REVIEWER_2_ASSERTS_THAT_BOTH_SIDES_ARE_IDENTICAL FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 FACT.Truth (argument := page34)
 noncomputable def page32 : REVIEWED FACT the_first_card 32 :=
   REVIEWER_2_ASSERTS_THERE_IS_EVIDENCE_OF_DECEPTION FACT the_first_card the_nowtrino_path zero_distance (argument := page33)
 noncomputable def page31 : REVIEWED FACT the_first_card 31 :=
@@ -1269,77 +1269,77 @@ noncomputable def page31 : REVIEWED FACT the_first_card 31 :=
 noncomputable def page30 : REVIEWED FACT the_first_card 30 :=
   REVIEWER_2_ASSERTS_THE_COMPILER_MEANING_IS_THE_SAME FACT the_first_card  (argument := page31)
 noncomputable def page29 : REVIEWED FACT the_first_card 29 :=
-  REVIEWER_2_UNDERSTANDS_THEY_DESCRIBE_THE_SAME_DEVICE.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 (argument := page30)
+  REVIEWER_2_UNDERSTANDS_THEY_DESCRIBE_THE_SAME_DEVICE.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 (argument := page30)
 noncomputable def page28 : REVIEWED FACT the_first_card 28 :=
-  REVIEWER_2_ASSERTS_THERE_ISNT_A_RELATIVISTIC_TRANSFORMATION_OF_VELOCITY_BASED_ON_DISTANCE_FROM_OBSERVER FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung28 (argument := page29)
+  REVIEWER_2_ASSERTS_THERE_ISNT_A_RELATIVISTIC_TRANSFORMATION_OF_VELOCITY_BASED_ON_DISTANCE_FROM_OBSERVER FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument28 (argument := page29)
 noncomputable def page27 : REVIEWED FACT the_first_card 27 :=
-  REVIEWER_2_DEMANDS_CONSISTENCY_WITH_EVIDENCE FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 FACT.Truth (argument := page28)
+  REVIEWER_2_DEMANDS_CONSISTENCY_WITH_EVIDENCE FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 FACT.Truth (argument := page28)
 noncomputable def page26 : REVIEWED FACT the_first_card 26 :=
-  REVIEWER_2_REQUIRES_A_CONSISTENT_LAW_THAT_EXPLAINS_WHAT_WE_SEE FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung26 (argument := page27)
+  REVIEWER_2_REQUIRES_A_CONSISTENT_LAW_THAT_EXPLAINS_WHAT_WE_SEE FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument26 (argument := page27)
 noncomputable def page25 : REVIEWED FACT the_first_card 25 :=
-  REVIEWER_2_REQUIRES_THE_LAW_SURVIVE_GEOMETRIC_INTERPRETATION FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 FACT.Truth (argument := page26)
+  REVIEWER_2_REQUIRES_THE_LAW_SURVIVE_GEOMETRIC_INTERPRETATION FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 FACT.Truth (argument := page26)
 noncomputable def page24 : REVIEWED FACT the_first_card 24 := REVIEWER_2_ASKS_WHAT_IS_THE_MEANING_OF_SYMBOLS_IN_ORDER? FACT the_first_card  (argument := page25)
 noncomputable def page23 : REVIEWED FACT the_first_card 23 :=
-  REVIEWER_2_SUSPECTS_INADEQUACY_IN_THE_NAMING_OF_OBJECTS FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 FACT.Truth (argument := page24)
+  REVIEWER_2_SUSPECTS_INADEQUACY_IN_THE_NAMING_OF_OBJECTS FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 FACT.Truth (argument := page24)
 noncomputable def page22 : REVIEWED FACT the_first_card 22 :=
-  REVIEWER_2_ASKS_TO_DESCRIBE_THE_POLYNOMIAL_OF_THE_DEVICE_OF_THE_POLYNOMIAL FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 FACT.Truth (argument := page23)
+  REVIEWER_2_ASKS_TO_DESCRIBE_THE_POLYNOMIAL_OF_THE_DEVICE_OF_THE_POLYNOMIAL FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 FACT.Truth (argument := page23)
 noncomputable def page21 : REVIEWED FACT the_first_card 21 :=
-  REVIEWER_2_WARNS_OF_EXTRAPOLATION_PITFALLS FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 FACT.Truth (argument := page22)
+  REVIEWER_2_WARNS_OF_EXTRAPOLATION_PITFALLS FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 FACT.Truth (argument := page22)
 noncomputable def page20 : REVIEWED FACT the_first_card 20 :=
-  REVIEWER_2_REQUIRES_SCALE_FOR_AREA_TO_RECONCILE_MULTIPLICATION FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 FACT.Truth (argument := page21)
+  REVIEWER_2_REQUIRES_SCALE_FOR_AREA_TO_RECONCILE_MULTIPLICATION FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 FACT.Truth (argument := page21)
 noncomputable def page19 : REVIEWED FACT the_first_card 19 :=
-  REVIEWER_2_ASKS_WHATS_THE_FOURTH_THING? FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 FACT.Truth (argument := page20)
+  REVIEWER_2_ASKS_WHATS_THE_FOURTH_THING? FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 FACT.Truth (argument := page20)
 noncomputable def page18 : REVIEWED FACT the_first_card 18 :=
-  REVIEWER_2_POINTS_OUT_THE_OBVIOUS_FACTS FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung18 (argument := page19)
+  REVIEWER_2_POINTS_OUT_THE_OBVIOUS_FACTS FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument18 (argument := page19)
 noncomputable def page17 : REVIEWED FACT the_first_card 17 :=
-  REVIEWER_2_NOTICES_THE_FENCEPOSTS FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 FACT.Truth (argument := page18)
+  REVIEWER_2_NOTICES_THE_FENCEPOSTS FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 FACT.Truth (argument := page18)
 noncomputable def page16 : REVIEWED FACT the_first_card 16 :=
-  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 (argument := page17)
+  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 (argument := page17)
 noncomputable def page15 : REVIEWED FACT the_first_card 15 :=
-  REVIEWER_2_MAKES_THE_JOKE_PAY_ITS_EVIDENTIARY_BILL FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 FACT.Truth (argument := page16)
+  REVIEWER_2_MAKES_THE_JOKE_PAY_ITS_EVIDENTIARY_BILL FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 FACT.Truth (argument := page16)
 noncomputable def page14 : REVIEWED FACT the_first_card 14 :=
-  REVIEWER_2_ASKS_IF_THE_CLOCK_IS_OBSERVABLE_OR_ASSERTED FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 FACT.Truth (argument := page15)
+  REVIEWER_2_ASKS_IF_THE_CLOCK_IS_OBSERVABLE_OR_ASSERTED FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 FACT.Truth (argument := page15)
 noncomputable def page13 : REVIEWED FACT the_first_card 13 :=
-  REVIEWER_2_ASKS_WHERE_PRESENCE_ACCUMULATES FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 FACT.Truth (argument := page14)
+  REVIEWER_2_ASKS_WHERE_PRESENCE_ACCUMULATES FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 FACT.Truth (argument := page14)
 noncomputable def page12 : REVIEWED FACT the_first_card 12 :=
-  REVIEWER_2_ASKS_IF_OBSERVATION_HAS_A_RECORDED_DIMENSION FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 FACT.Truth (argument := page13)
+  REVIEWER_2_ASKS_IF_OBSERVATION_HAS_A_RECORDED_DIMENSION FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 FACT.Truth (argument := page13)
 noncomputable def page11 : REVIEWED FACT the_first_card 11 :=
-  REVIEWER_2_ASKS_WHAT_MAKES_COMPARISON_MORE_THAN_PARALLEL_NAMING FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 FACT.Truth (argument := page12)
+  REVIEWER_2_ASKS_WHAT_MAKES_COMPARISON_MORE_THAN_PARALLEL_NAMING FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 FACT.Truth (argument := page12)
 noncomputable def page10 : REVIEWED FACT the_first_card 10 :=
-  REVIEWER_2_REQUIRES_THE_PHYSICAL_CLAIM_TO_SHOW_ITS_BASE_FACT FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung10 (argument := page11)
+  REVIEWER_2_REQUIRES_THE_PHYSICAL_CLAIM_TO_SHOW_ITS_BASE_FACT FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument10 (argument := page11)
 noncomputable def page09 : REVIEWED FACT the_first_card 9 :=
-  REVIEWER_2_ASKS_IF_REPRESENTATION_HAS_A_CARRIER_OR_A_NOTATION FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 FACT.Truth (argument := page10)
+  REVIEWER_2_ASKS_IF_REPRESENTATION_HAS_A_CARRIER_OR_A_NOTATION FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 FACT.Truth (argument := page10)
 noncomputable def page08 : REVIEWED FACT the_first_card 8 :=
-  REVIEWER_2_ASKS_WHERE_THE_NUMBER_ACTUALLY_COUNTS FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung08 (argument := page09)
+  REVIEWER_2_ASKS_WHERE_THE_NUMBER_ACTUALLY_COUNTS FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument08 (argument := page09)
 noncomputable def page07 : REVIEWED FACT the_first_card 7 :=
-  REVIEWER_2_ASKS_IF_REPETITION_REPEATS_THE_EXPERIMENT_OR_THE_SENTENCE FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 FACT.Truth (argument := page08)
+  REVIEWER_2_ASKS_IF_REPETITION_REPEATS_THE_EXPERIMENT_OR_THE_SENTENCE FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 FACT.Truth (argument := page08)
 noncomputable def page06 : REVIEWED FACT the_first_card 6 :=
-  REVIEWER_2_ASKS_WHERE_THE_MISSING_EXHIBIT_WENT FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung06 (argument := page07)
+  REVIEWER_2_ASKS_WHERE_THE_MISSING_EXHIBIT_WENT FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument06 (argument := page07)
 noncomputable def page05 : REVIEWED FACT the_first_card 5 :=
-  REVIEWER_2_ASKS_IF_RESIDUE_IS_A_RECORD_OR_A_LEFTOVER_STORY FACT the_first_card rung01 rung02 rung03 rung04 rung05 FACT.Truth (argument := page06)
+  REVIEWER_2_ASKS_IF_RESIDUE_IS_A_RECORD_OR_A_LEFTOVER_STORY FACT the_first_card argument01 argument02 argument03 argument04 argument05 FACT.Truth (argument := page06)
 noncomputable def page04 : REVIEWED FACT the_first_card 4 :=
-  REVIEWER_2_ASKS_IF_ENCODING_KEEPS_A_READ_PATH_TO_THE_MARK FACT the_first_card rung01 rung02 rung03 rung04 FACT.Truth (argument := page05)
+  REVIEWER_2_ASKS_IF_ENCODING_KEEPS_A_READ_PATH_TO_THE_MARK FACT the_first_card argument01 argument02 argument03 argument04 FACT.Truth (argument := page05)
 noncomputable def page03 : REVIEWED FACT the_first_card 3 :=
-  REVIEWER_2_ASKS_IF_COUNTING_COUNTS_A_CARRIER_OR_NAMES_A_CLASS FACT the_first_card rung01 rung02 rung03 FACT.Truth (argument := page04)
+  REVIEWER_2_ASKS_IF_COUNTING_COUNTS_A_CARRIER_OR_NAMES_A_CLASS FACT the_first_card argument01 argument02 argument03 FACT.Truth (argument := page04)
 noncomputable def page02 : REVIEWED FACT the_first_card 2 :=
-  REVIEWER_2_ASKS_WHO_ADMITTED_THE_MARK FACT the_first_card rung01 rung02 FACT.Truth (argument := page03)
+  REVIEWER_2_ASKS_WHO_ADMITTED_THE_MARK FACT the_first_card argument01 argument02 FACT.Truth (argument := page03)
 noncomputable def page01 : REVIEWED FACT the_first_card 1 :=
-  REVIEWER_2_ASKS_IF_IT_ALL_RESTS_ON_A_MARK_OR_ON_CONFIDENCE FACT the_first_card rung01 (argument := page02)
+  REVIEWER_2_ASKS_IF_IT_ALL_RESTS_ON_A_MARK_OR_ON_CONFIDENCE FACT the_first_card argument01 (argument := page02)
 attribute [local instance] page01 page02 page03 page04 page05 page06 page07 page08 page09 page10 page11 page12 page13 page14 page15
   page16 page17 page18 page19 page20 page21 page22 page23 page24 page25 page26 page27 page28 page29 page30 page31 page32 page33
   page34 page35 page36
---| THE ASCENT, ON THE REVIEWS.  The same thirty-six rungs as `theTop`, found by search, on the first card.
+--| THE ASCENT, ON THE REVIEWS.  The same thirty-six arguments as `theTop`, found by search, on the first card.
 noncomputable def theTopOfTheLedger : TYPESET.{0,0,0} FACT the_first_card 36 (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (ULift (Number)))))))))))))))))))))))))))))))))))) := inferInstance
 --| THE SEAT NOBODY SEES.  Pages 29 and 34 were pinned at zero above.  The pin was a frame chosen for something that has
 --| none: the seats belong to the device's own models in the search slots, the causal theory on both pages and the naotrino
 --| on 34, and no argument fixes their level.  Leave the seats free and ask whether the review can tell.  It cannot: at every
 --| level the page is the pinned page, by `rfl`.  A naotrino click.  Haven't seen a naotrino yet.
 noncomputable def page29_at.{a,b,c,d} : REVIEWED FACT the_first_card 29 :=
-  REVIEWER_2_UNDERSTANDS_THEY_DESCRIBE_THE_SAME_DEVICE.{0,d,c,0,0,0,0,0,0,0,0,0,0,b,0,0,0,0,0,0,0,0,0,0,a,0,0,0,0,0,0,0,0,0,0,1,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 (argument := page30)
+  REVIEWER_2_UNDERSTANDS_THEY_DESCRIBE_THE_SAME_DEVICE.{0,d,c,0,0,0,0,0,0,0,0,0,0,b,0,0,0,0,0,0,0,0,0,0,a,0,0,0,0,0,0,0,0,0,0,1,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,0,0,0,d,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 (argument := page30)
 theorem page29_the_seat_is_invisible.{a,b,c,d} : page29_at.{a,b,c,d} = page29 := rfl
 --#print axioms page29_the_seat_is_invisible
 noncomputable def page34_at.{a,b,c,d,e,f,g,h,j,k,l} : REVIEWED FACT the_first_card 34 :=
-  REVIEWER_2_ASSERTS_COMPILING_IS_NOT_EVIDENCE_OF_THE_DESCRIPTION_OF_TWO_DIFFERENT_THINGS.{0,l,k,0,0,0,0,0,0,0,0,0,0,g,0,0,0,0,0,0,0,0,0,0,f,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,k,l,k,0,l,0,j,h,l,k,l,k,l,k,l,k,k,0,e,l,k,l,k,l,k,l,l,k,0,0,d,c,l,k,l,k,l,k,k,l,k,0,0,b,l,k,l,k,l,l,k,l,k,0,0,0,a,0,0,k,0,0,0,0,1,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) (naotrino := this_way_in_FACT) (commuter_pass := that_way_in_FACT) rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung30 rung31 rung32 rung33 rung34 rung35 (argument := page35)
+  REVIEWER_2_ASSERTS_COMPILING_IS_NOT_EVIDENCE_OF_THE_DESCRIPTION_OF_TWO_DIFFERENT_THINGS.{0,l,k,0,0,0,0,0,0,0,0,0,0,g,0,0,0,0,0,0,0,0,0,0,f,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,l,0,0,0,0,k,l,k,0,l,0,j,h,l,k,l,k,l,k,l,k,k,0,e,l,k,l,k,l,k,l,l,k,0,0,d,c,l,k,l,k,l,k,k,l,k,0,0,b,l,k,l,k,l,l,k,l,k,0,0,0,a,0,0,k,0,0,0,0,1,0,0,0,0,0,l,0,0,0,0,0,0,0,0,0,0} FACT the_first_card (flying_spaghetti_monster := A_NOWTRINO_MODEL_OF_FACT) (naotrino := this_way_in_FACT) (commuter_pass := that_way_in_FACT) argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument30 argument31 argument32 argument33 argument34 argument35 (argument := page35)
 theorem page34_the_seat_is_invisible.{a,b,c,d,e,f,g,h,j,k,l} : page34_at.{a,b,c,d,e,f,g,h,j,k,l} = page34 := rfl
 --#print axioms page34_the_seat_is_invisible
 --#print axioms page01
@@ -1405,7 +1405,7 @@ boundary of computation this file runs into: an arbitrary linearization of
 representation has a finite null space, and the number is in it.
 
 ONE THING THIS SECTION USED TO GET WRONG.  It claimed `theTop` existing was the machine
-accepting.  It is not.  The top rung is inhabited in the ACCEPTING and the REJECTING runs
+accepting.  It is not.  The top argument is inhabited in the ACCEPTING and the REJECTING runs
 alike -- seed the manuscript `[T,F,T]` and the trace is well-stepped; seed `[F,F,F,F,F]`
 and it is not, and the ladder resolves either way.  Inhabitation is the tableau being
 well-formed.  Acceptance is `stepOK`, a property OF the trace.  Both verdicts being
@@ -1584,7 +1584,7 @@ theorem any_count_of_the_lengths (count : List FACT → Nat) (h : ∀ tape, coun
 --| off the table and they are the crank's own coefficients: tr = funge·C = the_trace_of_truth_in_the_device, det = (C−T)·C = an_exact_polynomial_description·the_number_of_symbols_that_must_be_written_to_express_this.  So the
 --| quadratic the crank solves IS the zeta denominator, in the unit of the thirteen, and the number it converges to is the
 --| dominant eigenvalue: the growth rate of admissible words, the entropy of the two-coin shift, in cells, times R²/T.
---| Over 𝔽₁ the Frobenius is the identity -- Episode 7, thirty-six rungs, `rfl` -- so the spectrum cannot come from Frobenius.
+--| Over 𝔽₁ the Frobenius is the identity -- Episode 7, thirty-six arguments, `rfl` -- so the spectrum cannot come from Frobenius.
 --| It comes from the only non-identity map the device has: the click.
 def the_click_table : (Nat × Nat) × (Nat × Nat) :=
   ((readers_experience.the_macguffin, the_dimensions_of_universe), (readers_experience.the_macguffin, readers_experience.the_macguffin))
@@ -4251,10 +4251,10 @@ theorem the_argument_counted_from_the_inferred_end :
       ∧ episode8_description.length - readers_experience.the_fencepost_bug = 105 := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 --#print axioms the_argument_counted_from_the_inferred_end
---| THE LAST RESIDUE AND THE READING.  Lay the cells along the constructs of Episodes 1 to 5, three to a rung (the class, the
---| inductive, the structure), thirty-seven rungs and a hundred and eleven places, with the computer program the inductive after
+--| THE LAST RESIDUE AND THE READING.  Lay the cells along the constructs of Episodes 1 to 5, three to a argument (the class, the
+--| inductive, the structure), thirty-seven arguments and a hundred and eleven places, with the computer program the inductive after
 --| LOGICAL.  The residue after thirty-seven steps is a hundred and three, the press; the last reading, the inferred end, is three;
---| together a hundred and six, the first place of the thirty-sixth rung: COMPILED, where the comparison will not take ≤.  On the
+--| together a hundred and six, the first place of the thirty-sixth argument: COMPILED, where the comparison will not take ≤.  On the
 --| slip, and not past it.  Leave the computer program out and the same hundred and six is one place past.
 theorem the_last_residue_and_reading_land_on_the_slip :
     ((the_steps_of_the_argument.take 37).flatten).length = 103
@@ -4264,8 +4264,8 @@ theorem the_last_residue_and_reading_land_on_the_slip :
       ∧ 3 * 37 = 111 := by
   refine ⟨rfl, rfl, rfl, rfl, rfl⟩
 --#print axioms the_last_residue_and_reading_land_on_the_slip
---| THE FLIP BIT.  The rungs close on the third rotation; the quarter turn closes on the fourth.  Read the hundred and six
---| places three to a rung and the pointer opens a rung; read them as quarter turns and it is half a turn, minus one.  The
+--| THE FLIP BIT.  The arguments close on the third rotation; the quarter turn closes on the fourth.  Read the hundred and six
+--| places three to a argument and the pointer opens a argument; read them as quarter turns and it is half a turn, minus one.  The
 --| computer program's place, ninety-eight, is minus one too.  The inferred place, a hundred and twelve, is the first where
 --| both come home.
 theorem the_quarter_walk_repeats_every_four_times (n k : Nat) :
@@ -4898,50 +4898,50 @@ theorem the_walls_print_the_reading :
 section all_the_clicks
 open the_representation
 
---| ALL THE CLICKS.  Every rung that compiled, as a FACT: the truth is that its type is inhabited, the click is the term.
+--| ALL THE CLICKS.  Every argument that compiled, as a FACT: the truth is that its type is inhabited, the click is the term.
 --| A fact can be minted only after the code compiles; the click is the compile.  Read on the card between, every one of them
 --| is the same account as the truth.
 def IT_COMPILES (α : Sort u) (term : α) : FACT := { truth := Nonempty α, click := .isTrue ⟨term⟩ }
 noncomputable def admitted_between : ADMISSIBLE (CarrierProcess FACT) the_card_between := inferInstance
 noncomputable def the_clicks : List FACT :=
-  [IT_COMPILES _ rung01,
-   IT_COMPILES _ rung02,
-   IT_COMPILES _ rung03,
-   IT_COMPILES _ rung04,
-   IT_COMPILES _ rung05,
-   IT_COMPILES _ rung06,
-   IT_COMPILES _ rung07,
-   IT_COMPILES _ rung08,
-   IT_COMPILES _ rung09,
-   IT_COMPILES _ rung10,
-   IT_COMPILES _ rung11,
-   IT_COMPILES _ rung12,
-   IT_COMPILES _ rung13,
-   IT_COMPILES _ rung14,
-   IT_COMPILES _ rung15,
-   IT_COMPILES _ rung16,
-   IT_COMPILES _ rung17,
-   IT_COMPILES _ rung18,
-   IT_COMPILES _ rung19,
-   IT_COMPILES _ rung20,
-   IT_COMPILES _ rung21,
-   IT_COMPILES _ rung22,
-   IT_COMPILES _ rung23,
-   IT_COMPILES _ rung24,
-   IT_COMPILES _ rung25,
-   IT_COMPILES _ rung26,
-   IT_COMPILES _ rung27,
-   IT_COMPILES _ rung28,
-   IT_COMPILES _ rung29,
-   IT_COMPILES _ rung30,
-   IT_COMPILES _ rung31,
-   IT_COMPILES _ rung32,
-   IT_COMPILES _ rung33,
-   IT_COMPILES _ rung34,
-   IT_COMPILES _ rung35,
-   IT_COMPILES _ rung36,
-   IT_COMPILES _ rung37,
-   IT_COMPILES _ rung38,
+  [IT_COMPILES _ argument01,
+   IT_COMPILES _ argument02,
+   IT_COMPILES _ argument03,
+   IT_COMPILES _ argument04,
+   IT_COMPILES _ argument05,
+   IT_COMPILES _ argument06,
+   IT_COMPILES _ argument07,
+   IT_COMPILES _ argument08,
+   IT_COMPILES _ argument09,
+   IT_COMPILES _ argument10,
+   IT_COMPILES _ argument11,
+   IT_COMPILES _ argument12,
+   IT_COMPILES _ argument13,
+   IT_COMPILES _ argument14,
+   IT_COMPILES _ argument15,
+   IT_COMPILES _ argument16,
+   IT_COMPILES _ argument17,
+   IT_COMPILES _ argument18,
+   IT_COMPILES _ argument19,
+   IT_COMPILES _ argument20,
+   IT_COMPILES _ argument21,
+   IT_COMPILES _ argument22,
+   IT_COMPILES _ argument23,
+   IT_COMPILES _ argument24,
+   IT_COMPILES _ argument25,
+   IT_COMPILES _ argument26,
+   IT_COMPILES _ argument27,
+   IT_COMPILES _ argument28,
+   IT_COMPILES _ argument29,
+   IT_COMPILES _ argument30,
+   IT_COMPILES _ argument31,
+   IT_COMPILES _ argument32,
+   IT_COMPILES _ argument33,
+   IT_COMPILES _ argument34,
+   IT_COMPILES _ argument35,
+   IT_COMPILES _ argument36,
+   IT_COMPILES _ argument37,
+   IT_COMPILES _ argument38,
    IT_COMPILES _ the_crossing_between,
    IT_COMPILES _ admitted_between,
    IT_COMPILES _ theTop,
@@ -4989,12 +4989,12 @@ theorem every_rung_is_the_truth : ∀ f ∈ the_clicks, Quot.mk same_click f = Q
 theorem the_clicks_count : the_clicks.length = 78 := rfl
 --#print axioms every_rung_clicks
 --#print axioms every_rung_is_the_truth
---| The clicks' own cost, apart from the rungs: a compiled term of any type, minted and identified.
+--| The clicks' own cost, apart from the arguments: a compiled term of any type, minted and identified.
 theorem a_compile_is_the_truth (α : Sort u) (t : α) :
     Quot.mk same_click (IT_COMPILES α t) = Quot.mk same_click FACT.Truth := Quot.sound rfl
 --#print axioms a_compile_is_the_truth
 --| The inferences, as clicks: the quartic, one way and both ways, and the freeze on the device's own step, each minted the way
---| a rung is minted, and each the same account as the truth.
+--| a argument is minted, and each the same account as the truth.
 def the_inferences : List FACT :=
   [IT_COMPILES _ the_quartic_is_homogeneous_of_degree_five,
    IT_COMPILES _ the_quartic_less_its_factors,
@@ -5065,13 +5065,13 @@ theorem the_identity_does_not_click : the_click the_identity_with_the_laboratory
 --#print axioms every_proposal_clicks
 --#print axioms every_proposal_is_the_truth
 --#print axioms the_identity_does_not_click
---| FOUND A BUG.  The compiled rung's comparison will not take ≤: the two numbers must be different, the output less than the
+--| FOUND A BUG.  The compiled argument's comparison will not take ≤: the two numbers must be different, the output less than the
 --| expectation.  Here it is with the tolerance written in.  The reading's upper wall sits below the laboratory's band, a whole
 --| standard uncertainty down from its value: strictly less, so not the constant.  There is a bug in the code, demonstrably.
 theorem the_output_is_less_than_the_expectation :
     the_high_reading.1 * 10 ^ 9 < (the_laboratory - 21) * the_high_reading.2 := by decide +kernel
 --#print axioms the_output_is_less_than_the_expectation
---| THE SLIP, FOUND.  The day's receipts, minted as rungs are minted: the tapes laid on the constructs, the flip bit, the head
+--| THE SLIP, FOUND.  The day's receipts, minted as arguments are minted: the tapes laid on the constructs, the flip bit, the head
 --| and its mass, the asymptote, the coins that do not compare, Pythagoras, the two norms, the reader's test, and the bug.
 def the_slip_found : List FACT :=
   [IT_COMPILES _ the_last_residue_and_reading_land_on_the_slip,
@@ -5161,14 +5161,14 @@ theorem the_clicks_never_read_it : the_click_pair.2 ≠ 0 := by
 end all_the_clicks
 
 --| THE MEMO, AND THE CUT.  These belong beside the card between, and sit here because they read the walk, the clicks and the
---| INFERRED rung, all of which come later than the card.  The card between holds a slot it never reads.  Fold a tape onto the
+--| INFERRED argument, all of which come later than the card.  The card between holds a slot it never reads.  Fold a tape onto the
 --| slot and the record is the tape with the slot on the end; deduct the slot and the reader is the length.  Then the walk
 --| through the card between IS the walk already written for the FACT card: read, not run again.  That is the base case the
 --| search was missing.  Asked to run it again, the kernel walked until it was stopped at ninety-two gigabytes.
 section the_memo_and_the_cut
 open the_representation
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 rung36
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35 argument36
 
 theorem peano_fold (q : Number) : ∀ t : List FACT, (t.foldr Number.one q).peano = t ++ q.peano
   | [] => rfl
@@ -5201,8 +5201,8 @@ theorem the_card_between_never_reads_it :
 --| one is a cell and the other is three.  Deal each as the quarter of a card marked SAME_DIFFERENCE and hand it to the review
 --| where the record begins.  The measure sees one deck: both read the same walk.  The count sees two: their quarters differ.
 --| Nothing here is cut into pieces that cannot be measured, so nothing here bills choice.  The pieces that would are not written.
-noncomputable def the_conclusion : Closure := rung37.same_difference.your_conclusion
-noncomputable def the_alpha : Closure := rung37.α
+noncomputable def the_conclusion : Closure := argument37.same_difference.your_conclusion
+noncomputable def the_alpha : Closure := argument37.α
 theorem the_conclusion_is_one_cell : the_conclusion.infer.length = 1 := rfl
 theorem the_alpha_is_three_cells : the_alpha.infer.length = 3 := rfl
 def tapeNumber : List FACT → Number
@@ -5238,13 +5238,13 @@ theorem two_decks_to_the_count : deck_one.quarter.peano.length ≠ deck_two.quar
 --#print axioms two_decks_to_the_count
 
 --| SAME DIFFERENCE.  INFERRED compares its two closures by `inferred?`, which is `≤`: the interpretation, inferred from the
---| pair (the constant, the gawk at it), against α, constant ≤ real.  Dealt on rung 37 the comparison clicks, and it clicks
+--| pair (the constant, the gawk at it), against α, constant ≤ real.  Dealt on argument 37 the comparison clicks, and it clicks
 --| back: every cell of the constant clicks, so the order never flips, and the slips are True and True.  The device reads
 --| the order both ways.  That the ≤ runs one way is the knower's.
 set_option maxHeartbeats 400000 in
 theorem the_knower_reads_one_way : the_knower.inferred? the_conclusion the_alpha := by
   show Closure.le the_conclusion the_alpha
-  unfold the_conclusion the_alpha the_representation.rung37
+  unfold the_conclusion the_alpha the_representation.argument37
   simp only [assembly_instructions.«ITS_YOU_!!», Closure.le]
   refine Or.inl ⟨Or.inl trivial, (trivial : True), ?_, id⟩
   show Bullshit.le _ _
@@ -5255,7 +5255,7 @@ theorem the_knower_reads_one_way : the_knower.inferred? the_conclusion the_alpha
 set_option maxHeartbeats 400000 in
 theorem the_device_reads_it_back : the_knower.inferred? the_alpha the_conclusion := by
   show Closure.le the_alpha the_conclusion
-  unfold the_conclusion the_alpha the_representation.rung37
+  unfold the_conclusion the_alpha the_representation.argument37
   simp only [assembly_instructions.«ITS_YOU_!!», Closure.le]
   refine Or.inl ⟨Or.inl trivial, (trivial : True), ?_, id⟩
   show Bullshit.le _ _
@@ -5268,7 +5268,7 @@ theorem the_two_closures_click :
 --#print axioms the_knower_reads_one_way
 --#print axioms the_device_reads_it_back
 --#print axioms the_two_closures_click
---| THE INFERRED MASS GAP.  The knower's conclusion on rung 37 has no defining equation; it is one cell, and the device reads
+--| THE INFERRED MASS GAP.  The knower's conclusion on argument 37 has no defining equation; it is one cell, and the device reads
 --| its order against α both ways.  Name it.  The whole action of light and matter moves with the knower only through β: two
 --| knowers who choose two βs read the same matter, the same squares, and actions that differ by the difference of the βs times
 --| the squares, nothing else.  What β is, the knower infers.
@@ -5986,7 +5986,7 @@ end readers_interpretation_of_the_experience
 
 --| THE READER'S INTERPRETATION, CARRYING A PAIR.  The same experience dealt on a box that holds two carriers at once, the
 --| Cartesian product of two FACT cards.  The card is the same face, the mark is marked field for field, and the crossing
---| deals rung 1 by `rfl`: nothing in the record cares how many carriers the box holds.  Read through the slot it deducts,
+--| deals argument 1 by `rfl`: nothing in the record cares how many carriers the box holds.  Read through the slot it deducts,
 --| the pair prints the one number, the same natural as the single card -- two carriers, one number, read not run again.
 --| And the tally the pair carries can sit in either carrier: swap them and every reader of the tally reads the same.  Which
 --| carrier holds the count is a choice no reader of the count can make.
@@ -5999,7 +5999,7 @@ instance the_mark_on_the_pair : DISTINGUISHABLE TwoCarriers the_pair_between :=
 instance : Inhabited (DISTINGUISHABLE.symbol the_pair_between) := instInhabitedProp
 noncomputable def the_crossing_on_the_pair :=
   STEP1_NAME_THE_LEDGER_AND_MARK_IT_WITH_THE_SYMBOL_OF_THE_NOWTRINO TwoCarriers the_pair_between the_first_card FACT.Truth
-theorem the_pair_deals_rung01 : the_crossing_on_the_pair = rung01 := rfl
+theorem the_pair_deals_rung01 : the_crossing_on_the_pair = argument01 := rfl
 noncomputable def nowtrino          := the_mark_on_the_pair
 noncomputable def nowtrino_model    := A_CAUSAL_THEORY TwoCarriers the_pair_between
 noncomputable def nowtrino_detector := the_crossing_on_the_pair
@@ -6102,10 +6102,10 @@ theorem the_number_is_computed_from_naturals (c : CarrierProcess FACT) :
 --#print axioms every_carrier_reads_a_natural
 --#print axioms the_number_is_computed_from_naturals
 end readers_interpretation_of_the_pair
---| THE CONSTRUCTS, AS DATA.  The hundred and twelve constructs of Episodes One to Five, three to a rung, the computer program the
---| logical rung's data type, the inferred rung last.  Each name below is resolved against the declaration it names when this
+--| THE CONSTRUCTS, AS DATA.  The hundred and twelve constructs of Episodes One to Five, three to a argument, the computer program the
+--| logical argument's data type, the inferred argument last.  Each name below is resolved against the declaration it names when this
 --| file is read, so a name that does not exist cannot be written here.  The places are then checked: the fact first, the computer
---| program ninety-eighth, the press a hundred and third, the compiled rung a hundred and sixth, the inferred rung last.
+--| program ninety-eighth, the press a hundred and third, the compiled argument a hundred and sixth, the inferred argument last.
 def the_constructs : List Lean.Name :=
   [``Measurement.FACT,
    ``Measurement.Number,
@@ -6228,7 +6228,7 @@ theorem the_constructs_are_laid_three_to_a_rung :
       ∧ the_constructs[111]? = some ``Measurement.INFERRED := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 --| ROW AND CELL.  The hundred and five rows laid on the hundred and five cells past the fencepost, in order: row k on place k + 1.
---| The first row meets the number, the last the compiled rung.  A count, written down; what a row says about its cell is not checked.
+--| The first row meets the number, the last the compiled argument.  A count, written down; what a row says about its cell is not checked.
 def the_rows_on_the_cells : List (Nat × Lean.Name) :=
   (List.range 105).map fun k => (k + 1, the_constructs.getD (k + 1) .anonymous)
 theorem the_rows_meet_the_cells :
@@ -6258,8 +6258,8 @@ theorem the_rows_meet_the_cells :
 --|   OBSERVED and PRESENT, make it
 --|   PHYSICALLY COMPARABLE to a REPRESENTABLE NUMERIC REPEATABLE BINARY RESIDUE ENCODED with COUNTABLE ADMISSIBLE symbols
 --|   that are DISTINGUISHABLE.
---| Thirty-seven rungs, every one, from the inferred end down to the first, and the fact beneath them unspoken.  Fourteen
---| rungs of the same, then the turn at the fifteenth, then twenty-two of the meter.  Spoken, three pairs are turned for the
+--| Thirty-seven arguments, every one, from the inferred end down to the first, and the fact beneath them unspoken.  Fourteen
+--| arguments of the same, then the turn at the fifteenth, then twenty-two of the meter.  Spoken, three pairs are turned for the
 --| grammar.  The first line is the reader's inference, and its first twenty-four places are paid: the crank's point lies
 --| in the halving's bracket, under one place.  A thing is the
 --| same as itself by rfl.  Where the two sides part, at truth and science, nothing here is claimed.
@@ -6353,7 +6353,7 @@ theorem on_the_devices_links_the_square_is_wilsons :
 --#print axioms the_rows_meet_the_cells
 --#print axioms the_doubler_is_the_knowers_diagonal
 --#print axioms on_the_devices_links_the_square_is_wilsons
---| THE SLIP, PLACED.  The argument's cells, a hundred and six, land on the place of that number in the list: the compiled rung.
+--| THE SLIP, PLACED.  The argument's cells, a hundred and six, land on the place of that number in the list: the compiled argument.
 theorem the_slip_is_placed_by_receipt :
     episode8_description.length = 106
       ∧ the_constructs[episode8_description.length - 1]? = some ``Measurement.COMPILED := by
@@ -6378,8 +6378,8 @@ theorem the_frame_is_slip_free (r x y : Int) : (r * r * x) * y = (r * r * y) * x
   rw [Int.mul_assoc (r * r) x y, Int.mul_assoc (r * r) y x, Int.mul_comm x y]
 --#print axioms one_fact_compiled_and_executed
 --#print axioms the_frame_is_slip_free
---| THE TRIAL OF JARS.  The rung that compares jars by their colors only is dealt and clicks with the rest (every_rung_clicks,
---| rung 15); the jars sorted by it:
+--| THE TRIAL OF JARS.  The argument that compares jars by their colors only is dealt and clicks with the rest (every_rung_clicks,
+--| argument 15); the jars sorted by it:
 --| one fact compiled and executed, the frame unmoved, the square that halves the slip.
 def the_trial_of_jars : List FACT :=
   [IT_COMPILES _ one_fact_compiled_and_executed,
@@ -6396,7 +6396,7 @@ theorem the_trial_of_jars_reaches_same_difference :
   intro f hf
   exact Quot.sound ((List.all_eq_true.mp the_jar_of_the_jars_clicks f hf).trans same_difference_is_a_click.symm)
 --#print axioms the_trial_of_jars_reaches_same_difference
---| FOUND A BUG, CALLED.  The compiled rung's comparison is the order on preprints, and nothing called it.  Call it.  The device's
+--| FOUND A BUG, CALLED.  The compiled argument's comparison is the order on preprints, and nothing called it.  Call it.  The device's
 --| preprint is the satire: a result whose stimulus and response are both the fact zero.  The laboratory's preprint is a result
 --| whose response is the identity with the laboratory, the one fact that clicks false, and whose proposition is the output less
 --| than the expectation.  Read through the order on preprints: the satire comes before the laboratory, and the laboratory
@@ -6558,7 +6558,7 @@ theorem at_every_turn_the_crank_is_not_below_the_low_wall (c m n : Nat) (s : Nat
 --#print axioms after_any_turn_the_halving_holds_the_root
 --#print axioms at_every_turn_the_crank_is_not_below_the_low_wall
 --| THE FOURTH COMMUTATOR.  The author's, 16 November 2026: the fourth commutator is the order of the interpretation, the
---| inferred rung's same difference, the knower's constant compared to the experience.  The order of the two coins is the
+--| inferred argument's same difference, the knower's constant compared to the experience.  The order of the two coins is the
 --| click table itself.  It is the same and one way: the stays, and the arm false on true.  Read both ways it is the same
 --| and nothing else.  One way and not back is false on true alone: the arm of Maxwell and Dirac.  Back and not one way is
 --| true on false alone: the arm of Schroedinger, the one that is false.  In the device the order reads both ways, so the
@@ -6889,7 +6889,7 @@ theorem the_one_that_is_always_left (m : Nat) : 1 ≤ what_is_left 360 (the_cran
 --#print axioms the_one_that_is_always_left
 --| AREA, TRACKED DOWN.  The author's, 16 November 2026: the three numbers of the residual are inductives of the device;
 --| thirty-six is Closure, and thirteen and eighteen are Area and Abstraction; Area is just a count of counts.  Of the
---| thirty-six inductives of the five episodes, in the order of the rungs, Area stands thirteenth, Abstraction eighteenth
+--| thirty-six inductives of the five episodes, in the order of the arguments, Area stands thirteenth, Abstraction eighteenth
 --| and Closure last.  And the thirteen is a count of counts.  Take as many tapes from the inferred end as Stokes's tape is
 --| long, four; their lengths are three, five, three and two; a tape of tapes is as long as its lengths summed; thirteen.
 --| An area: so many panels, each so high.  Area's own reading, the Riemann sum, counts its cells the same way.

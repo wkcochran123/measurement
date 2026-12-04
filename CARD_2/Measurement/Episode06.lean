@@ -11,17 +11,17 @@ __EPISODE 6__: _The Trick_
 
 (c) 2026. All rights reserved.
 
- lake build Measurement.Episode06
+lake build Measurement.Episode06
 
 **WOULD I LIE?**
 I am not a fraud. I'm showing you the trick.
 -/
 
-namespace NOT_IN_MEASUREMENT_AND_NEVER_USED
+namespace BEWARE_OF_THE_LEOPARD
 
 def α := true --| _rofl_, another coin on the data page.  This one is NOT in Measurement, though.
 
---| This is a wholey curious behavior that lets the compiler hold T=F in its AST=true.
+--| This is a wholly curious behavior that lets the compiler hold T=F in its AST=true.
 theorem true_eq_false :
     Subsingleton α = Subsingleton (¬ α) := by
   apply propext
@@ -31,8 +31,8 @@ theorem true_eq_false :
 --| there. This is as close as I can get Lean to see it. Except this means utter nonsense. Lean agrees that to have 1 proof, it needs to understand
 --| enough of what the proof is to say I can also have 0 proofs.
 
---| Or, as the compiler sees it, for the fencepost problem _to fail to exist_, any representation is necessarily Poincaré. I think I can I think of
---| twelve fenceposts holding up numerical simulation.
+--| Or, as the compiler sees it, for the fencepost problem _to fail to exist_, any representation is necessarily Poincaré. I think I can of
+--| twelve fenceposts holding up numerical simulation:
 
 --| There is only 1 truth: Reflection
 --| There is only 1 triangle: ABC
@@ -64,4 +64,4 @@ theorem true_eq_false :
 --| I am just a busking mathematician doing card tricks in the subway. I can do parties, meetings, and general scientific presentations. CV available
 --| upon request.
 
-end NOT_IN_MEASUREMENT_AND_NEVER_USED
+end BEWARE_OF_THE_LEOPARD
