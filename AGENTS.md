@@ -149,7 +149,13 @@ it; `deal_rung` pins universe seats and may not accept a binder.
   condition at a cut (a Robin condition; standard); by the one-loop formula
   for the electron's screening the printed value sits at a probe of about
   1.15 electron masses (computed in conversation from memory of the
-  formula; the laboratory's value is not in the Lean). Nothing is sealed
+  formula; the laboratory's value is not in the Lean). Recomputed in
+  scratch, 5 December 2026, by numerical integration of the one-loop
+  spacelike formula, checked against its small and large limits: 1.1496
+  electron masses. The abstract says so in the author's words (5 December
+  2026): "the energy required to get that value is 1.15 the rest mass of
+  the electron." It is the same miss as the 1.80 parts in ten thousand,
+  said as an energy; do not set a second comparison beside it. Nothing is sealed
   or tested. A Richardson extrapolation toward the laboratory's value
   counts only if h and the order are fixed before the arithmetic.
 - Three readings, inline (3 December 2026; Episode 13, section
@@ -259,7 +265,128 @@ it; `deal_rung` pins universe seats and may not accept a binder.
   with known difficulties. No crossover, mass or acceleration scale is
   worked out on the device. Never tell a visitor the device predicts
   rotation curves.
-- `lake build Measurement.Episode13` builds (3 December 2026).
+- The opening put in order (4 December 2026; the file before is
+  `tmp/Episode13-before-the-rationals-2026-12-04.lean`). After the
+  integers, inside `the_table`: `taste_of_your_whiskey`, `the_rite` and the
+  four Measurements of `a_spinor_appears`, moved up. After `end the_table`:
+  `face_down`, and the sections `the_natural_and_the_rational_decoded` and
+  `every_ratio_by_one_over_this_and_one_over_that`, moved up; then
+  `the_table` reopened. One theorem stayed behind in a new section
+  `the_hand_and_its_metaphor`. The author renamed
+  `the_meaning_of_propositional_extensionality_is_metaphoric` to
+  `metaphorically_speaking_of_course`.
+- The author, the same day: "a ratio is just an isomorphism, not a pair of
+  numbers. it is a single number." The device's ratio is Episode 1's
+  `Rational`, decoded in Episode 13. Claude added a rationals section and a
+  complex section built on `Meanings.Ratio` (a pair, declared outside the
+  Episodes); the author rejected both and they were removed. Do not build
+  number systems on `Meanings` structures or as pairs. Beside it: every
+  lemma of Lean's about `Rat.divInt`, and so Meanings'
+  `ratioCorrespondence`, bills `Classical.choice` (printed in scratch).
+- The rite's product on the device's integers (4 December 2026; Episode
+  13, in `the_rite` after `do_the_rite`; the file before is
+  `tmp/Episode13-before-the-product-on-the-device-2026-12-04.lean`). The
+  author named the pair `xzibit_a_rational_argument` (`Int × Int`), its
+  seats `if_the_following_holds` and `then_the_previous_is_true`, the
+  pass-through `it_is_simply_the_case_that` (handed to `simp`), and the
+  mirror `godel_got_dunked_on`; declared: "the int is the argument
+  number." At the author's word: `the_absurd_product_on_the_device` (the
+  same formula on a pair of `an_interpretation`),
+  `the_meaning_of_the_absurd_product` (multiply then read is read then
+  multiply, by `the_meaning_of_multiplication`), `the_meaning_of_the_dunk`,
+  `every_rational_argument_is_what_some_card_means`,
+  `do_the_rite_on_the_device`, `one_and_two_by_three_and_four`. `propext`
+  and `Quot.sound`; a control (ten as eleven) was refused in scratch.
+  These names and margins are Claude's. Nothing joins an `Int` to the
+  argument standing at that number.
+- `do_the_rite` rearranged (4 December 2026, at the author's word; the
+  file before is `tmp/Episode13-before-the-rite-rearranged-2026-12-04.lean`).
+  `the_vector_of` and `the_operator_of` name the two numbers, and
+  `do_the_rite` reads: any argument is a root of its vector and its
+  operator, and so is its dunk. The statement is the old one by unfolding,
+  so its four callers were not touched.
+  `the_vector_is_their_sum_and_the_operator_is_their_product`: the vector
+  is the first seat of the argument and its dunk added (by the author's
+  `if_we_addition_follows_logically`), the operator the first seat of the
+  argument by its dunk, with nothing in the second seat of either.
+  `propext` and `Quot.sound` (printed in scratch on a copy); a control (the
+  operator as the argument by itself) was refused. The three names are
+  Claude's.
+- The argument as a table (4 December 2026, at the author's word; in
+  `the_rite` after the theorem above; the file before is
+  `tmp/Episode13-before-the-argument-as-a-table-2026-12-04.lean`). The
+  author: the absurd product "is the operation ... x^t (1 alpha || 1 1) y",
+  then "sqrt (alpha)". `the_table_an_argument_is` puts an argument on
+  Episode 12's `the_table_of`: the first seat on the diagonal, the round
+  trip by the second seat in one corner, the second seat in the other.
+  `one_and_one_is_one_and_the_round_trip_over_one_and_one`;
+  `multiply_the_arguments_or_multiply_the_tables` (the absurd product is
+  `the_table_product`);
+  `the_vector_is_the_trace_and_the_operator_is_the_determinant` (by `rfl`);
+  `the_dunk_is_the_adjugate`;
+  `nothing_and_one_by_itself_is_the_round_trip`;
+  `the_second_seat_is_how_much_of_the_root`. No more than `propext` and
+  `Quot.sound` (printed in scratch); a control (the round trip in the
+  other corner) was refused. Say with it: the root itself is never
+  written, so the single-number form with the root in it is not a theorem
+  and cannot be one on the integers. Names and margins are Claude's.
+- The author, 5 December 2026 (declared): "all of the experiments are
+  unnecessary for the description of the device. nice for some history of
+  the device, but provide no LOGICAL reinforcment of the argument. only the
+  stuff IN THE DEVICE is IN THE INSTRUCTIONS. THE DEVICE is ONLY
+  CARD_2/Mea*/*.lean. The Meanings are the metaphors used in this book."
+  So: do not offer an experiment as support for the argument; `Meanings`
+  is metaphor, not device.
+- The abstract (`pdfs/volume/abstract.tex`, untracked; rewritten 5 December
+  2026 and again by the author on 6 December, bound into
+  `INSTRUCTIONS.pdf`; backups in `tmp/`). Its order: the logical argument
+  (NAND, modus ponens, a mark permitted and not assumed, FACT), ended by
+  `\qed`; "Read as mathematics" (the device; the things said to be checked:
+  two rules and three of four outcomes, one bit and the counterfactual, any
+  finite sequence written into the last step with a reductio, and the
+  fourth state as the description of the theorem prover; the miss of 1.80
+  parts in ten thousand); "Read physically" (the author's sentence on the
+  Flying Spaghetti Monster and the present under the tree, what the open
+  bit is called, the 1.15 rest masses, pattern or coincidence); the
+  puzzle's object; a box on differential equations. At the author's word it
+  does not mention the author or the experiments. The rest of the volume
+  still does both. As bound on 6 December it says "four further things" and
+  has two paragraphs opening "Third" and one typo ("desribed"); these are
+  the author's text and were not touched. Say with it: that the fourth
+  state is the description of the theorem prover is an inference on the
+  page, not a receipt; the device's receipts beside it are Episode 12's
+  `the_frinkahedron_drops_the_inside` and Episode 13's
+  `the_reader_never_sees_a_false_and_the_knower_can`.
+- The volume's front (5 December 2026, at the author's word; sources
+  untracked in `pdfs/volume/`): Abstract; "The Common Understanding of the
+  Universe" (`introduction.tex`); "The Device of John Henry"
+  (`preface.tex`); the Hamiltonian essay (`essay.tex`); "The Game of
+  Confidence" (`braid.tex`); Contents; the note on references.
+- The last front essay, "The Game of Confidence" (`braid.tex`; the
+  author's, 6 December 2026). It replaced Claude's draft of 5 December,
+  "The Braided Presentation of Metarecursive Structure", which is not in
+  `tmp/` and is in the bound volume backed up as
+  `tmp/INSTRUCTIONS-before-the-game-of-confidence-2026-12-06.pdf`. The new
+  essay is a first-person homage to Hofstadter and a short dialogue (the
+  Tortoise played by the Lean compiler): two games on one table, pattern
+  and repetition, confidence as what the trick lacks, "I can only tell the
+  difference between 0 and 1", and an audience that gasps. The author, of
+  the audience: "introducing a level between the reader and the chorus."
+  It cites nothing, so the Hofstadter and Carroll entries in `preface.bib`
+  are unused. Still the author's, declared, from the day before and no
+  longer in the volume's text: cups and balls and three-card monte "have
+  been conflated from the start"; "the unstitching of that metaphor is the
+  puzzle box and the willingness for the audience to play along with a
+  mixed metaphor is the T=F"; "pattern repetition both none is not
+  possible. except that it is in one case, when the pattern is repetition.
+  that is the braid"; "this is zeno, cantor, turing, and godel. in that
+  order"; and the thesis, "The removal of division by zero arguments
+  through application of a polynomial projection cannot be detected by
+  continuum operations of differentiation or integration", where the
+  projection is a basis decomposition and the arguments are rational
+  functions with holes. "Cromulence" is never to be defined. The device
+  holds no crossing and no rational function with a hole.
+- `lake build Measurement.Episode13` builds (4 December 2026).
 - The author renamed much of Episode 13's opening on 2 to 3 December: `Area`
   is abbreviated five ways (`Card`, `Length`, `PhysicalValue`,
   `PolynomialEvaluation`, `QEDEquationDescription`), all one type to Lean.

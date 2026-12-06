@@ -496,7 +496,7 @@ theorem the_meaning_of_multiplication (p q : an_interpretation) : pick_some_mean
 theorem the_integral_meaning_of_a_number (a_number : Area) : pick_some_meaning (assume a_number) = (compute_the_length_of a_number : Int) := by
   show ((compute_the_length_of a_number : Nat) : Int) - ((compute_the_length_of ast₀ : Nat) : Int) = _
   rw [show compute_the_length_of ast₀ = 0 from rfl]; omega
-theorem the_meaning_of_propositional_extensionality_is_metaphoric (p q : an_interpretation) : by_propositional_extension p q ↔ pick_some_meaning p = pick_some_meaning q := by
+theorem metaphorically_speaking_of_course (p q : an_interpretation) : by_propositional_extension p q ↔ pick_some_meaning p = pick_some_meaning q := by
   simp only [by_propositional_extension, apparent_sameness_clicks_with_the_compiler, the_trick_to_addition, pick_some_meaning]
   constructor <;> intro h <;> omega
 end an_interpretation
@@ -525,22 +525,577 @@ def a_proof_of (the_existence_of_this_integer : Int) : an_interpretation :=
   | .ofNat n   => assume (some_proof_of_length n)
   | .negSucc n => - assume (some_proof_of_length (n + 1))
 
-theorem a_proof_of_the_meaning_of_quotient_soundness (int_could_mean_integral : Int) :
-               pick_some_meaning (a_proof_of int_could_mean_integral) = int_could_mean_integral := by
-  cases int_could_mean_integral with
+theorem is_obviously_an_integer (some_number : Int) :
+               pick_some_meaning (a_proof_of some_number) = some_number := by
+  cases some_number with
   | ofNat n   => rw [a_proof_of, the_integral_meaning_of_a_number, some_proof_of_length_is_as_long_as_asked]; rfl
   | negSucc n => rw [a_proof_of, the_meaning_of_negation, the_integral_meaning_of_a_number, some_proof_of_length_is_as_long_as_asked]; rfl
 
 instance : Meanings.looks_like_ℤ_to_lean an_interpretation where
   balance      := pick_some_meaning
   deal         := a_proof_of
-  balance_deal := a_proof_of_the_meaning_of_quotient_soundness
+  balance_deal := is_obviously_an_integer
   adds         := the_meaning_of_addition
   negates      := the_meaning_of_negation
   subtracts    := the_meaning_of_subtraction
   multiplies   := the_meaning_of_multiplication
 --| And their friends, the Integers (tm)!
 --| (wait for applause)
+
+def an_arbitrary_logical_term (this_could_be_true : Bool) : an_interpretation :=
+  if this_could_be_true then
+    an_interpretation.assume ast₁
+  else
+    - an_interpretation.assume ast₁
+
+abbrev xzibit_a_rational_argument := (Int × Int)
+abbrev if_the_following_holds (some_argument: xzibit_a_rational_argument)    := some_argument.1
+abbrev then_the_previous_is_true (some_argument: xzibit_a_rational_argument) := some_argument.2
+theorem it_is_simply_the_case_that (some_argument : xzibit_a_rational_argument) :
+    if_the_following_holds some_argument = some_argument.1 ∧ then_the_previous_is_true some_argument = some_argument.2 := ⟨rfl, rfl⟩
+
+section the_rite
+open readers_interpretation_of_the_experience the_representation
+
+def godel_got_dunked_on (an_argument : xzibit_a_rational_argument) : xzibit_a_rational_argument :=
+                                                            (if_the_following_holds an_argument, - then_the_previous_is_true an_argument)
+def what_if_zero_exists_because (an_argument : xzibit_a_rational_argument) : xzibit_a_rational_argument := (if_the_following_holds an_argument, 0)
+def because_zero_exists_then (an_argument : xzibit_a_rational_argument) : xzibit_a_rational_argument := (0, then_the_previous_is_true an_argument)
+
+theorem the_first_rule_of_tautology_club (a_tautology : xzibit_a_rational_argument) :
+    a_tautology = ((what_if_zero_exists_because a_tautology).1 + (because_zero_exists_then a_tautology).1,
+                    (what_if_zero_exists_because a_tautology).2 + (because_zero_exists_then a_tautology).2) := by
+  simp only [what_if_zero_exists_because, because_zero_exists_then, Int.add_zero, Int.zero_add]
+
+theorem in_the_mirror_what_is_held_up_stays_and_what_is_turned_over_is_owed (a_card : xzibit_a_rational_argument) :
+    what_if_zero_exists_because (godel_got_dunked_on a_card) = what_if_zero_exists_because a_card
+      ∧ because_zero_exists_then (godel_got_dunked_on a_card) = godel_got_dunked_on (because_zero_exists_then a_card) :=
+  ⟨rfl, rfl⟩
+
+def brahmagupta_s_interpretation (x_squared : Int) (this_card that_card : xzibit_a_rational_argument) : xzibit_a_rational_argument :=
+  (this_card.1 * that_card.1 + x_squared * this_card.2 * that_card.2, this_card.1 * that_card.2 + this_card.2 * that_card.1)
+
+theorem the_absurd_product_is_the_one_with_the_devices_round_trip (this_card that_card : Int × Int) :
+    the_absurd_product this_card that_card = brahmagupta_s_interpretation the_round_trip this_card that_card := rfl
+
+
+--| What is turned over is the spinor: by itself it is whole, with nothing by the root, and the mirror does not change that.
+theorem what_is_turned_over_by_itself_is_whole (any_round_trip : Int) (a_card : Int × Int) :
+    a_radical_computation any_round_trip (because_zero_exists_then a_card) (because_zero_exists_then a_card)
+        = (any_round_trip * a_card.2 * a_card.2, 0)
+      ∧ a_radical_computation any_round_trip (because_zero_exists_then (godel_got_dunked_on a_card))
+          (because_zero_exists_then (godel_got_dunked_on a_card)) = (any_round_trip * a_card.2 * a_card.2, 0) := by
+  simp only [it_is_simply_the_case_that, a_radical_computation, because_zero_exists_then, godel_got_dunked_on, Int.zero_mul, Int.mul_zero,
+    Int.zero_add, Int.add_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_zero, and_self]
+
+--| A root, whatever the round trip, the vector and the operator: the card by itself, less the vector by the card, and the
+--| operator, is nothing, in the whole part and in the part by the root.
+def is_a_root_whatever_the_round_trip (any_round_trip a_vector an_operator : Int) (a_card : Int × Int) : Prop :=
+  (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1 - a_vector * a_card.1 + an_operator = 0
+    ∧ (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).2 - a_vector * a_card.2 = 0
+
+theorem if_we_addition_follows_logically (a_card b_card: xzibit_a_rational_argument) :
+   if_the_following_holds (a_card.1 + b_card.1,a_card.2 + b_card.2) = (if_the_following_holds (a_card) + if_the_following_holds (b_card)) := rfl
+
+theorem if_we_multiplication_follows_logically (a_card b_card: xzibit_a_rational_argument) :
+   if_the_following_holds (a_card.1 * b_card.1,a_card.2 * b_card.2) = (if_the_following_holds (a_card) * if_the_following_holds (b_card)) := rfl
+
+theorem if_we_assume_addition (a_card b_card: xzibit_a_rational_argument) :
+   then_the_previous_is_true (a_card.1 + b_card.1,a_card.2 + b_card.2) = (then_the_previous_is_true (a_card) + then_the_previous_is_true (b_card)) := rfl
+
+theorem if_we_assume_multiplication (a_card b_card: xzibit_a_rational_argument) :
+   then_the_previous_is_true (a_card.1 * b_card.1,a_card.2 * b_card.2) = (then_the_previous_is_true (a_card) * then_the_previous_is_true (b_card)) := rfl
+
+--| Two numbers come out of any argument.  Remember them.
+def the_vector_of (an_argument : xzibit_a_rational_argument) : Int :=
+  if_the_following_holds an_argument + if_the_following_holds an_argument
+def the_operator_of (any_round_trip : Int) (an_argument : xzibit_a_rational_argument) : Int :=
+  if_the_following_holds an_argument * if_the_following_holds an_argument
+    - any_round_trip * then_the_previous_is_true an_argument * then_the_previous_is_true an_argument
+
+theorem do_the_rite (any_round_trip : Int) (an_argument : xzibit_a_rational_argument) :
+    is_a_root_whatever_the_round_trip any_round_trip (the_vector_of an_argument) (the_operator_of any_round_trip an_argument) an_argument
+      ∧ is_a_root_whatever_the_round_trip any_round_trip (the_vector_of an_argument) (the_operator_of any_round_trip an_argument)
+          (godel_got_dunked_on an_argument) := by
+  simp only [it_is_simply_the_case_that, the_vector_of, the_operator_of, is_a_root_whatever_the_round_trip,
+    the_absurd_product_whatever_the_round_trip, godel_got_dunked_on, Int.add_mul, Int.mul_neg,
+    Int.neg_mul, Int.neg_neg, Int.mul_comm an_argument.2 an_argument.1]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> omega
+
+--| Where the two numbers came from.  The argument and its dunk, added.  The argument by its dunk.  Nothing in the second seat of either.
+theorem the_vector_is_their_sum_and_the_operator_is_their_product (any_round_trip : Int) (an_argument : xzibit_a_rational_argument) :
+    (the_vector_of an_argument
+        = if_the_following_holds (an_argument.1 + (godel_got_dunked_on an_argument).1, an_argument.2 + (godel_got_dunked_on an_argument).2)
+      ∧ then_the_previous_is_true (an_argument.1 + (godel_got_dunked_on an_argument).1, an_argument.2 + (godel_got_dunked_on an_argument).2) = 0)
+    ∧ the_operator_of any_round_trip an_argument
+        = if_the_following_holds (the_absurd_product_whatever_the_round_trip any_round_trip an_argument (godel_got_dunked_on an_argument))
+      ∧ then_the_previous_is_true (the_absurd_product_whatever_the_round_trip any_round_trip an_argument (godel_got_dunked_on an_argument)) = 0 := by
+  refine ⟨⟨(if_we_addition_follows_logically an_argument (godel_got_dunked_on an_argument)).symm, ?_⟩, ?_, ?_⟩
+  · simp only [it_is_simply_the_case_that, godel_got_dunked_on]; omega
+  · simp only [it_is_simply_the_case_that, the_operator_of, the_absurd_product_whatever_the_round_trip, godel_got_dunked_on, Int.mul_neg]; omega
+  · simp only [it_is_simply_the_case_that, the_absurd_product_whatever_the_round_trip, godel_got_dunked_on, Int.mul_neg,
+      Int.mul_comm an_argument.2 an_argument.1]; omega
+
+--| An argument is a table.  You have seen the table.  The round trip sits in one corner.
+def the_table_an_argument_is (any_round_trip : Int) (an_argument : xzibit_a_rational_argument) : Table :=
+  the_table_of (if_the_following_holds an_argument) (any_round_trip * then_the_previous_is_true an_argument) (then_the_previous_is_true an_argument)
+
+--| One and one.  One and the round trip, over one and one.
+theorem one_and_one_is_one_and_the_round_trip_over_one_and_one (any_round_trip : Int) :
+    the_table_an_argument_is any_round_trip (1, 1) = the_table_of 1 any_round_trip 1 := by
+  simp only [the_table_an_argument_is, it_is_simply_the_case_that, Int.mul_one]
+
+--| Multiply the arguments.  Or multiply the tables.  Same table.
+theorem multiply_the_arguments_or_multiply_the_tables (any_round_trip : Int) (this_argument that_argument : xzibit_a_rational_argument)
+    (a b : Bool) :
+    the_table_an_argument_is any_round_trip (the_absurd_product_whatever_the_round_trip any_round_trip this_argument that_argument) a b
+      = the_table_product (the_table_an_argument_is any_round_trip this_argument) (the_table_an_argument_is any_round_trip that_argument) a b := by
+  cases a <;> cases b <;>
+  simp only [the_table_an_argument_is, the_table_of, the_table_product, the_absurd_product_whatever_the_round_trip, it_is_simply_the_case_that,
+    ite_true, ite_false, Bool.true_eq_false, Bool.false_eq_true, Int.mul_add] <;> ac_nf
+
+--| The vector was the trace.  The operator was the determinant.  They always were.
+theorem the_vector_is_the_trace_and_the_operator_is_the_determinant (any_round_trip : Int) (an_argument : xzibit_a_rational_argument) :
+    the_table_trace (the_table_an_argument_is any_round_trip an_argument) = the_vector_of an_argument
+      ∧ the_table_determinant (the_table_an_argument_is any_round_trip an_argument) = the_operator_of any_round_trip an_argument :=
+  ⟨rfl, rfl⟩
+
+--| And the dunk is the table turned inside out.
+theorem the_dunk_is_the_adjugate (any_round_trip : Int) (an_argument : xzibit_a_rational_argument) (a b : Bool) :
+    the_table_an_argument_is any_round_trip (godel_got_dunked_on an_argument) a b
+      = the_adjugate (the_table_an_argument_is any_round_trip an_argument) a b := by
+  cases a <;> cases b <;>
+  simp only [the_table_an_argument_is, the_table_of, the_adjugate, godel_got_dunked_on, it_is_simply_the_case_that,
+    ite_true, ite_false, Bool.true_eq_false, Bool.false_eq_true, Bool.not_true, Bool.not_false, Int.mul_neg]
+
+--| Nothing and one.  By itself, the round trip.  That is its root, and nobody took one.
+theorem nothing_and_one_by_itself_is_the_round_trip (any_round_trip : Int) :
+    the_absurd_product_whatever_the_round_trip any_round_trip (0, 1) (0, 1) = (any_round_trip, 0) := by
+  simp only [the_absurd_product_whatever_the_round_trip, Int.mul_one, Int.mul_zero, Int.zero_add, Int.add_zero]
+
+--| So the second seat is how much of the root.  One number.  Two seats to write it in.
+theorem the_second_seat_is_how_much_of_the_root (any_round_trip : Int) (an_argument : xzibit_a_rational_argument) :
+    because_zero_exists_then an_argument
+      = the_absurd_product_whatever_the_round_trip any_round_trip (then_the_previous_is_true an_argument, 0) (0, 1) := by
+  simp only [because_zero_exists_then, the_absurd_product_whatever_the_round_trip, it_is_simply_the_case_that,
+    Int.mul_one, Int.mul_zero, Int.add_zero]
+
+--| The same product.  This time nothing of Lean's is multiplied.  The device does it.
+def the_absurd_product_on_the_device (any_round_trip : an_interpretation) (this_card that_card : an_interpretation × an_interpretation) :
+    an_interpretation × an_interpretation :=
+  (this_card.1 * that_card.1 + any_round_trip * this_card.2 * that_card.2, this_card.1 * that_card.2 + this_card.2 * that_card.1)
+def godel_got_dunked_on_by_the_device (a_card : an_interpretation × an_interpretation) : an_interpretation × an_interpretation :=
+  (a_card.1, - a_card.2)
+
+--| What the card means.  A rational argument.
+def what_the_card_means (a_card : an_interpretation × an_interpretation) : xzibit_a_rational_argument :=
+  (pick_some_meaning a_card.1, pick_some_meaning a_card.2)
+
+--| Multiply, then ask what it means.  Or ask, then multiply.  Same card.
+theorem the_meaning_of_the_absurd_product (any_round_trip : an_interpretation) (this_card that_card : an_interpretation × an_interpretation) :
+    what_the_card_means (the_absurd_product_on_the_device any_round_trip this_card that_card)
+      = the_absurd_product_whatever_the_round_trip (pick_some_meaning any_round_trip)
+          (what_the_card_means this_card) (what_the_card_means that_card) := by
+  simp only [what_the_card_means, the_absurd_product_on_the_device, the_absurd_product_whatever_the_round_trip,
+    the_meaning_of_addition, the_meaning_of_multiplication]
+
+theorem the_meaning_of_the_dunk (a_card : an_interpretation × an_interpretation) :
+    what_the_card_means (godel_got_dunked_on_by_the_device a_card) = godel_got_dunked_on (what_the_card_means a_card) := by
+  simp only [what_the_card_means, godel_got_dunked_on_by_the_device, godel_got_dunked_on, it_is_simply_the_case_that, the_meaning_of_negation]
+
+--| Name any rational argument.  Some card means it.
+theorem every_rational_argument_is_what_some_card_means (an_argument : xzibit_a_rational_argument) :
+    what_the_card_means (a_proof_of an_argument.1, a_proof_of an_argument.2) = an_argument := by
+  simp only [what_the_card_means, is_obviously_an_integer]
+
+--| The rite again, and the device did the multiplying.  A card by its dunk has nothing in the second seat.
+theorem do_the_rite_on_the_device (any_round_trip : an_interpretation) (a_card : an_interpretation × an_interpretation) :
+    is_a_root_whatever_the_round_trip (pick_some_meaning any_round_trip)
+        ((what_the_card_means a_card).1 + (what_the_card_means a_card).1)
+        ((what_the_card_means (the_absurd_product_on_the_device any_round_trip a_card (godel_got_dunked_on_by_the_device a_card))).1)
+        (what_the_card_means a_card)
+      ∧ (what_the_card_means (the_absurd_product_on_the_device any_round_trip a_card (godel_got_dunked_on_by_the_device a_card))).2 = 0 := by
+  rw [the_meaning_of_the_absurd_product, the_meaning_of_the_dunk]
+  generalize what_the_card_means a_card = what_it_means
+  simp only [it_is_simply_the_case_that, is_a_root_whatever_the_round_trip, the_absurd_product_whatever_the_round_trip, godel_got_dunked_on,
+    Int.add_mul, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.mul_comm what_it_means.2 what_it_means.1]
+  refine ⟨⟨?_, ?_⟩, ?_⟩ <;> omega
+
+--| One and two, by three and four, the round trip one owed.  Count it yourself.
+theorem one_and_two_by_three_and_four :
+    what_the_card_means (the_absurd_product_on_the_device (a_proof_of (-1)) (a_proof_of 1, a_proof_of 2) (a_proof_of 3, a_proof_of 4))
+      = (-5, 10) := by decide
+
+--| THE RITE, IN WAVE NUMBERS.  One more rite.  The mirror is the transform, on a mesh of two.  The two cards are the two
+--| places.  What the mirror holds up is wave number nothing: the level part, the same on both cards.  What it turns over is
+--| wave number one: the part that alternates, held on the one card and owed on the other.  The two cards together are twice
+--| the first and the two cards apart are twice the second.  And the triangle is still drawn after the transform: the card by
+--| itself beside its opposite by itself is twice what is held up by itself and twice what is turned over by itself, whole,
+--| with nothing by the root.  What the two cards are apart, by itself, is four of what is turned over by itself; and that is
+--| the squares together less twice the card by its opposite.  So the gap is the wave number that alternates and nothing else.
+def the_two_cards_together (a_card : Int × Int) : Int × Int :=
+  (a_card.1 + (godel_got_dunked_on a_card).1, a_card.2 + (godel_got_dunked_on a_card).2)
+def the_two_cards_apart (a_card : Int × Int) : Int × Int :=
+  (a_card.1 - (godel_got_dunked_on a_card).1, a_card.2 - (godel_got_dunked_on a_card).2)
+
+theorem together_is_twice_what_is_held_up_and_apart_is_twice_what_is_turned_over (a_card : Int × Int) :
+    the_two_cards_together a_card
+        = ((what_if_zero_exists_because a_card).1 + (what_if_zero_exists_because a_card).1,
+           (what_if_zero_exists_because a_card).2 + (what_if_zero_exists_because a_card).2)
+      ∧ the_two_cards_apart a_card
+        = ((because_zero_exists_then a_card).1 + (because_zero_exists_then a_card).1,
+           (because_zero_exists_then a_card).2 + (because_zero_exists_then a_card).2) := by
+  simp only [it_is_simply_the_case_that, the_two_cards_together, the_two_cards_apart, godel_got_dunked_on, what_if_zero_exists_because, because_zero_exists_then]
+  refine ⟨Prod.ext ?_ ?_, Prod.ext ?_ ?_⟩ <;> simp only <;> omega
+
+theorem do_the_rite_in_wave_numbers (any_round_trip : Int) (a_card : Int × Int) :
+    ((the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1
+          + (the_absurd_product_whatever_the_round_trip any_round_trip (godel_got_dunked_on a_card) (godel_got_dunked_on a_card)).1
+        = 2 * (a_card.1 * a_card.1) + 2 * (any_round_trip * a_card.2 * a_card.2)
+      ∧ (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).2
+          + (the_absurd_product_whatever_the_round_trip any_round_trip (godel_got_dunked_on a_card) (godel_got_dunked_on a_card)).2 = 0)
+      ∧ the_absurd_product_whatever_the_round_trip any_round_trip (the_two_cards_apart a_card) (the_two_cards_apart a_card)
+          = (4 * (any_round_trip * a_card.2 * a_card.2), 0)
+      ∧ (the_absurd_product_whatever_the_round_trip any_round_trip (the_two_cards_apart a_card) (the_two_cards_apart a_card)).1
+          = (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1
+            + (the_absurd_product_whatever_the_round_trip any_round_trip (godel_got_dunked_on a_card) (godel_got_dunked_on a_card)).1
+            - 2 * (the_absurd_product_whatever_the_round_trip any_round_trip a_card (godel_got_dunked_on a_card)).1 := by
+  obtain ⟨held_up, turned_over⟩ := a_card
+  simp only [the_absurd_product_whatever_the_round_trip, the_two_cards_apart, godel_got_dunked_on, Int.mul_neg, Int.neg_mul, Int.neg_neg,
+    Int.sub_self, Int.zero_mul, Int.mul_zero, Int.zero_add, Int.add_zero, Int.sub_neg, Int.mul_add, Int.add_mul,
+    Int.mul_comm turned_over held_up, Prod.mk.injEq]
+  generalize any_round_trip * turned_over * turned_over = turned_over_by_itself
+  generalize held_up * held_up = held_up_by_itself
+  generalize held_up * turned_over = the_one_by_the_other
+  refine ⟨⟨?_, ?_⟩, ⟨?_, trivial⟩, ?_⟩ <;> omega
+
+--| The whiskey is one, held or owed.
+theorem the_whiskey_is_one_held_or_one_owed (with_the_whiskey : Bool) :
+    pick_some_meaning (an_arbitrary_logical_term with_the_whiskey) = if with_the_whiskey then 1 else -1 := by
+  cases with_the_whiskey <;> decide
+
+--| Where the rite lands on the device.  What is held up is the middle card by the bent card; what is turned over is the
+--| middle card, with the whiskey or without.
+def where_the_rite_lands (with_the_whiskey : Bool) : Int × Int :=
+  (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (an_arbitrary_logical_term with_the_whiskey) * pick_the_middle_card)
+
+--| Without the whiskey is with the whiskey, in the mirror.
+theorem the_whiskey_is_the_mirror (with_the_whiskey : Bool) :
+    where_the_rite_lands (! with_the_whiskey) = godel_got_dunked_on (where_the_rite_lands with_the_whiskey) := by
+  cases with_the_whiskey <;> decide
+
+--| The root the knower's fact returns is where the rite lands, with the whiskey when the fact clicks and without when it does not.
+theorem the_root_is_where_the_rite_lands (the_knowers_bit : FACT) :
+    you_re_a_daisy_if_you_do the_knowers_bit = where_the_rite_lands (the_click the_knowers_bit) := by
+  obtain ⟨t, c⟩ := the_knowers_bit
+  cases c with
+  | isFalse _ =>
+    show (pick_the_middle_card * pick_the_bent_card, - pick_the_middle_card)
+      = (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (an_arbitrary_logical_term false) * pick_the_middle_card)
+    rw [the_whiskey_is_one_held_or_one_owed]; decide
+  | isTrue _ =>
+    show (pick_the_middle_card * pick_the_bent_card, pick_the_middle_card)
+      = (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (an_arbitrary_logical_term true) * pick_the_middle_card)
+    rw [the_whiskey_is_one_held_or_one_owed]; decide
+
+end the_rite
+
+--| Distance.  Velocity.  Where you stood.  Where you stood, again.  Four terms.  You have seen them as the basis.
+def the_first_relative_position : Measurement.{0} := .origin zero another_zero Prop
+def the_second_relative_position : Measurement.{0} := .origin zero another_zero Prop
+def the_distance : Measurement.{0} := .distance_to zero another_zero another_zero Prop Type the_first_relative_position
+def the_velocity : Measurement.{0} :=
+  .speed zero another_zero another_zero another_zero Prop Type Prop the_distance the_second_relative_position
+def a_spinor_appears : Measurement.{0} × Measurement.{0} × Measurement.{0} × Measurement.{0} :=
+  (the_distance, the_velocity, the_first_relative_position, the_second_relative_position)
+
+--| Put the four back together.  This is that basis.
+theorem the_four_put_back_together_are_the_basis : a_spinor_appears.2.1 = the_basis := rfl
+
+end the_table
+
+def face_down (k : FACT) : FACT := { truth := ¬ k.truth, click := @instDecidableNot _ k.click }
+
+theorem the_opposite_clicks_the_other_way (k : FACT) :
+    the_representation.the_click (face_down k) = ! the_representation.the_click k := by
+  obtain ⟨t, c⟩ := k
+  cases c <;> rfl
+
+section the_natural_and_the_rational_decoded
+open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
+
+--| How tall is it?  That is all the reader asks of a Natural.
+def how_tall : Natural → Nat
+  | .zero _ => 0
+  | .number _ _ what_is_under => how_tall what_is_under + 1
+
+--| Deal one back.  Nothing on it but the truth.
+def a_natural_this_tall : Nat → Natural
+  | 0 => .zero zero
+  | this_tall + 1 => .number zero another_zero (a_natural_this_tall this_tall)
+
+theorem dealt_and_read_it_is_as_tall_as_asked : ∀ this_tall : Nat, how_tall (a_natural_this_tall this_tall) = this_tall
+  | 0 => rfl
+  | this_tall + 1 => by show how_tall (a_natural_this_tall this_tall) + 1 = _; rw [dealt_and_read_it_is_as_tall_as_asked this_tall]
+
+def as_tall_as (this that : Natural) : Prop := how_tall this = how_tall that
+
+--| A Natural, as the reader keeps it, is a natural number.  There and back.  The facts on it are what the reader forgot.
+def the_natural_as_read_is_ℕ : Meanings.Correspondence (Quot as_tall_as) Nat where
+  there := Quot.lift how_tall (fun _ _ they_are_as_tall => they_are_as_tall)
+  back := fun this_tall => Quot.mk as_tall_as (a_natural_this_tall this_tall)
+  there_then_back := fun a_natural => Quot.inductionOn a_natural
+    (fun a_tape => Quot.sound (dealt_and_read_it_is_as_tall_as_asked (how_tall a_tape)))
+  back_then_there := dealt_and_read_it_is_as_tall_as_asked
+
+--| Two Naturals as tall as each other.  One reading.  Not one Natural.
+theorem as_tall_and_not_the_same :
+    as_tall_as (.zero zero) (.zero (face_down zero)) ∧ Natural.zero zero ≠ Natural.zero (face_down zero) :=
+  ⟨rfl, fun they_are_one => by
+    have the_facts_are_one : zero = face_down zero := Natural.zero.inj they_are_one
+    have the_clicks_are_one := congrArg the_representation.the_click the_facts_are_one
+    exact Bool.noConfusion the_clicks_are_one⟩
+
+--| The decoding of the map: write a tape, carry it to a Natural, read it.  The length of the tape.
+def as_a_natural : Abstraction → Natural
+  | .satire_about a_fact => .zero a_fact
+  | .compile a_fact _ the_rest => .number a_fact another_zero (as_a_natural the_rest)
+  | .execute _ _ the_rest => as_a_natural the_rest
+
+theorem the_natural_decodes_the_count : ∀ an_abstraction : Abstraction,
+    how_tall (as_a_natural an_abstraction) = compute_the_length_of (count_the_symbols_in an_abstraction)
+  | .satire_about _ => rfl
+  | .compile _ _ the_rest => by
+      show how_tall (as_a_natural the_rest) + 1 = compute_the_length_of (count_the_symbols_in the_rest) + 1
+      rw [the_natural_decodes_the_count the_rest]
+  | .execute _ _ the_rest => the_natural_decodes_the_count the_rest
+
+--| The Number holds the sign.  Ask the fact on top of it.
+def the_sign_on : Number → Bool
+  | .zero a_fact => the_representation.the_click a_fact
+  | .one a_fact _ => the_representation.the_click a_fact
+
+--| The Natural holds the Number, and one bit of its own: is this one taken?
+def the_sign_in : Natural → Bool
+  | .zero _ => true
+  | .number _ a_number _ => the_sign_on a_number
+def is_it_taken? : Natural → Bool
+  | .zero a_fact => the_representation.the_click a_fact
+  | .number a_fact _ _ => the_representation.the_click a_fact
+
+--| One ratio beside another.  Whole numbers over whole numbers, and nothing divided.
+def one_ratio_beside_another (this that : Int × Int) : Int × Int := (this.1 * that.2 + that.1 * this.2, this.2 * that.2)
+def are_one_ratio (this that : Int × Int) : Prop := this.1 * that.2 = that.1 * this.2
+
+--| What one layer is worth.  Before the slip, its index.  After the slip, one over its index.  Signed.  If it is taken.
+def what_a_layer_is_worth (the_slip : FACT) (the_index : Natural) : Int × Int :=
+  if is_it_taken? the_index = true then
+    (if the_representation.the_click the_slip = true
+     then ((if the_sign_in the_index = true then 1 else -1) * (how_tall the_index : Int), 1)
+     else ((if the_sign_in the_index = true then 1 else -1), (how_tall the_index : Int)))
+  else (0, 1)
+
+--| 1 + 2 + 3 … to the slip.  Then 1/n + 1/(n+1) + …
+def decoded : Rational → Int × Int
+  | .zero _ => (0, 1)
+  | .number the_slip the_index what_is_under => one_ratio_beside_another (what_a_layer_is_worth the_slip the_index) (decoded what_is_under)
+
+--| The sign is where Episode 1 put it.  Two that click false: the order is turned over.  And no such number is under itself.
+theorem the_number_holds_the_sign : ∀ (this that : Number),
+      (Number.le (.one zero this) (.one zero that) ↔ Number.le this that)
+    ∧ (Number.le (.one (face_down zero) this) (.one (face_down zero) that) ↔ ¬ Number.le this that)
+    ∧ Number.le (.one (face_down zero) this) (.one zero that)
+    ∧ ¬ Number.le (.one zero this) (.one (face_down zero) that) :=
+  fun _ _ => ⟨Iff.rfl, Iff.rfl, trivial, fun it_is_under => it_is_under⟩
+
+--| A layer of index q, slipped, taken, held.  Lay it p times.
+def so_many_of_one_over (the_index : Nat) : Nat → Rational
+  | 0 => .zero zero
+  | so_many + 1 => .number (face_down zero) (.number zero another_zero (a_natural_this_tall the_index)) (so_many_of_one_over the_index so_many)
+
+--| Every ratio is found.  p over q, for any p, and any q past nothing.
+theorem every_ratio_is_found (the_index : Nat) : ∀ so_many : Nat,
+    are_one_ratio (decoded (so_many_of_one_over the_index so_many)) ((so_many : Int), ((the_index + 1 : Nat) : Int))
+  | 0 => by show (0 : Int) * _ = _ * 1; simp only [Int.zero_mul, Int.mul_one, Int.natCast_zero]
+  | so_many + 1 => by
+      have so_far := every_ratio_is_found the_index so_many
+      have the_layer : what_a_layer_is_worth (face_down zero) (.number zero another_zero (a_natural_this_tall the_index))
+          = (1, ((the_index + 1 : Nat) : Int)) := by
+        show (1, ((how_tall (a_natural_this_tall the_index) + 1 : Nat) : Int)) = _
+        rw [dealt_and_read_it_is_as_tall_as_asked]
+      show are_one_ratio (one_ratio_beside_another (what_a_layer_is_worth _ _) (decoded (so_many_of_one_over the_index so_many))) _
+      rw [the_layer]
+      unfold are_one_ratio at so_far ⊢
+      unfold one_ratio_beside_another
+      generalize decoded (so_many_of_one_over the_index so_many) = what_is_under at so_far ⊢
+      obtain ⟨over, under⟩ := what_is_under
+      show (1 * under + over * ((the_index + 1 : Nat) : Int)) * ((the_index + 1 : Nat) : Int)
+            = ((so_many + 1 : Nat) : Int) * (((the_index + 1 : Nat) : Int) * under)
+      have so_far' : over * ((the_index + 1 : Nat) : Int) = (so_many : Int) * under := so_far
+      rw [so_far', Int.one_mul, Int.natCast_succ so_many, Int.add_mul, Int.add_mul, Int.one_mul,
+          Int.mul_assoc, Int.mul_comm under]
+      exact Int.add_comm _ _
+
+--| And owed.  Turn the sign over on the Number and the same ratio comes out owed.
+theorem one_over_owed : ∀ the_index : Nat,
+    decoded (.number (face_down zero) (.number zero (.zero (face_down zero)) (a_natural_this_tall the_index)) (.zero zero))
+      = (-1 * 1 + 0 * ((how_tall (a_natural_this_tall the_index) + 1 : Nat) : Int), ((how_tall (a_natural_this_tall the_index) + 1 : Nat) : Int) * 1) :=
+  fun _ => rfl
+
+--| Before the slip it counts.  One and two and three is six.
+theorem one_and_two_and_three :
+    decoded (.number zero (a_natural_this_tall 3) (.number zero (a_natural_this_tall 2) (.number zero (a_natural_this_tall 1) (.zero zero))))
+      = (6, 1) := by decide
+
+--| After it, a half and a third: five sixths.
+theorem a_half_and_a_third :
+    are_one_ratio
+      (decoded (.number (face_down zero) (a_natural_this_tall 2) (.number (face_down zero) (a_natural_this_tall 3) (.zero zero))))
+      (5, 6) := by
+  show (decoded _).1 * 6 = 5 * (decoded _).2
+  decide
+
+end the_natural_and_the_rational_decoded
+
+section every_ratio_by_one_over_this_and_one_over_that
+open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
+
+--| Take the biggest one-over that fits.  Then the biggest that fits in what is left.  Until nothing is left.
+def the_ones_over (patience : Nat) (this_many that_many : Nat) : List Nat :=
+  match patience with
+  | 0 => []
+  | patience + 1 =>
+      if this_many = 0 then []
+      else ((that_many + this_many - 1) / this_many)
+            :: the_ones_over patience (this_many * ((that_many + this_many - 1) / this_many) - that_many)
+                                      (that_many * ((that_many + this_many - 1) / this_many))
+
+--| One over this, and one over that, and so on, added up.  Nothing divided.
+def added_up : List Nat → Nat × Nat
+  | [] => (0, 1)
+  | one_over :: the_rest => (1 * (added_up the_rest).2 + (added_up the_rest).1 * one_over, one_over * (added_up the_rest).2)
+
+--| Each one over a bigger number than the last.  No one-over used twice.
+def each_bigger_than_the_last : Nat → List Nat → Prop
+  | _, [] => True
+  | the_last, one_over :: the_rest => the_last < one_over ∧ each_bigger_than_the_last one_over the_rest
+
+theorem the_biggest_that_fits (this_many that_many : Nat) (something : this_many ≠ 0) :
+    that_many ≤ this_many * ((that_many + this_many - 1) / this_many)
+    ∧ this_many * ((that_many + this_many - 1) / this_many) < that_many + this_many := by
+  have it_is_past_nothing : 0 < this_many := Nat.pos_of_ne_zero something
+  have not_too_big := Nat.mul_div_le (that_many + this_many - 1) this_many
+  have big_enough := Nat.lt_mul_div_succ (that_many + this_many - 1) it_is_past_nothing
+  rw [Nat.mul_succ] at big_enough
+  generalize this_many * ((that_many + this_many - 1) / this_many) = what_fits at not_too_big big_enough ⊢
+  constructor
+  · omega
+  · omega
+
+--| Added up, they are the ratio.
+theorem added_up_they_are_the_ratio : ∀ (patience this_many that_many : Nat), this_many ≤ patience →
+    (added_up (the_ones_over patience this_many that_many)).1 * that_many
+      = this_many * (added_up (the_ones_over patience this_many that_many)).2
+  | 0, this_many, that_many, enough => by
+      have nothing : this_many = 0 := by omega
+      subst nothing
+      show 0 * that_many = 0 * 1
+      rw [Nat.zero_mul, Nat.zero_mul]
+  | patience + 1, this_many, that_many, enough => by
+      unfold the_ones_over
+      by_cases nothing : this_many = 0
+      · rw [if_pos nothing]; subst nothing
+        show 0 * that_many = 0 * 1
+        rw [Nat.zero_mul, Nat.zero_mul]
+      · rw [if_neg nothing]
+        have it_fits := the_biggest_that_fits this_many that_many nothing
+        generalize (that_many + this_many - 1) / this_many = one_over at it_fits ⊢
+        have fewer_left : this_many * one_over - that_many ≤ patience := by omega
+        have so_far := added_up_they_are_the_ratio patience (this_many * one_over - that_many) (that_many * one_over) fewer_left
+        show (1 * (added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over))).2
+                + (added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over))).1 * one_over) * that_many
+              = this_many * (one_over * (added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over))).2)
+        generalize added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over)) = what_is_left at so_far ⊢
+        obtain ⟨over, under⟩ := what_is_left
+        show (1 * under + over * one_over) * that_many = this_many * (one_over * under)
+        have so_far' : over * (that_many * one_over) = (this_many * one_over - that_many) * under := so_far
+        have the_rest_of_it : over * one_over * that_many = (this_many * one_over - that_many) * under := by
+          rw [Nat.mul_assoc, Nat.mul_comm one_over that_many]; exact so_far'
+        have back_together : this_many * one_over - that_many + that_many = this_many * one_over := Nat.sub_add_cancel it_fits.1
+        calc (1 * under + over * one_over) * that_many
+            = under * that_many + over * one_over * that_many := by rw [Nat.one_mul, Nat.add_mul]
+          _ = under * that_many + (this_many * one_over - that_many) * under := by rw [the_rest_of_it]
+          _ = (this_many * one_over - that_many + that_many) * under := by
+                rw [Nat.add_mul, Nat.mul_comm under that_many, Nat.add_comm]
+          _ = this_many * one_over * under := by rw [back_together]
+          _ = this_many * (one_over * under) := Nat.mul_assoc _ _ _
+
+--| And each is over a bigger number than the last.
+theorem each_one_over_is_bigger_than_the_last : ∀ (patience this_many that_many the_last : Nat),
+    0 < that_many → this_many ≤ that_many → this_many * the_last < that_many →
+    each_bigger_than_the_last the_last (the_ones_over patience this_many that_many)
+  | 0, _, _, _, _, _, _ => trivial
+  | patience + 1, this_many, that_many, the_last, something_under, a_proper_ratio, past_the_last => by
+      unfold the_ones_over
+      by_cases nothing : this_many = 0
+      · rw [if_pos nothing]; trivial
+      · rw [if_neg nothing]
+        have it_fits := the_biggest_that_fits this_many that_many nothing
+        generalize (that_many + this_many - 1) / this_many = one_over at it_fits ⊢
+        have it_is_bigger : the_last < one_over := Nat.lt_of_not_le (fun not_bigger => by
+          have := Nat.mul_le_mul_left this_many not_bigger
+          omega)
+        have one_over_is_something : 0 < one_over := by omega
+        refine ⟨it_is_bigger, each_one_over_is_bigger_than_the_last patience _ _ one_over ?_ ?_ ?_⟩
+        · exact Nat.mul_pos something_under one_over_is_something
+        · have : that_many * 1 ≤ that_many * one_over := Nat.mul_le_mul_left that_many one_over_is_something
+          omega
+        · have less_is_left : this_many * one_over - that_many < that_many := by omega
+          exact Nat.mul_lt_mul_of_lt_of_le less_is_left (Nat.le_refl one_over) one_over_is_something
+
+--| Lay them as layers, past the slip.
+def laid_as_layers : List Nat → Rational
+  | [] => .zero zero
+  | one_over :: the_rest => .number (face_down zero) (a_natural_this_tall one_over) (laid_as_layers the_rest)
+
+theorem a_layer_past_the_slip_is_one_over : ∀ one_over : Nat,
+    what_a_layer_is_worth (face_down zero) (a_natural_this_tall one_over) = (1, (one_over : Int))
+  | 0 => rfl
+  | one_over + 1 => by
+      show ((1 : Int), ((how_tall (a_natural_this_tall one_over) + 1 : Nat) : Int)) = _
+      rw [dealt_and_read_it_is_as_tall_as_asked]
+
+theorem decoded_the_layers_are_what_was_added_up : ∀ the_ones : List Nat,
+    decoded (laid_as_layers the_ones) = (((added_up the_ones).1 : Int), ((added_up the_ones).2 : Int))
+  | [] => rfl
+  | one_over :: the_rest => by
+      show one_ratio_beside_another (what_a_layer_is_worth (face_down zero) (a_natural_this_tall one_over)) (decoded (laid_as_layers the_rest)) = _
+      rw [a_layer_past_the_slip_is_one_over, decoded_the_layers_are_what_was_added_up the_rest]
+      show ((1 : Int) * ((added_up the_rest).2 : Int) + ((added_up the_rest).1 : Int) * (one_over : Int), (one_over : Int) * ((added_up the_rest).2 : Int))
+          = (((1 * (added_up the_rest).2 + (added_up the_rest).1 * one_over : Nat) : Int), ((one_over * (added_up the_rest).2 : Nat) : Int))
+      rw [Int.natCast_add, Int.natCast_mul, Int.natCast_mul, Int.natCast_mul, Int.natCast_one]
+
+--| EVERY RATIO UNDER ONE.  One over this and one over that, each over a bigger number than the last, never the same one twice.
+theorem every_ratio_under_one_is_found_without_using_one_twice (this_many that_many : Nat)
+    (something_under : 0 < that_many) (a_proper_ratio : this_many ≤ that_many) :
+    ∃ the_ones : List Nat,
+      each_bigger_than_the_last 0 the_ones
+      ∧ are_one_ratio (decoded (laid_as_layers the_ones)) ((this_many : Int), (that_many : Int)) := by
+  refine ⟨the_ones_over this_many this_many that_many,
+    each_one_over_is_bigger_than_the_last this_many this_many that_many 0 something_under a_proper_ratio (by omega), ?_⟩
+  rw [decoded_the_layers_are_what_was_added_up]
+  show ((added_up (the_ones_over this_many this_many that_many)).1 : Int) * (that_many : Int)
+      = (this_many : Int) * ((added_up (the_ones_over this_many this_many that_many)).2 : Int)
+  rw [← Int.natCast_mul, ← Int.natCast_mul, added_up_they_are_the_ratio this_many this_many that_many (Nat.le_refl _)]
+
+--| Three quarters is a half and a quarter.  Five sixths, a half and a third.
+theorem three_quarters_and_five_sixths :
+    the_ones_over 3 3 4 = [2, 4] ∧ the_ones_over 5 5 6 = [2, 3] ∧ the_ones_over 4 4 13 = [4, 18, 468] := by decide
+
+end every_ratio_by_one_over_this_and_one_over_that
+
+namespace the_table
+open an_interpretation
 
 theorem the_first_implication_of (the_fact : PhysicalValue → FACT)
     (means_that_for_lean : Meanings.looks_like_ℕ_to_lean.by_this_isomorphic_map (fun some_inference => (the_fact some_inference).truth))
@@ -575,11 +1130,6 @@ def knowing_what_their_models_were (step : (Bool × Bool) × (Bool × Bool)) : A
 def knowing_what_they_keep (step : (Bool × Bool) × (Bool × Bool)) : Area := the_proposed_behavior_of_the_device step.2.1 step.2.2
 
 
-def taste_of_your_whiskey (this_is_true : Bool) : an_interpretation :=
-  if this_is_true then
-    an_interpretation.assume ast₁
-  else
-    - an_interpretation.assume ast₁
 
 theorem the_device_got_deathly_quiet (one_theory another_theory :
               Quot (some_bullshit_comparison : Bullshit.{0,0,0,0} → Bullshit.{0,0,0,0} → Prop)) : one_theory = another_theory := by
@@ -634,165 +1184,21 @@ theorem the_math_lost_all_expression : make_sure_each_statement_clicks true = ma
   (sort_the_clicks_to_the_front true).trans (sort_the_clicks_to_the_front false).symm
 
 def play_the_game (card1 card2 card3 : Bool) : an_interpretation :=
-                                taste_of_your_whiskey card1 * (- an_interpretation.assume (the_proposed_behavior_of_the_device card3 card2))
+                                an_arbitrary_logical_term card1 * (- an_interpretation.assume (the_proposed_behavior_of_the_device card3 card2))
 
 --| The game, played once with the whiskey and once without, leaves nothing.
 theorem played_once_with_the_whiskey_and_once_without (card2 card3 : Bool) :
     by_propositional_extension (play_the_game true card2 card3 + play_the_game false card2 card3) QED_by_RFL := by
   cases card2 <;> cases card3 <;> decide
 
-section the_rite
-open readers_interpretation_of_the_experience the_representation
 
---| THE MIRROR.  Episode 2 said it: everything reduces to the algebraic property of reflection, see the big red dog.  Episode 4
---| said who: Clifford, and in the house he is Householder, and he holds it up.  A card laid face down is the card in the
---| mirror.  What the mirror holds up is the whole part; what it turns over is the part by the root.  A card is the one
---| beside the other, and in the mirror the first stays and the second is owed.
-def laid_face_down (a_card : Int × Int) : Int × Int := (a_card.1, - a_card.2)
-def what_the_mirror_holds_up (a_card : Int × Int) : Int × Int := (a_card.1, 0)
-def what_the_mirror_turns_over (a_card : Int × Int) : Int × Int := (0, a_card.2)
-
-theorem face_down_and_face_down_again_is_face_up (a_card : Int × Int) : laid_face_down (laid_face_down a_card) = a_card := by
-  simp only [laid_face_down, Int.neg_neg]
-
-theorem a_card_is_what_is_held_up_beside_what_is_turned_over (a_card : Int × Int) :
-    a_card = ((what_the_mirror_holds_up a_card).1 + (what_the_mirror_turns_over a_card).1,
-              (what_the_mirror_holds_up a_card).2 + (what_the_mirror_turns_over a_card).2) := by
-  simp only [what_the_mirror_holds_up, what_the_mirror_turns_over, Int.add_zero, Int.zero_add]
-
-theorem in_the_mirror_what_is_held_up_stays_and_what_is_turned_over_is_owed (a_card : Int × Int) :
-    what_the_mirror_holds_up (laid_face_down a_card) = what_the_mirror_holds_up a_card
-      ∧ what_the_mirror_turns_over (laid_face_down a_card) = laid_face_down (what_the_mirror_turns_over a_card) :=
-  ⟨rfl, rfl⟩
-
---| The absurd product, whatever the round trip.  The device's is the one with the device's round trip.
-def the_absurd_product_whatever_the_round_trip (any_round_trip : Int) (this_card that_card : Int × Int) : Int × Int :=
-  (this_card.1 * that_card.1 + any_round_trip * this_card.2 * that_card.2, this_card.1 * that_card.2 + this_card.2 * that_card.1)
-
-theorem the_absurd_product_is_the_one_with_the_devices_round_trip (this_card that_card : Int × Int) :
-    the_absurd_product this_card that_card = the_absurd_product_whatever_the_round_trip the_round_trip this_card that_card := rfl
-
---| What is turned over is the spinor: by itself it is whole, with nothing by the root, and the mirror does not change that.
-theorem what_is_turned_over_by_itself_is_whole (any_round_trip : Int) (a_card : Int × Int) :
-    the_absurd_product_whatever_the_round_trip any_round_trip (what_the_mirror_turns_over a_card) (what_the_mirror_turns_over a_card)
-        = (any_round_trip * a_card.2 * a_card.2, 0)
-      ∧ the_absurd_product_whatever_the_round_trip any_round_trip (what_the_mirror_turns_over (laid_face_down a_card))
-          (what_the_mirror_turns_over (laid_face_down a_card)) = (any_round_trip * a_card.2 * a_card.2, 0) := by
-  simp only [the_absurd_product_whatever_the_round_trip, what_the_mirror_turns_over, laid_face_down, Int.zero_mul, Int.mul_zero,
-    Int.zero_add, Int.add_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_zero, and_self]
-
---| A root, whatever the round trip, the vector and the operator: the card by itself, less the vector by the card, and the
---| operator, is nothing, in the whole part and in the part by the root.
-def is_a_root_whatever_the_round_trip (any_round_trip a_vector an_operator : Int) (a_card : Int × Int) : Prop :=
-  (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1 - a_vector * a_card.1 + an_operator = 0
-    ∧ (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).2 - a_vector * a_card.2 = 0
-
---| DO THE RITE.  The rite is making sure you can still draw triangles.  Take any card and any round trip.  Stand on what the
---| mirror holds up: there the slope is nothing, because the vector is twice what is held up.  Step by what the mirror turns
---| over.  What is left is that step by itself, which is whole; and what was there was what is held up by itself less exactly
---| that.  So the triangle closes, with two whole sides and one that is a spinor, and it closes in the mirror as well.  No
---| weight is asked for and no tape is read.
-theorem do_the_rite (any_round_trip : Int) (a_card : Int × Int) :
-    is_a_root_whatever_the_round_trip any_round_trip (a_card.1 + a_card.1)
-        (a_card.1 * a_card.1 - any_round_trip * a_card.2 * a_card.2) a_card
-      ∧ is_a_root_whatever_the_round_trip any_round_trip (a_card.1 + a_card.1)
-        (a_card.1 * a_card.1 - any_round_trip * a_card.2 * a_card.2) (laid_face_down a_card) := by
-  simp only [is_a_root_whatever_the_round_trip, the_absurd_product_whatever_the_round_trip, laid_face_down, Int.add_mul, Int.mul_neg,
-    Int.neg_mul, Int.neg_neg, Int.mul_comm a_card.2 a_card.1]
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> omega
-
---| THE RITE, IN WAVE NUMBERS.  One more rite.  The mirror is the transform, on a mesh of two.  The two cards are the two
---| places.  What the mirror holds up is wave number nothing: the level part, the same on both cards.  What it turns over is
---| wave number one: the part that alternates, held on the one card and owed on the other.  The two cards together are twice
---| the first and the two cards apart are twice the second.  And the triangle is still drawn after the transform: the card by
---| itself beside its opposite by itself is twice what is held up by itself and twice what is turned over by itself, whole,
---| with nothing by the root.  What the two cards are apart, by itself, is four of what is turned over by itself; and that is
---| the squares together less twice the card by its opposite.  So the gap is the wave number that alternates and nothing else.
-def the_two_cards_together (a_card : Int × Int) : Int × Int :=
-  (a_card.1 + (laid_face_down a_card).1, a_card.2 + (laid_face_down a_card).2)
-def the_two_cards_apart (a_card : Int × Int) : Int × Int :=
-  (a_card.1 - (laid_face_down a_card).1, a_card.2 - (laid_face_down a_card).2)
-
-theorem together_is_twice_what_is_held_up_and_apart_is_twice_what_is_turned_over (a_card : Int × Int) :
-    the_two_cards_together a_card
-        = ((what_the_mirror_holds_up a_card).1 + (what_the_mirror_holds_up a_card).1,
-           (what_the_mirror_holds_up a_card).2 + (what_the_mirror_holds_up a_card).2)
-      ∧ the_two_cards_apart a_card
-        = ((what_the_mirror_turns_over a_card).1 + (what_the_mirror_turns_over a_card).1,
-           (what_the_mirror_turns_over a_card).2 + (what_the_mirror_turns_over a_card).2) := by
-  simp only [the_two_cards_together, the_two_cards_apart, laid_face_down, what_the_mirror_holds_up, what_the_mirror_turns_over]
-  refine ⟨Prod.ext ?_ ?_, Prod.ext ?_ ?_⟩ <;> simp only <;> omega
-
-theorem do_the_rite_in_wave_numbers (any_round_trip : Int) (a_card : Int × Int) :
-    ((the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1
-          + (the_absurd_product_whatever_the_round_trip any_round_trip (laid_face_down a_card) (laid_face_down a_card)).1
-        = 2 * (a_card.1 * a_card.1) + 2 * (any_round_trip * a_card.2 * a_card.2)
-      ∧ (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).2
-          + (the_absurd_product_whatever_the_round_trip any_round_trip (laid_face_down a_card) (laid_face_down a_card)).2 = 0)
-      ∧ the_absurd_product_whatever_the_round_trip any_round_trip (the_two_cards_apart a_card) (the_two_cards_apart a_card)
-          = (4 * (any_round_trip * a_card.2 * a_card.2), 0)
-      ∧ (the_absurd_product_whatever_the_round_trip any_round_trip (the_two_cards_apart a_card) (the_two_cards_apart a_card)).1
-          = (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1
-            + (the_absurd_product_whatever_the_round_trip any_round_trip (laid_face_down a_card) (laid_face_down a_card)).1
-            - 2 * (the_absurd_product_whatever_the_round_trip any_round_trip a_card (laid_face_down a_card)).1 := by
-  obtain ⟨held_up, turned_over⟩ := a_card
-  simp only [the_absurd_product_whatever_the_round_trip, the_two_cards_apart, laid_face_down, Int.mul_neg, Int.neg_mul, Int.neg_neg,
-    Int.sub_self, Int.zero_mul, Int.mul_zero, Int.zero_add, Int.add_zero, Int.sub_neg, Int.mul_add, Int.add_mul,
-    Int.mul_comm turned_over held_up, Prod.mk.injEq]
-  generalize any_round_trip * turned_over * turned_over = turned_over_by_itself
-  generalize held_up * held_up = held_up_by_itself
-  generalize held_up * turned_over = the_one_by_the_other
-  refine ⟨⟨?_, ?_⟩, ⟨?_, trivial⟩, ?_⟩ <;> omega
-
---| The whiskey is one, held or owed.
-theorem the_whiskey_is_one_held_or_one_owed (with_the_whiskey : Bool) :
-    pick_some_meaning (taste_of_your_whiskey with_the_whiskey) = if with_the_whiskey then 1 else -1 := by
-  cases with_the_whiskey <;> decide
-
---| Where the rite lands on the device.  What is held up is the middle card by the bent card; what is turned over is the
---| middle card, with the whiskey or without.
-def where_the_rite_lands (with_the_whiskey : Bool) : Int × Int :=
-  (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (taste_of_your_whiskey with_the_whiskey) * pick_the_middle_card)
-
---| Without the whiskey is with the whiskey, in the mirror.
-theorem the_whiskey_is_the_mirror (with_the_whiskey : Bool) :
-    where_the_rite_lands (! with_the_whiskey) = laid_face_down (where_the_rite_lands with_the_whiskey) := by
-  cases with_the_whiskey <;> decide
-
---| The root the knower's fact returns is where the rite lands, with the whiskey when the fact clicks and without when it does not.
-theorem the_root_is_where_the_rite_lands (the_knowers_bit : FACT) :
-    you_re_a_daisy_if_you_do the_knowers_bit = where_the_rite_lands (the_click the_knowers_bit) := by
-  obtain ⟨t, c⟩ := the_knowers_bit
-  cases c with
-  | isFalse _ =>
-    show (pick_the_middle_card * pick_the_bent_card, - pick_the_middle_card)
-      = (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (taste_of_your_whiskey false) * pick_the_middle_card)
-    rw [the_whiskey_is_one_held_or_one_owed]; decide
-  | isTrue _ =>
-    show (pick_the_middle_card * pick_the_bent_card, pick_the_middle_card)
-      = (pick_the_middle_card * pick_the_bent_card, pick_some_meaning (taste_of_your_whiskey true) * pick_the_middle_card)
-    rw [the_whiskey_is_one_held_or_one_owed]; decide
-
-end the_rite
-
---| Distance.  Velocity.  Where you stood.  Where you stood, again.  Four terms.  You have seen them as the basis.
-def the_first_relative_position : Measurement.{0} := .origin zero another_zero Prop
-def the_second_relative_position : Measurement.{0} := .origin zero another_zero Prop
-def the_distance : Measurement.{0} := .distance_to zero another_zero another_zero Prop Type the_first_relative_position
-def the_velocity : Measurement.{0} :=
-  .speed zero another_zero another_zero another_zero Prop Type Prop the_distance the_second_relative_position
-def a_spinor_appears : Measurement.{0} × Measurement.{0} × Measurement.{0} × Measurement.{0} :=
-  (the_distance, the_velocity, the_first_relative_position, the_second_relative_position)
-
---| Put the four back together.  This is that basis.
-theorem the_four_put_back_together_are_the_basis : a_spinor_appears.2.1 = the_basis := rfl
 
 def an_apparent_product_of_arbitrary_numbers : Area := the_length_of_the_argument a_spinor_appears.2.1.the_reading * an_exclusive_choice
 
 theorem the_jacobian_free_difference_is_a_polynomial_in_the_proof (y h : an_interpretation) :
     by_propositional_extension (some_arbitrary_implication_of (y + h) - some_arbitrary_implication_of y)
              ((an_interpretation.assume an_apparent_product_of_arbitrary_numbers * y - an_interpretation.assume the_bend_in_the_card) * h + an_interpretation.assume an_exclusive_choice * (h * h)) := by
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  rw [metaphorically_speaking_of_course]
   simp only [the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number,
     the_meaning_of_some_arbitrary_implication_is_a_residual_of_some_kind,
     an_apparent_product_of_arbitrary_numbers, the_trick_to_multiplication, describes_a_natural_number,
@@ -1099,9 +1505,9 @@ open readers_experience the_table the_table.an_interpretation
 theorem make_sure_you_can_still_draw_triangles (y h : an_interpretation)
     (go_that_way : by_propositional_extension (the_inverse_slope_intercept_formulation y * h + some_arbitrary_implication_of y) QED_by_RFL) :
     by_propositional_extension (some_arbitrary_implication_of (y + h)) (an_interpretation.assume an_exclusive_choice * (h * h)) := by
-  have somewhere:= (the_meaning_of_propositional_extensionality_is_metaphoric _ _).1 (the_residual_could_be_a_pointing_unit_vector y h)
-  have somewhere_else := (the_meaning_of_propositional_extensionality_is_metaphoric _ _).1 go_that_way
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  have somewhere:= (metaphorically_speaking_of_course _ _).1 (the_residual_could_be_a_pointing_unit_vector y h)
+  have somewhere_else := (metaphorically_speaking_of_course _ _).1 go_that_way
+  rw [metaphorically_speaking_of_course]
   have nowhere : pick_some_meaning QED_by_RFL = 0 := by decide
   rw [nowhere] at somewhere_else
   simp only [the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number]
@@ -1120,7 +1526,7 @@ theorem where_is_the_quarter? :
           is_a_root_whatever_the_round_trip any_round_trip (a_card.1 + a_card.1)
               (a_card.1 * a_card.1 - any_round_trip * a_card.2 * a_card.2) a_card
             ∧ is_a_root_whatever_the_round_trip any_round_trip (a_card.1 + a_card.1)
-              (a_card.1 * a_card.1 - any_round_trip * a_card.2 * a_card.2) (laid_face_down a_card)) :=
+              (a_card.1 * a_card.1 - any_round_trip * a_card.2 * a_card.2) (godel_got_dunked_on a_card)) :=
   it_s_all_the_same_to_lean ⟨fun _the_readers_experience => do_the_rite, fun _the_readers_interpretation => make_sure_you_can_still_draw_triangles⟩
 end the_galerkin_process_finished
 --#print axioms make_sure_you_can_still_draw_triangles    -- [propext, Quot.sound]
@@ -1648,12 +2054,6 @@ section the_opposite_of_the_knowers_bit
 --| Lean's not, and its click is the other way, whichever way the knower's clicked: the device mints no false fact; the
 --| false is the knower's, turned over.  And on rows of the knower's bits the opposite of the diagonal is none of the rows:
 --| the diagonal of the reals, one bit at a time.
-def face_down (k : FACT) : FACT := { truth := ¬ k.truth, click := @instDecidableNot _ k.click }
-
-theorem the_opposite_clicks_the_other_way (k : FACT) :
-    the_representation.the_click (face_down k) = ! the_representation.the_click k := by
-  obtain ⟨t, c⟩ := k
-  cases c <;> rfl
 
 theorem the_force_is_with_us (k : FACT) :
     the_representation.the_click (face_down k) ≠ the_representation.the_click k := by
@@ -3025,54 +3425,8 @@ theorem a_watched_card_holds_what_is_under_it_twice : ∀ (a_fact : FACT) (an_en
 
 end built_up_and_read_down
 
-section the_natural_and_the_rational_decoded
+section the_hand_and_its_metaphor
 open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
-
---| How tall is it?  That is all the reader asks of a Natural.
-def how_tall : Natural → Nat
-  | .zero _ => 0
-  | .number _ _ what_is_under => how_tall what_is_under + 1
-
---| Deal one back.  Nothing on it but the truth.
-def a_natural_this_tall : Nat → Natural
-  | 0 => .zero zero
-  | this_tall + 1 => .number zero another_zero (a_natural_this_tall this_tall)
-
-theorem dealt_and_read_it_is_as_tall_as_asked : ∀ this_tall : Nat, how_tall (a_natural_this_tall this_tall) = this_tall
-  | 0 => rfl
-  | this_tall + 1 => by show how_tall (a_natural_this_tall this_tall) + 1 = _; rw [dealt_and_read_it_is_as_tall_as_asked this_tall]
-
-def as_tall_as (this that : Natural) : Prop := how_tall this = how_tall that
-
---| A Natural, as the reader keeps it, is a natural number.  There and back.  The facts on it are what the reader forgot.
-def the_natural_as_read_is_ℕ : Meanings.Correspondence (Quot as_tall_as) Nat where
-  there := Quot.lift how_tall (fun _ _ they_are_as_tall => they_are_as_tall)
-  back := fun this_tall => Quot.mk as_tall_as (a_natural_this_tall this_tall)
-  there_then_back := fun a_natural => Quot.inductionOn a_natural
-    (fun a_tape => Quot.sound (dealt_and_read_it_is_as_tall_as_asked (how_tall a_tape)))
-  back_then_there := dealt_and_read_it_is_as_tall_as_asked
-
---| Two Naturals as tall as each other.  One reading.  Not one Natural.
-theorem as_tall_and_not_the_same :
-    as_tall_as (.zero zero) (.zero (face_down zero)) ∧ Natural.zero zero ≠ Natural.zero (face_down zero) :=
-  ⟨rfl, fun they_are_one => by
-    have the_facts_are_one : zero = face_down zero := Natural.zero.inj they_are_one
-    have the_clicks_are_one := congrArg the_representation.the_click the_facts_are_one
-    exact Bool.noConfusion the_clicks_are_one⟩
-
---| The decoding of the map: write a tape, carry it to a Natural, read it.  The length of the tape.
-def as_a_natural : Abstraction → Natural
-  | .satire_about a_fact => .zero a_fact
-  | .compile a_fact _ the_rest => .number a_fact another_zero (as_a_natural the_rest)
-  | .execute _ _ the_rest => as_a_natural the_rest
-
-theorem the_natural_decodes_the_count : ∀ an_abstraction : Abstraction,
-    how_tall (as_a_natural an_abstraction) = compute_the_length_of (count_the_symbols_in an_abstraction)
-  | .satire_about _ => rfl
-  | .compile _ _ the_rest => by
-      show how_tall (as_a_natural the_rest) + 1 = compute_the_length_of (count_the_symbols_in the_rest) + 1
-      rw [the_natural_decodes_the_count the_rest]
-  | .execute _ _ the_rest => the_natural_decodes_the_count the_rest
 
 --| So the hand and its metaphor decode to one number.  It was pure bullshit.
 theorem the_hand_and_its_metaphor_decode_alike (the_tape : List FACT) :
@@ -3081,92 +3435,7 @@ theorem the_hand_and_its_metaphor_decode_alike (the_tape : List FACT) :
   rw [the_natural_decodes_the_count, the_natural_decodes_the_count]
   exact congrArg compute_the_length_of (congrFun pure_bullshit the_tape)
 
---| The Number holds the sign.  Ask the fact on top of it.
-def the_sign_on : Number → Bool
-  | .zero a_fact => the_representation.the_click a_fact
-  | .one a_fact _ => the_representation.the_click a_fact
-
---| The Natural holds the Number, and one bit of its own: is this one taken?
-def the_sign_in : Natural → Bool
-  | .zero _ => true
-  | .number _ a_number _ => the_sign_on a_number
-def is_it_taken? : Natural → Bool
-  | .zero a_fact => the_representation.the_click a_fact
-  | .number a_fact _ _ => the_representation.the_click a_fact
-
---| One ratio beside another.  Whole numbers over whole numbers, and nothing divided.
-def one_ratio_beside_another (this that : Int × Int) : Int × Int := (this.1 * that.2 + that.1 * this.2, this.2 * that.2)
-def are_one_ratio (this that : Int × Int) : Prop := this.1 * that.2 = that.1 * this.2
-
---| What one layer is worth.  Before the slip, its index.  After the slip, one over its index.  Signed.  If it is taken.
-def what_a_layer_is_worth (the_slip : FACT) (the_index : Natural) : Int × Int :=
-  if is_it_taken? the_index = true then
-    (if the_representation.the_click the_slip = true
-     then ((if the_sign_in the_index = true then 1 else -1) * (how_tall the_index : Int), 1)
-     else ((if the_sign_in the_index = true then 1 else -1), (how_tall the_index : Int)))
-  else (0, 1)
-
---| 1 + 2 + 3 … to the slip.  Then 1/n + 1/(n+1) + …
-def decoded : Rational → Int × Int
-  | .zero _ => (0, 1)
-  | .number the_slip the_index what_is_under => one_ratio_beside_another (what_a_layer_is_worth the_slip the_index) (decoded what_is_under)
-
---| The sign is where Episode 1 put it.  Two that click false: the order is turned over.  And no such number is under itself.
-theorem the_number_holds_the_sign : ∀ (this that : Number),
-      (Number.le (.one zero this) (.one zero that) ↔ Number.le this that)
-    ∧ (Number.le (.one (face_down zero) this) (.one (face_down zero) that) ↔ ¬ Number.le this that)
-    ∧ Number.le (.one (face_down zero) this) (.one zero that)
-    ∧ ¬ Number.le (.one zero this) (.one (face_down zero) that) :=
-  fun _ _ => ⟨Iff.rfl, Iff.rfl, trivial, fun it_is_under => it_is_under⟩
-
---| A layer of index q, slipped, taken, held.  Lay it p times.
-def so_many_of_one_over (the_index : Nat) : Nat → Rational
-  | 0 => .zero zero
-  | so_many + 1 => .number (face_down zero) (.number zero another_zero (a_natural_this_tall the_index)) (so_many_of_one_over the_index so_many)
-
---| Every ratio is found.  p over q, for any p, and any q past nothing.
-theorem every_ratio_is_found (the_index : Nat) : ∀ so_many : Nat,
-    are_one_ratio (decoded (so_many_of_one_over the_index so_many)) ((so_many : Int), ((the_index + 1 : Nat) : Int))
-  | 0 => by show (0 : Int) * _ = _ * 1; simp only [Int.zero_mul, Int.mul_one, Int.natCast_zero]
-  | so_many + 1 => by
-      have so_far := every_ratio_is_found the_index so_many
-      have the_layer : what_a_layer_is_worth (face_down zero) (.number zero another_zero (a_natural_this_tall the_index))
-          = (1, ((the_index + 1 : Nat) : Int)) := by
-        show (1, ((how_tall (a_natural_this_tall the_index) + 1 : Nat) : Int)) = _
-        rw [dealt_and_read_it_is_as_tall_as_asked]
-      show are_one_ratio (one_ratio_beside_another (what_a_layer_is_worth _ _) (decoded (so_many_of_one_over the_index so_many))) _
-      rw [the_layer]
-      unfold are_one_ratio at so_far ⊢
-      unfold one_ratio_beside_another
-      generalize decoded (so_many_of_one_over the_index so_many) = what_is_under at so_far ⊢
-      obtain ⟨over, under⟩ := what_is_under
-      show (1 * under + over * ((the_index + 1 : Nat) : Int)) * ((the_index + 1 : Nat) : Int)
-            = ((so_many + 1 : Nat) : Int) * (((the_index + 1 : Nat) : Int) * under)
-      have so_far' : over * ((the_index + 1 : Nat) : Int) = (so_many : Int) * under := so_far
-      rw [so_far', Int.one_mul, Int.natCast_succ so_many, Int.add_mul, Int.add_mul, Int.one_mul,
-          Int.mul_assoc, Int.mul_comm under]
-      exact Int.add_comm _ _
-
---| And owed.  Turn the sign over on the Number and the same ratio comes out owed.
-theorem one_over_owed : ∀ the_index : Nat,
-    decoded (.number (face_down zero) (.number zero (.zero (face_down zero)) (a_natural_this_tall the_index)) (.zero zero))
-      = (-1 * 1 + 0 * ((how_tall (a_natural_this_tall the_index) + 1 : Nat) : Int), ((how_tall (a_natural_this_tall the_index) + 1 : Nat) : Int) * 1) :=
-  fun _ => rfl
-
---| Before the slip it counts.  One and two and three is six.
-theorem one_and_two_and_three :
-    decoded (.number zero (a_natural_this_tall 3) (.number zero (a_natural_this_tall 2) (.number zero (a_natural_this_tall 1) (.zero zero))))
-      = (6, 1) := by decide
-
---| After it, a half and a third: five sixths.
-theorem a_half_and_a_third :
-    are_one_ratio
-      (decoded (.number (face_down zero) (a_natural_this_tall 2) (.number (face_down zero) (a_natural_this_tall 3) (.zero zero))))
-      (5, 6) := by
-  show (decoded _).1 * 6 = 5 * (decoded _).2
-  decide
-
-end the_natural_and_the_rational_decoded
+end the_hand_and_its_metaphor
 
 section the_number_built_this_way
 open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
@@ -3660,142 +3929,6 @@ theorem the_house_by_the_final_crank :
 
 end the_rest_of_the_refactor
 
-section every_ratio_by_one_over_this_and_one_over_that
-open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
-
---| Take the biggest one-over that fits.  Then the biggest that fits in what is left.  Until nothing is left.
-def the_ones_over (patience : Nat) (this_many that_many : Nat) : List Nat :=
-  match patience with
-  | 0 => []
-  | patience + 1 =>
-      if this_many = 0 then []
-      else ((that_many + this_many - 1) / this_many)
-            :: the_ones_over patience (this_many * ((that_many + this_many - 1) / this_many) - that_many)
-                                      (that_many * ((that_many + this_many - 1) / this_many))
-
---| One over this, and one over that, and so on, added up.  Nothing divided.
-def added_up : List Nat → Nat × Nat
-  | [] => (0, 1)
-  | one_over :: the_rest => (1 * (added_up the_rest).2 + (added_up the_rest).1 * one_over, one_over * (added_up the_rest).2)
-
---| Each one over a bigger number than the last.  No one-over used twice.
-def each_bigger_than_the_last : Nat → List Nat → Prop
-  | _, [] => True
-  | the_last, one_over :: the_rest => the_last < one_over ∧ each_bigger_than_the_last one_over the_rest
-
-theorem the_biggest_that_fits (this_many that_many : Nat) (something : this_many ≠ 0) :
-    that_many ≤ this_many * ((that_many + this_many - 1) / this_many)
-    ∧ this_many * ((that_many + this_many - 1) / this_many) < that_many + this_many := by
-  have it_is_past_nothing : 0 < this_many := Nat.pos_of_ne_zero something
-  have not_too_big := Nat.mul_div_le (that_many + this_many - 1) this_many
-  have big_enough := Nat.lt_mul_div_succ (that_many + this_many - 1) it_is_past_nothing
-  rw [Nat.mul_succ] at big_enough
-  generalize this_many * ((that_many + this_many - 1) / this_many) = what_fits at not_too_big big_enough ⊢
-  constructor
-  · omega
-  · omega
-
---| Added up, they are the ratio.
-theorem added_up_they_are_the_ratio : ∀ (patience this_many that_many : Nat), this_many ≤ patience →
-    (added_up (the_ones_over patience this_many that_many)).1 * that_many
-      = this_many * (added_up (the_ones_over patience this_many that_many)).2
-  | 0, this_many, that_many, enough => by
-      have nothing : this_many = 0 := by omega
-      subst nothing
-      show 0 * that_many = 0 * 1
-      rw [Nat.zero_mul, Nat.zero_mul]
-  | patience + 1, this_many, that_many, enough => by
-      unfold the_ones_over
-      by_cases nothing : this_many = 0
-      · rw [if_pos nothing]; subst nothing
-        show 0 * that_many = 0 * 1
-        rw [Nat.zero_mul, Nat.zero_mul]
-      · rw [if_neg nothing]
-        have it_fits := the_biggest_that_fits this_many that_many nothing
-        generalize (that_many + this_many - 1) / this_many = one_over at it_fits ⊢
-        have fewer_left : this_many * one_over - that_many ≤ patience := by omega
-        have so_far := added_up_they_are_the_ratio patience (this_many * one_over - that_many) (that_many * one_over) fewer_left
-        show (1 * (added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over))).2
-                + (added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over))).1 * one_over) * that_many
-              = this_many * (one_over * (added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over))).2)
-        generalize added_up (the_ones_over patience (this_many * one_over - that_many) (that_many * one_over)) = what_is_left at so_far ⊢
-        obtain ⟨over, under⟩ := what_is_left
-        show (1 * under + over * one_over) * that_many = this_many * (one_over * under)
-        have so_far' : over * (that_many * one_over) = (this_many * one_over - that_many) * under := so_far
-        have the_rest_of_it : over * one_over * that_many = (this_many * one_over - that_many) * under := by
-          rw [Nat.mul_assoc, Nat.mul_comm one_over that_many]; exact so_far'
-        have back_together : this_many * one_over - that_many + that_many = this_many * one_over := Nat.sub_add_cancel it_fits.1
-        calc (1 * under + over * one_over) * that_many
-            = under * that_many + over * one_over * that_many := by rw [Nat.one_mul, Nat.add_mul]
-          _ = under * that_many + (this_many * one_over - that_many) * under := by rw [the_rest_of_it]
-          _ = (this_many * one_over - that_many + that_many) * under := by
-                rw [Nat.add_mul, Nat.mul_comm under that_many, Nat.add_comm]
-          _ = this_many * one_over * under := by rw [back_together]
-          _ = this_many * (one_over * under) := Nat.mul_assoc _ _ _
-
---| And each is over a bigger number than the last.
-theorem each_one_over_is_bigger_than_the_last : ∀ (patience this_many that_many the_last : Nat),
-    0 < that_many → this_many ≤ that_many → this_many * the_last < that_many →
-    each_bigger_than_the_last the_last (the_ones_over patience this_many that_many)
-  | 0, _, _, _, _, _, _ => trivial
-  | patience + 1, this_many, that_many, the_last, something_under, a_proper_ratio, past_the_last => by
-      unfold the_ones_over
-      by_cases nothing : this_many = 0
-      · rw [if_pos nothing]; trivial
-      · rw [if_neg nothing]
-        have it_fits := the_biggest_that_fits this_many that_many nothing
-        generalize (that_many + this_many - 1) / this_many = one_over at it_fits ⊢
-        have it_is_bigger : the_last < one_over := Nat.lt_of_not_le (fun not_bigger => by
-          have := Nat.mul_le_mul_left this_many not_bigger
-          omega)
-        have one_over_is_something : 0 < one_over := by omega
-        refine ⟨it_is_bigger, each_one_over_is_bigger_than_the_last patience _ _ one_over ?_ ?_ ?_⟩
-        · exact Nat.mul_pos something_under one_over_is_something
-        · have : that_many * 1 ≤ that_many * one_over := Nat.mul_le_mul_left that_many one_over_is_something
-          omega
-        · have less_is_left : this_many * one_over - that_many < that_many := by omega
-          exact Nat.mul_lt_mul_of_lt_of_le less_is_left (Nat.le_refl one_over) one_over_is_something
-
---| Lay them as layers, past the slip.
-def laid_as_layers : List Nat → Rational
-  | [] => .zero zero
-  | one_over :: the_rest => .number (face_down zero) (a_natural_this_tall one_over) (laid_as_layers the_rest)
-
-theorem a_layer_past_the_slip_is_one_over : ∀ one_over : Nat,
-    what_a_layer_is_worth (face_down zero) (a_natural_this_tall one_over) = (1, (one_over : Int))
-  | 0 => rfl
-  | one_over + 1 => by
-      show ((1 : Int), ((how_tall (a_natural_this_tall one_over) + 1 : Nat) : Int)) = _
-      rw [dealt_and_read_it_is_as_tall_as_asked]
-
-theorem decoded_the_layers_are_what_was_added_up : ∀ the_ones : List Nat,
-    decoded (laid_as_layers the_ones) = (((added_up the_ones).1 : Int), ((added_up the_ones).2 : Int))
-  | [] => rfl
-  | one_over :: the_rest => by
-      show one_ratio_beside_another (what_a_layer_is_worth (face_down zero) (a_natural_this_tall one_over)) (decoded (laid_as_layers the_rest)) = _
-      rw [a_layer_past_the_slip_is_one_over, decoded_the_layers_are_what_was_added_up the_rest]
-      show ((1 : Int) * ((added_up the_rest).2 : Int) + ((added_up the_rest).1 : Int) * (one_over : Int), (one_over : Int) * ((added_up the_rest).2 : Int))
-          = (((1 * (added_up the_rest).2 + (added_up the_rest).1 * one_over : Nat) : Int), ((one_over * (added_up the_rest).2 : Nat) : Int))
-      rw [Int.natCast_add, Int.natCast_mul, Int.natCast_mul, Int.natCast_mul, Int.natCast_one]
-
---| EVERY RATIO UNDER ONE.  One over this and one over that, each over a bigger number than the last, never the same one twice.
-theorem every_ratio_under_one_is_found_without_using_one_twice (this_many that_many : Nat)
-    (something_under : 0 < that_many) (a_proper_ratio : this_many ≤ that_many) :
-    ∃ the_ones : List Nat,
-      each_bigger_than_the_last 0 the_ones
-      ∧ are_one_ratio (decoded (laid_as_layers the_ones)) ((this_many : Int), (that_many : Int)) := by
-  refine ⟨the_ones_over this_many this_many that_many,
-    each_one_over_is_bigger_than_the_last this_many this_many that_many 0 something_under a_proper_ratio (by omega), ?_⟩
-  rw [decoded_the_layers_are_what_was_added_up]
-  show ((added_up (the_ones_over this_many this_many that_many)).1 : Int) * (that_many : Int)
-      = (this_many : Int) * ((added_up (the_ones_over this_many this_many that_many)).2 : Int)
-  rw [← Int.natCast_mul, ← Int.natCast_mul, added_up_they_are_the_ratio this_many this_many that_many (Nat.le_refl _)]
-
---| Three quarters is a half and a quarter.  Five sixths, a half and a third.
-theorem three_quarters_and_five_sixths :
-    the_ones_over 3 3 4 = [2, 4] ∧ the_ones_over 5 5 6 = [2, 3] ∧ the_ones_over 4 4 13 = [4, 18, 468] := by decide
-
-end every_ratio_by_one_over_this_and_one_over_that
 
 section three_products_and_the_one_inferred
 open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table
@@ -4182,7 +4315,7 @@ def the_root_comes_out_either_way (the_knowers_bit : FACT) : Prop :=
 --| mirror, because without the whiskey is with the whiskey in the mirror.
 theorem the_root_and_its_opposite (the_knowers_bit : FACT) : the_root_comes_out_either_way the_knowers_bit := by
   have the_rite := do_the_rite the_round_trip (you_re_a_daisy_if_you_do the_knowers_bit)
-  have in_the_mirror : you_re_a_daisy_if_you_do (face_down the_knowers_bit) = laid_face_down (you_re_a_daisy_if_you_do the_knowers_bit) := by
+  have in_the_mirror : you_re_a_daisy_if_you_do (face_down the_knowers_bit) = godel_got_dunked_on (you_re_a_daisy_if_you_do the_knowers_bit) := by
     rw [the_root_is_where_the_rite_lands, the_opposite_clicks_the_other_way, the_whiskey_is_the_mirror, ← the_root_is_where_the_rite_lands]
   have twice_what_is_held_up := the_sum_is_twice_the_whole_part the_knowers_bit
   have what_is_left := the_product_is_the_interval the_knowers_bit
@@ -4281,7 +4414,7 @@ theorem the_miss_clicks_with_the_compiler (seen : Nat → Nat → an_interpretat
               + (pick_some_meaning (seen halvings panel).2 - pick_some_meaning (seen halvings (panel + 1)).2)) := by
   simp only [what_is_there_at_the_middle_as_the_compiler_has_it, what_the_element_says_is_there,
               the_middle_of_a_panel_as_the_compiler_has_it, the_meaning_of_subtraction, the_meaning_of_addition, the_meaning_of_multiplication,
-              the_integral_meaning_of_a_number, a_proof_of_the_meaning_of_quotient_soundness, the_panels_double_every_time]
+              the_integral_meaning_of_a_number, is_obviously_an_integer, the_panels_double_every_time]
 
 theorem being_within_tolerance_clicks_with_the_compiler (tolerance the_limit : Area) (the_miss : an_interpretation) :
     within_one_part_in tolerance the_limit the_miss
@@ -4327,7 +4460,7 @@ def continuous_at_a_third (some_theory : Area × Area → an_interpretation × a
     by_propositional_extension (some_theory (some_proof_of_length fencepost, the_panels_after halvings)).1 (some_theory (ast₁, ast₁ + ast₁ + ast₁)).1
 
 theorem a_smooth_talker_is_continuous : continuous_at_a_third a_smooth_talker :=
-  ⟨0, fun _T_ _T_ _T_ _T_ _T_ => (the_meaning_of_propositional_extensionality_is_metaphoric _ _).2 rfl⟩
+  ⟨0, fun _T_ _T_ _T_ _T_ _T_ => (metaphorically_speaking_of_course _ _).2 rfl⟩
 
 theorem a_card_up_the_sleeve_is_not : ¬ continuous_at_a_third a_card_up_the_sleeve := by
   intro ⟨near_enough, every_post_beside_it⟩
@@ -4428,7 +4561,7 @@ def the_bend_of_a_panel (seen : Nat → Nat → an_interpretation × an_interpre
 
 theorem a_smooth_talker_has_no_bend (halvings panel : Nat) :
     by_propositional_extension (the_bend_of_a_panel (what_the_mesh_sees a_smooth_talker) halvings panel) QED_by_RFL := by
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric, the_bend_of_a_panel, the_meaning_of_subtraction]
+  rw [metaphorically_speaking_of_course, the_bend_of_a_panel, the_meaning_of_subtraction]
   simp only [what_the_mesh_sees, a_smooth_talker, nothing_is_owed_and_nothing_is_held]; rfl
 
 theorem a_card_up_the_sleeve_has_no_bend_either (halvings panel : Nat) :
@@ -4437,7 +4570,7 @@ theorem a_card_up_the_sleeve_has_no_bend_either (halvings panel : Nat) :
 
 theorem a_dog_eared_card_bends_on_the_first_panel_and_no_other (halvings panel : Nat) :
     by_propositional_extension (the_bend_of_a_panel (what_the_mesh_sees a_dog_eared_card) halvings panel) QED_by_RFL ↔ panel ≠ 0 := by
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric, the_bend_of_a_panel, the_meaning_of_subtraction,
+  rw [metaphorically_speaking_of_course, the_bend_of_a_panel, the_meaning_of_subtraction,
     (what_a_dog_eared_card_says _ _).2, (what_a_dog_eared_card_says _ _).2, if_neg (Nat.succ_ne_zero panel),
     nothing_is_owed_and_nothing_is_held]
   by_cases the_corner : panel = 0
@@ -4463,9 +4596,9 @@ theorem the_element_says_the_same_from_either_end (panels : Area) (the_left_post
     by_propositional_extension
       (the_middle_of_a_panel panels (read_from_the_other_end the_right_post) (read_from_the_other_end the_left_post))
       (the_middle_of_a_panel panels the_left_post the_right_post) := by
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  rw [metaphorically_speaking_of_course]
   simp only [the_middle_of_a_panel_as_the_compiler_has_it, read_from_the_other_end, the_meaning_of_addition, the_meaning_of_multiplication,
-    the_meaning_of_subtraction, the_meaning_of_negation, the_integral_meaning_of_a_number, a_proof_of_the_meaning_of_quotient_soundness]
+    the_meaning_of_subtraction, the_meaning_of_negation, the_integral_meaning_of_a_number, is_obviously_an_integer]
   rw [Int.add_comm (pick_some_meaning the_right_post.1)]
   omega
 
@@ -4473,7 +4606,7 @@ theorem the_bend_is_the_same_from_either_end (the_left_post the_right_post : an_
     by_propositional_extension
       ((read_from_the_other_end the_left_post).2 - (read_from_the_other_end the_right_post).2)
       (the_right_post.2 - the_left_post.2) := by
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  rw [metaphorically_speaking_of_course]
   simp only [read_from_the_other_end, the_meaning_of_subtraction, the_meaning_of_negation]
   omega
 
@@ -4484,7 +4617,7 @@ theorem the_slope_is_what_is_owed (a_post : an_interpretation × an_interpretati
 
 theorem read_from_the_other_end_and_back_is_as_it_was (a_post : an_interpretation × an_interpretation) :
     by_propositional_extension (read_from_the_other_end (read_from_the_other_end a_post)).2 a_post.2 := by
-  rw [the_meaning_of_propositional_extensionality_is_metaphoric]
+  rw [metaphorically_speaking_of_course]
   simp only [read_from_the_other_end, the_meaning_of_negation]
   omega
 
@@ -4626,7 +4759,7 @@ def really_continuous_at_a_third (some_theory : (Nat → Area × Area) → an_in
 
 omit whether_two_places_are_one in
 theorem a_really_smooth_talker_is_continuous : really_continuous_at_a_third a_really_smooth_talker :=
-  ⟨0, fun _ _ _ _ _ => (the_meaning_of_propositional_extensionality_is_metaphoric _ _).2 rfl⟩
+  ⟨0, fun _ _ _ _ _ => (metaphorically_speaking_of_course _ _).2 rfl⟩
 
 theorem a_real_card_up_the_sleeve_is_not : ¬ really_continuous_at_a_third a_real_card_up_the_sleeve := by
   intro ⟨near_enough, every_post_beside_it⟩
@@ -4708,12 +4841,12 @@ def what_a_card_leaves (any_round_trip : Int) (a_card on_this_card : Int × Int)
     + (a_card.1 * a_card.1 - any_round_trip * a_card.2 * a_card.2)
 
 theorem by_the_rite_a_card_leaves_nothing_on_itself_or_in_the_mirror (any_round_trip : Int) (a_card : Int × Int) :
-    what_a_card_leaves any_round_trip a_card a_card = 0 ∧ what_a_card_leaves any_round_trip a_card (laid_face_down a_card) = 0 :=
+    what_a_card_leaves any_round_trip a_card a_card = 0 ∧ what_a_card_leaves any_round_trip a_card (godel_got_dunked_on a_card) = 0 :=
   ⟨(do_the_rite any_round_trip a_card).1.1, (do_the_rite any_round_trip a_card).2.1⟩
 
 theorem on_what_the_mirror_holds_up_a_card_leaves_what_is_turned_over_by_itself_owed (any_round_trip : Int) (a_card : Int × Int) :
-    what_a_card_leaves any_round_trip a_card (what_the_mirror_holds_up a_card) = - (any_round_trip * a_card.2 * a_card.2) := by
-  simp only [what_a_card_leaves, the_absurd_product_whatever_the_round_trip, what_the_mirror_holds_up, Int.mul_zero, Int.add_zero,
+    what_a_card_leaves any_round_trip a_card (what_if_zero_exists_because a_card) = - (any_round_trip * a_card.2 * a_card.2) := by
+  simp only [it_is_simply_the_case_that, what_a_card_leaves, the_absurd_product_whatever_the_round_trip, what_if_zero_exists_because, Int.mul_zero, Int.add_zero,
     Int.add_mul]
   omega
 
@@ -4727,15 +4860,15 @@ theorem by_the_rite_in_wave_numbers_it_is_four_of_what_is_turned_over_by_itself 
   congrArg Prod.fst (do_the_rite_in_wave_numbers any_round_trip a_card).2.1
 
 def the_panel_between_a_card_and_its_opposite (any_round_trip : Int) (a_card : Int × Int) : Nat → Nat → an_interpretation × an_interpretation
-  | 0, 0 => (a_proof_of (what_a_card_leaves any_round_trip a_card (laid_face_down a_card)), a_proof_of (- what_the_two_cards_are_apart_by_itself any_round_trip a_card))
+  | 0, 0 => (a_proof_of (what_a_card_leaves any_round_trip a_card (godel_got_dunked_on a_card)), a_proof_of (- what_the_two_cards_are_apart_by_itself any_round_trip a_card))
   | 0, _ + 1 => (a_proof_of (what_a_card_leaves any_round_trip a_card a_card), a_proof_of (what_the_two_cards_are_apart_by_itself any_round_trip a_card))
-  | _ + 1, _ => (a_proof_of (what_a_card_leaves any_round_trip a_card (what_the_mirror_holds_up a_card)), QED_by_RFL)
+  | _ + 1, _ => (a_proof_of (what_a_card_leaves any_round_trip a_card (what_if_zero_exists_because a_card)), QED_by_RFL)
 
 theorem on_that_panel_the_element_says_exactly_what_is_there (any_round_trip : Int) (a_card : Int × Int) :
     pick_some_meaning (what_is_there_at_the_middle (the_panel_between_a_card_and_its_opposite any_round_trip a_card) 0 0
         - what_the_element_says_is_there (the_panel_between_a_card_and_its_opposite any_round_trip a_card) 0 0) = 0 := by
   rw [the_miss_clicks_with_the_compiler]
-  simp only [the_panel_between_a_card_and_its_opposite, a_proof_of_the_meaning_of_quotient_soundness,
+  simp only [the_panel_between_a_card_and_its_opposite, is_obviously_an_integer,
     (by_the_rite_a_card_leaves_nothing_on_itself_or_in_the_mirror any_round_trip a_card).1,
     (by_the_rite_a_card_leaves_nothing_on_itself_or_in_the_mirror any_round_trip a_card).2,
     on_what_the_mirror_holds_up_a_card_leaves_what_is_turned_over_by_itself_owed,
@@ -4772,7 +4905,7 @@ theorem after_any_halvings_that_panel_says_exactly_what_is_there (any_round_trip
     exact on_that_panel_the_element_says_exactly_what_is_there any_round_trip a_card
   | succ halvings =>
     rw [the_miss_clicks_with_the_compiler]
-    simp only [the_panel_between_a_card_and_its_opposite, a_proof_of_the_meaning_of_quotient_soundness,
+    simp only [the_panel_between_a_card_and_its_opposite, is_obviously_an_integer,
       on_what_the_mirror_holds_up_a_card_leaves_what_is_turned_over_by_itself_owed, nothing_is_owed_and_nothing_is_held,
       Int.mul_neg, Int.mul_add, Int.mul_assoc]
     generalize ((2 ^ (halvings + 1) : Nat) : Int) * (any_round_trip * (a_card.2 * a_card.2)) = so_much
@@ -4916,7 +5049,7 @@ theorem isnt_that_a_daisy_whatever_the_mesh_sees
 
 --| The root for the fact face down is the root in the mirror.
 theorem the_root_face_down_is_the_root_in_the_mirror (the_knowers_bit : FACT) :
-    you_re_a_daisy_if_you_do (face_down the_knowers_bit) = laid_face_down (you_re_a_daisy_if_you_do the_knowers_bit) := by
+    you_re_a_daisy_if_you_do (face_down the_knowers_bit) = godel_got_dunked_on (you_re_a_daisy_if_you_do the_knowers_bit) := by
   rw [the_root_is_where_the_rite_lands, the_opposite_clicks_the_other_way, the_whiskey_is_the_mirror, ← the_root_is_where_the_rite_lands]
 
 --| THREE ROUND TRIPS.  With the rule, no whole number squares to it.  With the arm struck, nothing: the two cards are one.
