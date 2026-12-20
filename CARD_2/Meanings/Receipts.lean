@@ -192,13 +192,13 @@ def arranged          := the_crank_and_the_fencepost the_scale
 
 theorem taking_until_less_divides (the_one : Area) (there_is_one : 0 < compute_the_length_of the_one) (patience the_rest : Area)
     (patience_enough : compute_the_length_of the_rest ≤ compute_the_length_of patience) :
-    compute_the_length_of (dividing_each_term_by_hand patience the_rest the_one) = compute_the_length_of the_rest / compute_the_length_of the_one := by
+    compute_the_length_of (draw_the_conclusion patience the_rest the_one) = compute_the_length_of the_rest / compute_the_length_of the_one := by
   induction patience generalizing the_rest with
   | tree _ =>
     have nothing : compute_the_length_of the_rest = 0 := Nat.le_zero.mp patience_enough
-    simp only [dividing_each_term_by_hand, nothing, Nat.zero_div]; rfl
+    simp only [draw_the_conclusion, nothing, Nat.zero_div]; rfl
   | dt _ _ patience ih =>
-    simp only [dividing_each_term_by_hand]
+    simp only [draw_the_conclusion]
     split
     · rename_i h
       rw [Nat.div_eq_of_lt ((obviously_bigger_than_before _ _).1 h)]; rfl
@@ -315,7 +315,7 @@ theorem the_bullshits_order_is_the_count (a b : Area) : the_total_bullshit_of a 
       have step : Bullshit.le (the_total_bullshit_of (.dt fa na ra)) (the_total_bullshit_of (.dt fb nb rb))
           ↔ Number.le (the_value_of ra) (the_value_of rb) := by
         simp only [the_total_bullshit_of, Bullshit.le, zero, FACT.Truth]; exact Iff.rfl
-      rw [step, the_device_orders_the_natural_numbers]; exact Nat.succ_le_succ_iff.symm
+      rw [step, relying_on_combinatorics]; exact Nat.succ_le_succ_iff.symm
 
 --| Then the two closures, each of the different kind, the kind the knower is asked to believe: a stanza, two bounds, and
 --| whether the first is strictly under the second.  The experience is the two different arms, false on true and then true on
@@ -346,14 +346,14 @@ theorem the_experience_is_under_the_interpretation_and_not_back :
 --| other, are one thing in the quotient by the order.  So the gap is the same difference: nothing, and thirteen, the same.
 
 theorem the_interpretation_has_no_gap_and_the_experiences_is_the_bent_card :
-    the_total_bullshit_of apparent_difference_of_proposed_covariance = no_presents
-      ∧ apparent_difference_of_proposed_contravariance = an_exclusive_choice
-      ∧ compute_the_length_of apparent_difference_of_proposed_contravariance = bent_card := ⟨rfl, rfl, by decide⟩
+    the_total_bullshit_of the_apparent_difference_of_proposed_covariance = no_presents
+      ∧ the_apparent_difference_of_proposed_contravariance = an_exclusive_choice
+      ∧ compute_the_length_of the_apparent_difference_of_proposed_contravariance = bent_card := ⟨rfl, rfl, by decide⟩
 
 
 theorem the_gap_runs_one_way :
-    the_total_bullshit_of apparent_difference_of_proposed_covariance ≤ the_total_bullshit_of apparent_difference_of_proposed_contravariance
-      ∧ ¬ (the_total_bullshit_of apparent_difference_of_proposed_contravariance ≤ the_total_bullshit_of apparent_difference_of_proposed_covariance) :=
+    the_total_bullshit_of the_apparent_difference_of_proposed_covariance ≤ the_total_bullshit_of the_apparent_difference_of_proposed_contravariance
+      ∧ ¬ (the_total_bullshit_of the_apparent_difference_of_proposed_contravariance ≤ the_total_bullshit_of the_apparent_difference_of_proposed_covariance) :=
   ⟨(the_bullshits_order_is_the_count _ _).2 (by decide), fun back => absurd ((the_bullshits_order_is_the_count _ _).1 back) (by decide)⟩
 
 --| THE SAME, INFERRED FROM THE EXPERIENCE.  The author's, 16 November 2026: FACT.SAME can be inferred from the experience.
@@ -362,18 +362,18 @@ theorem the_gap_runs_one_way :
 --| the gap of the experience: the bent card.  That the constant is at least true is the receipt above.  The reader is rung
 --| 36's.  Hand it to SAME, and what SAME says is the gap: nothing and thirteen, the same.
 section by_propositional_extension
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35
-noncomputable def a_truth_about_the_experience : A_TRUTH_ABOUT FACT the_first_card rung30 rung31 :=
-  { you_the_reader := rung36.you_the_reader
-    TRUE := the_total_bullshit_of.{0,0} apparent_difference_of_proposed_covariance
-    a_constant := the_total_bullshit_of.{0,0} apparent_difference_of_proposed_contravariance
+open «springer-verlag» published the_representation assembly_instructions
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35
+noncomputable def a_truth_about_the_experience : A_TRUTH_ABOUT FACT the_first_card argument30 argument31 :=
+  { you_the_reader := argument36.you_the_reader
+    TRUE := the_total_bullshit_of.{0,0} the_apparent_difference_of_proposed_covariance
+    a_constant := the_total_bullshit_of.{0,0} the_apparent_difference_of_proposed_contravariance
     the_constant_is_at_least_true := (the_bullshits_order_is_the_count.{0,0} _ _).2 (by decide) }
 
 --| The same, said by Episode 5 and by nobody else.  The line of zeros is the universe it is said in.
 noncomputable def the_same_inferred_from_the_experience : FACT :=
-  FACT.SAME.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} (Box := FACT) (Pigeon := the_first_card) (fact := rung30) (about_the_world := rung31) (guano := a_truth_about_the_experience)
+  FACT.SAME.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0} (Box := FACT) (Pigeon := the_first_card) (fact := argument30) (about_the_world := argument31) (guano := a_truth_about_the_experience)
 
 
 --| And it is so.
@@ -384,19 +384,19 @@ end by_propositional_extension
 --| thirty-seventh rung, INFERRED, from a truth about the world.  Deal it again, the same hand, the same thirty-five rungs under
 --| it, with the truth about the experience where rung 36 stood.  It is dealt as Episode 12 deals: only the first rung declared.
 section the_deal
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions
-attribute [local instance high] rung01
+open «springer-verlag» published the_representation assembly_instructions
+attribute [local instance high] argument01
 
 end the_deal
 
 --| The rung carries two closures.  The conclusion: the constant against the gawk at it.  And α, inferred, which ends on the
 --| same.  The same it ends on is the one above: nothing and the bent card, one thing.
 section the_reading
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-noncomputable def the_conclusion_from_the_experience : Closure := the_knower_of_the_experience.same_difference.your_conclusion
-noncomputable def the_alpha_from_the_experience : Closure := the_knower_of_the_experience.α
+open «springer-verlag» published the_representation assembly_instructions
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35 a_truth_about_the_experience
+noncomputable def the_conclusion_from_the_experience : Closure := _YOU_THE_READER_.same_difference.your_conclusion
+noncomputable def the_alpha_from_the_experience : Closure := _YOU_THE_READER_.α
 
 theorem alpha_ends_on_the_same :
     ∃ (this that : FACT) (low slip : Bullshit) (p q : Option Prop),
@@ -408,9 +408,9 @@ theorem alpha_ends_on_the_same :
 --| one way in this episode was below: the gap, nothing under thirteen and not back.  The order on the closures does not keep it.
 set_option maxHeartbeats 400000 in
 theorem the_knower_of_the_experience_reads_one_way :
-    the_knower_of_the_experience.inferred? the_conclusion_from_the_experience the_alpha_from_the_experience := by
+    _YOU_THE_READER_.inferred? the_conclusion_from_the_experience the_alpha_from_the_experience := by
   show Closure.le the_conclusion_from_the_experience the_alpha_from_the_experience
-  unfold the_conclusion_from_the_experience the_alpha_from_the_experience the_knower_of_the_experience
+  unfold the_conclusion_from_the_experience the_alpha_from_the_experience _YOU_THE_READER_
   simp only [assembly_instructions.«ITS_YOU_!!», Closure.le]
   refine Or.inl ⟨Or.inl trivial, (the_bullshits_order_is_the_count.{0,0} _ _).2 (Nat.le_refl _), ?_, id⟩
   show Bullshit.le _ _
@@ -420,9 +420,9 @@ theorem the_knower_of_the_experience_reads_one_way :
   exact ⟨rfl, rfl, id, (trivial : True), (the_bullshits_order_is_the_count.{0,0} _ _).2 (Nat.le_refl _), (trivial : True)⟩
 set_option maxHeartbeats 400000 in
 theorem and_the_device_reads_it_back :
-    the_knower_of_the_experience.inferred? the_alpha_from_the_experience the_conclusion_from_the_experience := by
+    _YOU_THE_READER_.inferred? the_alpha_from_the_experience the_conclusion_from_the_experience := by
   show Closure.le the_alpha_from_the_experience the_conclusion_from_the_experience
-  unfold the_conclusion_from_the_experience the_alpha_from_the_experience the_knower_of_the_experience
+  unfold the_conclusion_from_the_experience the_alpha_from_the_experience _YOU_THE_READER_
   simp only [assembly_instructions.«ITS_YOU_!!», Closure.le]
   refine Or.inl ⟨Or.inl trivial, (the_bullshits_order_is_the_count.{0,0} _ _).2 (Nat.le_refl _), ?_, id⟩
   show Bullshit.le _ _
@@ -453,7 +453,7 @@ def what_did_execute_count? : String :=
 --| proofs on them.  Episode 12 says what it says of weights, which are naturals.  Here the same is said of Areas, with an Area
 --| for a clock where there was a number of steps, and with as many where there was equals.  First the table and its walks.
 --| As many: take either from the other and nothing is left.  Said of two Areas and of nothing else.
-instance (a b : Area) : Decidable (these_are_apparently_the_same a b) := inferInstanceAs (Decidable (_ ∧ _))
+instance (a b : Area) : Decidable (no_reflexive_difference_between a b) := inferInstanceAs (Decidable (_ ∧ _))
 
 
 
@@ -483,7 +483,7 @@ theorem counted_the_walks_are_the_walks (clock : Area) (a b : Bool) :
     simp only [the_walks_on_the_area, compute_the_length_of, the_walks, the_trick_to_addition, the_trick_to_multiplication, ih, counted_an_arm_is_its_weight]
 
 theorem the_walks_on_the_area_obey_the_table (clock : Area) (a b : Bool) :
-    these_are_apparently_the_same (the_walks_on_the_area (one_more (one_more clock)) a b + the_determinant_of_the_arms * the_walks_on_the_area clock a b)
+    no_reflexive_difference_between (the_walks_on_the_area (one_more (one_more clock)) a b + the_determinant_of_the_arms * the_walks_on_the_area clock a b)
             (the_trace_of_the_arms * the_walks_on_the_area (one_more clock) a b) := by
   rw [apparent_sameness_clicks_with_the_compiler]
   have trace := counted_the_trace_of_the_arms_is_the_trace
@@ -492,7 +492,7 @@ theorem the_walks_on_the_area_obey_the_table (clock : Area) (a b : Bool) :
   exact the_walks_obey_the_table (compute_the_length_of clock) a b
 
 theorem the_closed_walks_on_the_area_obey_the_table (clock : Area) :
-    these_are_apparently_the_same (the_closed_walks_on_the_area (one_more (one_more clock)) + the_determinant_of_the_arms * the_closed_walks_on_the_area clock)
+    no_reflexive_difference_between (the_closed_walks_on_the_area (one_more (one_more clock)) + the_determinant_of_the_arms * the_closed_walks_on_the_area clock)
             (the_trace_of_the_arms * the_closed_walks_on_the_area (one_more clock)) := by
   rw [apparent_sameness_clicks_with_the_compiler]
   have trace := counted_the_trace_of_the_arms_is_the_trace
@@ -550,10 +550,10 @@ open an_interpretation
 theorem the_residual_as_a_rate_is_the_table_as_a_line_on_the_account (u v w : an_interpretation) :
     by_propositional_extension ((v * v - w * u) - (v * v + assume the_trace_of_the_arms * (u * v) + assume the_determinant_of_the_arms * (u * u)))
              (- (u * (w + assume the_trace_of_the_arms * v + assume the_determinant_of_the_arms * u))) := by
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  simp only [quotient_soundness_of_palm_the_quarter, quotient_soundness_of_less, quotient_soundness_of_false_shuffle, quotient_soundness_of_assuming, quotient_soundness_turned_over,
+  rw [metaphorically_speaking_of_course]
+  simp only [the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number, the_meaning_of_negation,
     counted_the_trace_of_the_arms_is_the_trace, counted_the_determinant_of_the_arms_is_the_determinant]
-  exact the_residual_as_a_rate_is_the_table_as_a_line (quotient_soundness u) (quotient_soundness v) (quotient_soundness w)
+  exact the_residual_as_a_rate_is_the_table_as_a_line (pick_some_meaning u) (pick_some_meaning v) (pick_some_meaning w)
 
 --| THE SMALL ACCOUNTS.  The numbers Episode 12 writes as glyphs, each held as an Area the device already has: the tree for
 --| nothing, the basis for two, the inference for three, the basis twice over for four, the basis by the inference for six, and
@@ -614,10 +614,10 @@ theorem the_sixteen_steps_built_and_counted :
 
 --| Level: as many built as counted.  Short: something built is left uncounted.  Over: something counted was never built.
 theorem nine_are_level_on_the_memory_one_on_the_frame_three_short_and_three_over :
-    (reading_peoples_tables.filter fun step => decide (these_are_apparently_the_same (knowing_what_their_models_were step) (knowing_what_they_keep step))
-        && decide (these_are_apparently_the_same (knowing_what_their_models_were step) marks_sufficient_for_understanding)).length = 9
-      ∧ (reading_peoples_tables.filter fun step => decide (these_are_apparently_the_same (knowing_what_their_models_were step) (knowing_what_they_keep step))
-        && decide (these_are_apparently_the_same (knowing_what_their_models_were step) the_hidden_state_of_things)) = [((true, false), (true, false))]
+    (reading_peoples_tables.filter fun step => decide (no_reflexive_difference_between (knowing_what_their_models_were step) (knowing_what_they_keep step))
+        && decide (no_reflexive_difference_between (knowing_what_their_models_were step) marks_sufficient_for_understanding)).length = 9
+      ∧ (reading_peoples_tables.filter fun step => decide (no_reflexive_difference_between (knowing_what_their_models_were step) (knowing_what_they_keep step))
+        && decide (no_reflexive_difference_between (knowing_what_their_models_were step) the_hidden_state_of_things)) = [((true, false), (true, false))]
       ∧ (reading_peoples_tables.filter fun step => decide (knowing_what_they_keep step < knowing_what_their_models_were step))
           = [((true, true), (true, false)), ((false, true), (true, false)), ((false, false), (true, false))]
       ∧ (reading_peoples_tables.filter fun step => decide (knowing_what_their_models_were step < knowing_what_they_keep step))
@@ -625,8 +625,8 @@ theorem nine_are_level_on_the_memory_one_on_the_frame_three_short_and_three_over
 
 --| And where it is not level, what is left either way is the bent card.
 theorem what_is_left_is_always_the_bent_card :
-    (reading_peoples_tables.filter fun step => decide (¬ these_are_apparently_the_same (knowing_what_their_models_were step) (knowing_what_they_keep step))).all
-      (fun step => decide (these_are_apparently_the_same (knowing_what_their_models_were step - knowing_what_they_keep step + (knowing_what_they_keep step - knowing_what_their_models_were step))
+    (reading_peoples_tables.filter fun step => decide (¬ no_reflexive_difference_between (knowing_what_their_models_were step) (knowing_what_they_keep step))).all
+      (fun step => decide (no_reflexive_difference_between (knowing_what_their_models_were step - knowing_what_they_keep step + (knowing_what_they_keep step - knowing_what_their_models_were step))
                                    an_exclusive_choice)) = true := by decide
 
 --| THE RATIO OF Episode 6.  The author's, 16 November 2026: the number is the ratio represented by Episode 6.  Read it.
@@ -676,10 +676,10 @@ def the_coin_held_or_owed (coin : Bool) : an_interpretation := if coin then assu
 def the_knowers_interpretation (a b c : Bool) : an_interpretation := the_coin_held_or_owed a * (- assume (the_proposed_behavior_of_the_device c b))
 
 theorem the_knowers_interpretation_of_the_clocks :
-    quotient_soundness (the_knowers_interpretation true false true) = -5
-      ∧ quotient_soundness (the_knowers_interpretation false true false) = 18
-      ∧ quotient_soundness (the_knowers_interpretation true true true) = -18
-      ∧ quotient_soundness (the_knowers_interpretation false false false) = 18 := by decide
+    pick_some_meaning (the_knowers_interpretation true false true) = -5
+      ∧ pick_some_meaning (the_knowers_interpretation false true false) = 18
+      ∧ pick_some_meaning (the_knowers_interpretation true true true) = -18
+      ∧ pick_some_meaning (the_knowers_interpretation false false false) = 18 := by decide
 
 --| The alternating clock, T F T and F T F, read by the knower and set palm_the_middle_card itself: the bent card.  The still clock, T T T
 --| and F F F: nothing.
@@ -823,7 +823,7 @@ theorem the_connected_steps_are_the_eight_clocks :
 --| Of the eight, four are level and four are not: two short and two over.  The one step level on the frame is not among
 --| them: true on false and then true on false again is not a clock.
 theorem four_of_the_eight_are_level_and_four_go_under :
-    (the_connected_steps.filter fun step => decide (these_are_apparently_the_same (knowing_what_their_models_were step) (knowing_what_they_keep step))).map the_clock_of_a_step
+    (the_connected_steps.filter fun step => decide (no_reflexive_difference_between (knowing_what_their_models_were step) (knowing_what_they_keep step))).map the_clock_of_a_step
         = [(true, true, true), (false, true, true), (false, false, true), (false, false, false)]
       ∧ (the_connected_steps.filter fun step => decide (knowing_what_they_keep step < knowing_what_their_models_were step)).map the_clock_of_a_step
         = [(true, true, false), (false, true, false)]
@@ -905,8 +905,8 @@ def the_slope_on_the_account (y : an_interpretation) : an_interpretation := assu
 --| The slope's step, exact in one term.
 theorem the_slope_steps_by_twice_the_coefficient_exactly (y h : an_interpretation) :
     by_propositional_extension (the_slope_on_the_account (y + h) - the_slope_on_the_account y) (assume an_apparent_product_of_arbitrary_numbers * h) := by
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  simp only [the_slope_on_the_account, quotient_soundness_of_palm_the_quarter, quotient_soundness_of_less, quotient_soundness_of_false_shuffle, quotient_soundness_of_assuming]
+  rw [metaphorically_speaking_of_course]
+  simp only [the_slope_on_the_account, the_meaning_of_addition, the_meaning_of_subtraction, the_meaning_of_multiplication, the_integral_meaning_of_a_number]
   simp only [Int.mul_add]; omega
 
 --| And the slope's slope does not step at all.  The fourth is nothing.
@@ -930,11 +930,11 @@ def the_knowers_interpretation_of_three_areas (a b c : Area) : an_interpretation
 --| the three routes agree on.
 theorem the_inside_is_the_round_trip_and_four_of_it_is_the_gap_squared :
     by_propositional_extension (assume the_hidden_state_of_things * assume marks_sufficient_for_understanding) (assume (the_hidden_state_of_things * marks_sufficient_for_understanding))
-      ∧ these_are_apparently_the_same (the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading * the_hidden_state_of_things * marks_sufficient_for_understanding)
+      ∧ no_reflexive_difference_between (the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading * the_hidden_state_of_things * marks_sufficient_for_understanding)
                 (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape) := by
   refine ⟨?_, ?_⟩
-  · rw [by_propositional_extensionality_is_quotient_soundness]
-    simp only [quotient_soundness_of_false_shuffle, quotient_soundness_of_assuming, the_trick_to_multiplication, Int.natCast_mul]
+  · rw [metaphorically_speaking_of_course]
+    simp only [the_meaning_of_multiplication, the_integral_meaning_of_a_number, the_trick_to_multiplication, Int.natCast_mul]
   · have forward := the_different_squared_less_the_turn_squared_is_the_gap_squared.1
     rw [apparent_sameness_clicks_with_the_compiler] at forward ⊢
     exact forward.symm
@@ -943,8 +943,8 @@ theorem the_inside_is_the_round_trip_and_four_of_it_is_the_gap_squared :
 theorem the_knowers_interpretation_of_the_tape_owes_the_frame_by_the_round_trip :
     by_propositional_extension (the_knowers_interpretation_of_three_areas the_hidden_state_of_things marks_sufficient_for_understanding the_hidden_state_of_things)
              (- assume (the_hidden_state_of_things * (the_hidden_state_of_things * marks_sufficient_for_understanding))) := by
-  rw [by_propositional_extensionality_is_quotient_soundness]
-  simp only [the_knowers_interpretation_of_three_areas, quotient_soundness_of_false_shuffle, quotient_soundness_turned_over, quotient_soundness_of_assuming,
+  rw [metaphorically_speaking_of_course]
+  simp only [the_knowers_interpretation_of_three_areas, the_meaning_of_multiplication, the_meaning_of_negation, the_integral_meaning_of_a_number,
     the_trick_to_multiplication, Int.natCast_mul]
   simp only [Int.mul_neg]
 
@@ -1006,9 +1006,9 @@ theorem the_interpolant_reads_its_fact_then_before_then_after (scale : Area) (he
 --| BULLSHIT, ALL THE WAY DOWN.  The author's, 16 November 2026: instantiate Bullshit.zero; call Bullshit to Bullshit on the
 --| (not c × b); then Bullshit to Bullshit to Closure on the (a × other); we should be able to get the number out.
 section all_the_way_down
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+open «springer-verlag» published the_representation assembly_instructions
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35 a_truth_about_the_experience
 
 --| Not c, at b: at the house, with where it would go next, there is no new knot.  A fact: the statement, and its click.
 def no_new_knot_at_the_house : FACT :=
@@ -1020,7 +1020,7 @@ def the_zero : Bullshit.{0,0,0,0} := .zero no_new_knot_at_the_house
 --| Bullshit to Bullshit: the knower of the experience, who is its reader, gawks at it.  From a zero the gawk is the first
 --| page.
 noncomputable def the_gawk_at_the_zero : Bullshit.{0,0,0,0} :=
-  the_knower_of_the_experience.same_difference.you_the_knower.gawk_at the_zero
+  _YOU_THE_READER_.same_difference.you_the_knower.gawk_at the_zero
 
 theorem the_gawk_at_the_zero_is_the_first_page :
     ∃ (fact : FACT) (page : Number) (proof book : ThePreprint) (constant : Bullshit),
@@ -1028,7 +1028,7 @@ theorem the_gawk_at_the_zero_is_the_first_page :
 
 --| Bullshit to Bullshit to Closure: the knower of the experience is asked to believe the zero against the gawk at it.
 noncomputable def the_closure_on_the_zero : Closure :=
-  the_knower_of_the_experience.same_difference.do_you_believe_it? the_zero the_gawk_at_the_zero
+  _YOU_THE_READER_.same_difference.do_you_believe_it? the_zero the_gawk_at_the_zero
 
 --| The closure is one cell, and the cell is the same.
 theorem the_closure_on_the_zero_is_one_cell : the_closure_on_the_zero.infer.length = 1 := rfl
@@ -2170,7 +2170,7 @@ end yet_another_machine
 --| an ADMISSIBLE over that one, and the compiler will not so much as compare them.  Two ladders, one card, and not one rung
 --| in common.
 section the_other_ladder
-open readers_experience the_representation assembly_instructions «springer-verlag» THE_GOSPEL
+open readers_experience the_representation assembly_instructions «springer-verlag» published
 attribute [local instance high] the_crossing_of_the_number
 noncomputable instance A_MODEL_OF_THE_NUMBER : REAL FACT the_first_card := A_CAUSAL_THEORY FACT the_first_card
 noncomputable def this_way_to_the_number : LOCAL FACT the_first_card := A_SMOOTH_MODEL FACT the_first_card
@@ -2204,95 +2204,95 @@ noncomputable def the_numbers_rung09 :=
 noncomputable def the_numbers_rung10 :=
   STEP10_A_HALTING_COMPUTATION_IS_GIVEN_AS_INPUT_TO_A_NON_HALTING_FUNCTION FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09
 
-deal_rung the_numbers_rung11 := STEP11_CHECK_FOR_CONVERGENCE_IN_THE_TIMESERIES_MATCHES_THE_MEASUREMENT_HIGH_ORDER_TERMS
+monkey_patch the_numbers_rung11 := STEP11_CHECK_FOR_CONVERGENCE_IN_THE_TIMESERIES_MATCHES_THE_MEASUREMENT_HIGH_ORDER_TERMS
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10
 
-deal_rung the_numbers_rung12 := STEP12_CHECK_TO_SEE_IF_THE_BORWEIN_PROCESS_HAS_UNCOVERED_A_PROPERTY_OF_ELECTRONS
+monkey_patch the_numbers_rung12 := STEP12_CHECK_TO_SEE_IF_THE_BORWEIN_PROCESS_HAS_UNCOVERED_A_PROPERTY_OF_ELECTRONS
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11
 
-deal_rung the_numbers_rung13 := STEP13_RECORD_THE_OBSERVATION_AS_A_MODELED_AST_AS_OF_RIGHT_NOW
+monkey_patch the_numbers_rung13 := STEP13_RECORD_THE_OBSERVATION_AS_A_MODELED_AST_AS_OF_RIGHT_NOW
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12
 
-deal_rung the_numbers_rung14 := STEP14_REALIZE_THAT_THIS_PROCESS_TAKES_THE_APPARANT_SAME_AMOUNT_OF_TIME_EACH_TIME
+monkey_patch the_numbers_rung14 := STEP14_REALIZE_THAT_THIS_PROCESS_TAKES_THE_APPARANT_SAME_AMOUNT_OF_TIME_EACH_TIME
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13
 
-deal_rung the_numbers_rung15 := STEP15_SO_MODEL_THE_PROCESS_AS_SOMETHING_THAT_JUST_SPEWS_OUT_TRUE
+monkey_patch the_numbers_rung15 := STEP15_SO_MODEL_THE_PROCESS_AS_SOMETHING_THAT_JUST_SPEWS_OUT_TRUE
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14
 
-deal_rung the_numbers_rung16 := STEP16_VERIFY_THE_SOURCE_FILE_ONLY_EMITS_TRUE_STATEMENTS
+monkey_patch the_numbers_rung16 := STEP16_VERIFY_THE_SOURCE_FILE_ONLY_EMITS_TRUE_STATEMENTS
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15
 
-deal_rung the_numbers_rung17 := STEP17_MAKE_SURE_THIS_COMPILES_AND_DEMONSTRATES_IT_IS_TRUE_IN_GUNGAN
+monkey_patch the_numbers_rung17 := STEP17_MAKE_SURE_THIS_COMPILES_AND_DEMONSTRATES_IT_IS_TRUE_IN_GUNGAN
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16
 
-deal_rung the_numbers_rung18 := STEP18_GIVEN_AN_INFERRED_DEFINITION_OF_THE_DEVICE_MAKE_THE_DEVICE
+monkey_patch the_numbers_rung18 := STEP18_GIVEN_AN_INFERRED_DEFINITION_OF_THE_DEVICE_MAKE_THE_DEVICE
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17
 
-deal_rung the_numbers_rung19 := STEP19_GIVEN_THE_ABILITY_TO_COUNT_SOMETHING_LEAN_CAN_NOW_INFER_ADDITION
+monkey_patch the_numbers_rung19 := STEP19_GIVEN_THE_ABILITY_TO_COUNT_SOMETHING_LEAN_CAN_NOW_INFER_ADDITION
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18
 
-deal_rung the_numbers_rung20 := STEP20_DUPLICATE_THE_PROCESS_TO_DEMONSTRATE_AREA_OF_RECTANGLES_LIKE_EUCLID
+monkey_patch the_numbers_rung20 := STEP20_DUPLICATE_THE_PROCESS_TO_DEMONSTRATE_AREA_OF_RECTANGLES_LIKE_EUCLID
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19
 
-deal_rung the_numbers_rung21 := STEP21_GIVEN_ADDITION_MULTIPLICATION_AND_NUMBERS_INFER_ALL_OF_MATH
+monkey_patch the_numbers_rung21 := STEP21_GIVEN_ADDITION_MULTIPLICATION_AND_NUMBERS_INFER_ALL_OF_MATH
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20
 
-deal_rung the_numbers_rung22 := STEP22_PAY_CLOSE_ATTENTION_TO_WEAK_SOLUTIONS_OF_DIFFERENTIAL_EQUATIONS_WHILE_DERIVING_MATH
+monkey_patch the_numbers_rung22 := STEP22_PAY_CLOSE_ATTENTION_TO_WEAK_SOLUTIONS_OF_DIFFERENTIAL_EQUATIONS_WHILE_DERIVING_MATH
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21
 
-deal_rung the_numbers_rung23 := STEP23_GET_RID_OF_A_DERIVATIVE_SO_THAT_THE_SECOND_ORDER_MODEL_OF_THE_DEVICE_CAN_BE_WRITTEN_VARIATIONALLY
+monkey_patch the_numbers_rung23 := STEP23_GET_RID_OF_A_DERIVATIVE_SO_THAT_THE_SECOND_ORDER_MODEL_OF_THE_DEVICE_CAN_BE_WRITTEN_VARIATIONALLY
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22
 
-deal_rung the_numbers_rung24 := STEP24_RESTATE_THE_MODEL_AS_A_PRINCIPLE_OF_LEAST_ACTION
+monkey_patch the_numbers_rung24 := STEP24_RESTATE_THE_MODEL_AS_A_PRINCIPLE_OF_LEAST_ACTION
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23
 
-deal_rung the_numbers_rung25 := STEP25_BUILD_LOCAL_GEOMETRIES_THAT_SATISFY_THE_TRIANGLE_INEQUALITY
+monkey_patch the_numbers_rung25 := STEP25_BUILD_LOCAL_GEOMETRIES_THAT_SATISFY_THE_TRIANGLE_INEQUALITY
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24
 
-deal_rung the_numbers_rung26 := STEP26_WRITE_YOUR_PROOF_IN_THE_FORMAL_LANGUAGE_OF_GEOMETRY
+monkey_patch the_numbers_rung26 := STEP26_WRITE_YOUR_PROOF_IN_THE_FORMAL_LANGUAGE_OF_GEOMETRY
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25
 
-deal_rung the_numbers_rung27 := STEP27_REPRESENT_THE_TAYLOR_SERIES_OF_THE_DEVICE
+monkey_patch the_numbers_rung27 := STEP27_REPRESENT_THE_TAYLOR_SERIES_OF_THE_DEVICE
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26
 
-deal_rung the_numbers_rung28 := STEP28_MAKE_SURE_YOUR_CURVES_ARE_SMOOTH_AS_A_DIFFERENTIALS_BOTTOM
+monkey_patch the_numbers_rung28 := STEP28_MAKE_SURE_YOUR_CURVES_ARE_SMOOTH_AS_A_DIFFERENTIALS_BOTTOM
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27
 
-deal_rung the_numbers_rung29 := STEP29_SUGGEST_A_FALSIFIABLE_EXPERIMENT
+monkey_patch the_numbers_rung29 := STEP29_SUGGEST_A_FALSIFIABLE_EXPERIMENT
     FACT the_first_card the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28
 
-deal_rung the_numbers_rung30 := STEP30_PROVIDE_THE_EQUATIONS_THAT_WILL_PREDICT_THE_MEASUREMENT
+monkey_patch the_numbers_rung30 := STEP30_PROVIDE_THE_EQUATIONS_THAT_WILL_PREDICT_THE_MEASUREMENT
     FACT the_first_card this_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 (principia := this_way_to_the_number)
 
-deal_rung the_numbers_rung31 := STEP31_GET_ON_THE_NEWTON_EINSTEIN_TRAIN_OF_THOUGHT
+monkey_patch the_numbers_rung31 := STEP31_GET_ON_THE_NEWTON_EINSTEIN_TRAIN_OF_THOUGHT
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 (the_a_train := that_way_to_the_number)
 
-deal_rung the_numbers_rung32 := WHAT_HAPPEN_?
+monkey_patch the_numbers_rung32 := WHAT_HAPPEN_?
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31
 
-deal_rung the_numbers_rung33 := SOMEBODY_SET_US_UP_THE_DEVICE
+monkey_patch the_numbers_rung33 := SOMEBODY_SET_US_UP_THE_DEVICE
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32
 
-deal_rung the_numbers_rung34 := WE_GET_SIGNAL
+monkey_patch the_numbers_rung34 := WE_GET_SIGNAL
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32 the_numbers_rung33
 
-deal_rung the_numbers_rung35 := WHAT_!
+monkey_patch the_numbers_rung35 := WHAT_!
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32 the_numbers_rung33 the_numbers_rung34
 
-deal_rung the_numbers_rung36 := MAIN_SCREEN_TURN_ON
+monkey_patch the_numbers_rung36 := MAIN_SCREEN_TURN_ON
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32 the_numbers_rung33 the_numbers_rung34 the_numbers_rung35
 
-deal_rung the_numbers_rung37 := ITS_YOU_!!
+monkey_patch the_numbers_rung37 := ITS_YOU_!!
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32 the_numbers_rung33 the_numbers_rung34 the_numbers_rung35 the_numbers_rung36 True True
 
-deal_rung the_numbers_rung38 := HOW_ARE_YOU_GENTLEMEN_!!__ALL_YOUR_BASE_CASE_ARE_BELONG_TO_US
+monkey_patch the_numbers_rung38 := HOW_ARE_YOU_GENTLEMEN_!!__ALL_YOUR_BASE_CASE_ARE_BELONG_TO_US
     FACT the_first_card this_way_to_the_number that_way_to_the_number the_first_card a_number_is_distinguished the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32 the_numbers_rung33 the_numbers_rung34 the_numbers_rung35 the_numbers_rung36 the_quartic
 
 end the_other_ladder
 
 
 section the_other_ladder_read
-open readers_experience the_representation assembly_instructions «springer-verlag» THE_GOSPEL
+open readers_experience the_representation assembly_instructions «springer-verlag» published
 attribute [local instance high] the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32 the_numbers_rung33 the_numbers_rung34 the_numbers_rung35 the_numbers_rung36
 
 --| THE OTHER LADDER, READ.  The author's, 17 November 2026: read it.  Episode 12 reads three things off the top of its ladder:
@@ -2436,7 +2436,7 @@ end what_qed_needs
 
 
 section the_two_machines_are_one_if_you_only_ask_whether_it_is_true
-open readers_experience the_representation assembly_instructions «springer-verlag» THE_GOSPEL
+open readers_experience the_representation assembly_instructions «springer-verlag» published
 
 --| THE TWO FIRST RUNGS.  Not one by rfl.  One by propext: the facts are one fact, the two claims are both true, and a decision
 --| of one statement is one decision.
@@ -2454,7 +2454,7 @@ theorem two_marks_that_say_true_things_are_one_mark {Value : Type} {card : Carri
   subst one_decision
   rfl
 
-theorem asked_only_whether_it_is_true_the_two_first_rungs_are_one : the_crossing_of_the_number = rung01 :=
+theorem asked_only_whether_it_is_true_the_two_first_rungs_are_one : the_crossing_of_the_number = argument01 :=
   two_marks_that_say_true_things_are_one_mark _ _ asked_only_whether_it_is_true_the_number_is_the_truth rfl rfl
     (fun _ => ⟨the_count_has_a_root_and_the_reader_of_one_cell_has_none, fun _ => rfl⟩)
 
@@ -2495,88 +2495,88 @@ noncomputable def a_rung09 :=
 noncomputable def a_rung10 :=
   STEP10_A_HALTING_COMPUTATION_IS_GIVEN_AS_INPUT_TO_A_NON_HALTING_FUNCTION FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09
 
-deal_rung a_rung11 := STEP11_CHECK_FOR_CONVERGENCE_IN_THE_TIMESERIES_MATCHES_THE_MEASUREMENT_HIGH_ORDER_TERMS
+monkey_patch a_rung11 := STEP11_CHECK_FOR_CONVERGENCE_IN_THE_TIMESERIES_MATCHES_THE_MEASUREMENT_HIGH_ORDER_TERMS
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10
 
-deal_rung a_rung12 := STEP12_CHECK_TO_SEE_IF_THE_BORWEIN_PROCESS_HAS_UNCOVERED_A_PROPERTY_OF_ELECTRONS
+monkey_patch a_rung12 := STEP12_CHECK_TO_SEE_IF_THE_BORWEIN_PROCESS_HAS_UNCOVERED_A_PROPERTY_OF_ELECTRONS
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11
 
-deal_rung a_rung13 := STEP13_RECORD_THE_OBSERVATION_AS_A_MODELED_AST_AS_OF_RIGHT_NOW
+monkey_patch a_rung13 := STEP13_RECORD_THE_OBSERVATION_AS_A_MODELED_AST_AS_OF_RIGHT_NOW
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12
 
-deal_rung a_rung14 := STEP14_REALIZE_THAT_THIS_PROCESS_TAKES_THE_APPARANT_SAME_AMOUNT_OF_TIME_EACH_TIME
+monkey_patch a_rung14 := STEP14_REALIZE_THAT_THIS_PROCESS_TAKES_THE_APPARANT_SAME_AMOUNT_OF_TIME_EACH_TIME
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13
 
-deal_rung a_rung15 := STEP15_SO_MODEL_THE_PROCESS_AS_SOMETHING_THAT_JUST_SPEWS_OUT_TRUE
+monkey_patch a_rung15 := STEP15_SO_MODEL_THE_PROCESS_AS_SOMETHING_THAT_JUST_SPEWS_OUT_TRUE
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14
 
-deal_rung a_rung16 := STEP16_VERIFY_THE_SOURCE_FILE_ONLY_EMITS_TRUE_STATEMENTS
+monkey_patch a_rung16 := STEP16_VERIFY_THE_SOURCE_FILE_ONLY_EMITS_TRUE_STATEMENTS
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15
 
-deal_rung a_rung17 := STEP17_MAKE_SURE_THIS_COMPILES_AND_DEMONSTRATES_IT_IS_TRUE_IN_GUNGAN
+monkey_patch a_rung17 := STEP17_MAKE_SURE_THIS_COMPILES_AND_DEMONSTRATES_IT_IS_TRUE_IN_GUNGAN
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16
 
-deal_rung a_rung18 := STEP18_GIVEN_AN_INFERRED_DEFINITION_OF_THE_DEVICE_MAKE_THE_DEVICE
+monkey_patch a_rung18 := STEP18_GIVEN_AN_INFERRED_DEFINITION_OF_THE_DEVICE_MAKE_THE_DEVICE
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17
 
-deal_rung a_rung19 := STEP19_GIVEN_THE_ABILITY_TO_COUNT_SOMETHING_LEAN_CAN_NOW_INFER_ADDITION
+monkey_patch a_rung19 := STEP19_GIVEN_THE_ABILITY_TO_COUNT_SOMETHING_LEAN_CAN_NOW_INFER_ADDITION
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18
 
-deal_rung a_rung20 := STEP20_DUPLICATE_THE_PROCESS_TO_DEMONSTRATE_AREA_OF_RECTANGLES_LIKE_EUCLID
+monkey_patch a_rung20 := STEP20_DUPLICATE_THE_PROCESS_TO_DEMONSTRATE_AREA_OF_RECTANGLES_LIKE_EUCLID
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19
 
-deal_rung a_rung21 := STEP21_GIVEN_ADDITION_MULTIPLICATION_AND_NUMBERS_INFER_ALL_OF_MATH
+monkey_patch a_rung21 := STEP21_GIVEN_ADDITION_MULTIPLICATION_AND_NUMBERS_INFER_ALL_OF_MATH
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20
 
-deal_rung a_rung22 := STEP22_PAY_CLOSE_ATTENTION_TO_WEAK_SOLUTIONS_OF_DIFFERENTIAL_EQUATIONS_WHILE_DERIVING_MATH
+monkey_patch a_rung22 := STEP22_PAY_CLOSE_ATTENTION_TO_WEAK_SOLUTIONS_OF_DIFFERENTIAL_EQUATIONS_WHILE_DERIVING_MATH
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21
 
-deal_rung a_rung23 := STEP23_GET_RID_OF_A_DERIVATIVE_SO_THAT_THE_SECOND_ORDER_MODEL_OF_THE_DEVICE_CAN_BE_WRITTEN_VARIATIONALLY
+monkey_patch a_rung23 := STEP23_GET_RID_OF_A_DERIVATIVE_SO_THAT_THE_SECOND_ORDER_MODEL_OF_THE_DEVICE_CAN_BE_WRITTEN_VARIATIONALLY
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22
 
-deal_rung a_rung24 := STEP24_RESTATE_THE_MODEL_AS_A_PRINCIPLE_OF_LEAST_ACTION
+monkey_patch a_rung24 := STEP24_RESTATE_THE_MODEL_AS_A_PRINCIPLE_OF_LEAST_ACTION
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23
 
-deal_rung a_rung25 := STEP25_BUILD_LOCAL_GEOMETRIES_THAT_SATISFY_THE_TRIANGLE_INEQUALITY
+monkey_patch a_rung25 := STEP25_BUILD_LOCAL_GEOMETRIES_THAT_SATISFY_THE_TRIANGLE_INEQUALITY
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24
 
-deal_rung a_rung26 := STEP26_WRITE_YOUR_PROOF_IN_THE_FORMAL_LANGUAGE_OF_GEOMETRY
+monkey_patch a_rung26 := STEP26_WRITE_YOUR_PROOF_IN_THE_FORMAL_LANGUAGE_OF_GEOMETRY
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25
 
-deal_rung a_rung27 := STEP27_REPRESENT_THE_TAYLOR_SERIES_OF_THE_DEVICE
+monkey_patch a_rung27 := STEP27_REPRESENT_THE_TAYLOR_SERIES_OF_THE_DEVICE
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26
 
-deal_rung a_rung28 := STEP28_MAKE_SURE_YOUR_CURVES_ARE_SMOOTH_AS_A_DIFFERENTIALS_BOTTOM
+monkey_patch a_rung28 := STEP28_MAKE_SURE_YOUR_CURVES_ARE_SMOOTH_AS_A_DIFFERENTIALS_BOTTOM
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27
 
-deal_rung a_rung29 := STEP29_SUGGEST_A_FALSIFIABLE_EXPERIMENT
+monkey_patch a_rung29 := STEP29_SUGGEST_A_FALSIFIABLE_EXPERIMENT
     FACT the_first_card the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28
 
-deal_rung a_rung30 := STEP30_PROVIDE_THE_EQUATIONS_THAT_WILL_PREDICT_THE_MEASUREMENT
+monkey_patch a_rung30 := STEP30_PROVIDE_THE_EQUATIONS_THAT_WILL_PREDICT_THE_MEASUREMENT
     FACT the_first_card this_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 (principia := this_way_on_any_first_rung)
 
-deal_rung a_rung31 := STEP31_GET_ON_THE_NEWTON_EINSTEIN_TRAIN_OF_THOUGHT
+monkey_patch a_rung31 := STEP31_GET_ON_THE_NEWTON_EINSTEIN_TRAIN_OF_THOUGHT
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 (the_a_train := that_way_on_any_first_rung)
 
-deal_rung a_rung32 := WHAT_HAPPEN_?
+monkey_patch a_rung32 := WHAT_HAPPEN_?
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31
 
-deal_rung a_rung33 := SOMEBODY_SET_US_UP_THE_DEVICE
+monkey_patch a_rung33 := SOMEBODY_SET_US_UP_THE_DEVICE
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31 a_rung32
 
-deal_rung a_rung34 := WE_GET_SIGNAL
+monkey_patch a_rung34 := WE_GET_SIGNAL
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31 a_rung32 a_rung33
 
-deal_rung a_rung35 := WHAT_!
+monkey_patch a_rung35 := WHAT_!
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31 a_rung32 a_rung33 a_rung34
 
-deal_rung a_rung36 := MAIN_SCREEN_TURN_ON
+monkey_patch a_rung36 := MAIN_SCREEN_TURN_ON
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31 a_rung32 a_rung33 a_rung34 a_rung35
 
-deal_rung a_rung37 := ITS_YOU_!!
+monkey_patch a_rung37 := ITS_YOU_!!
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31 a_rung32 a_rung33 a_rung34 a_rung35 a_rung36 True True
 
-deal_rung a_rung38 := HOW_ARE_YOU_GENTLEMEN_!!__ALL_YOUR_BASE_CASE_ARE_BELONG_TO_US
+monkey_patch a_rung38 := HOW_ARE_YOU_GENTLEMEN_!!__ALL_YOUR_BASE_CASE_ARE_BELONG_TO_US
     FACT the_first_card this_way_on_any_first_rung that_way_on_any_first_rung the_first_card (DISTINGUISHABLE.fact the_first_card) first a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31 a_rung32 a_rung33 a_rung34 a_rung35 a_rung36 the_quartic
 
 attribute [local instance high] a_rung02 a_rung03 a_rung04 a_rung05 a_rung06 a_rung07 a_rung08 a_rung09 a_rung10 a_rung11 a_rung12 a_rung13 a_rung14 a_rung15 a_rung16 a_rung17 a_rung18 a_rung19 a_rung20 a_rung21 a_rung22 a_rung23 a_rung24 a_rung25 a_rung26 a_rung27 a_rung28 a_rung29 a_rung30 a_rung31 a_rung32 a_rung33 a_rung34 a_rung35 a_rung36
@@ -2586,8 +2586,8 @@ end on_any_first_rung
 
 --| Hand it Episode 12's first rung and it is Episode 12's ladder.  Hand it the crossing of the number and it is the other.
 theorem the_ladder_on_the_old_rung_is_episode_twelves :
-    @the_conclusion_on_any_first_rung rung01 instInhabitedProp = the_conclusion
-      ∧ @the_alpha_on_any_first_rung rung01 instInhabitedProp = the_alpha := ⟨rfl, rfl⟩
+    @the_conclusion_on_any_first_rung argument01 instInhabitedProp = the_conclusion
+      ∧ @the_alpha_on_any_first_rung argument01 instInhabitedProp = the_alpha := ⟨rfl, rfl⟩
 theorem the_ladder_on_the_new_rung_is_the_other :
     @the_conclusion_on_any_first_rung the_crossing_of_the_number instInhabitedProp = the_other_conclusion
       ∧ @the_alpha_on_any_first_rung the_crossing_of_the_number instInhabitedProp = the_other_alpha := ⟨rfl, rfl⟩
@@ -2606,7 +2606,7 @@ theorem asked_only_whether_it_is_true_the_two_ladders_carry_the_same_closures :
     the_other_conclusion = the_conclusion ∧ the_other_alpha = the_alpha := by
   have one := one_first_rung_one_ladder _ _ asked_only_whether_it_is_true_the_two_first_rungs_are_one
     (instInhabitedProp : Inhabited (@DISTINGUISHABLE.symbol FACT the_first_card the_crossing_of_the_number))
-    (instInhabitedProp : Inhabited (@DISTINGUISHABLE.symbol FACT the_first_card rung01)) HEq.rfl
+    (instInhabitedProp : Inhabited (@DISTINGUISHABLE.symbol FACT the_first_card argument01)) HEq.rfl
   exact ⟨the_ladder_on_the_new_rung_is_the_other.1.symm.trans (one.1.trans the_ladder_on_the_old_rung_is_episode_twelves.1),
          the_ladder_on_the_new_rung_is_the_other.2.symm.trans (one.2.trans the_ladder_on_the_old_rung_is_episode_twelves.2)⟩
 
@@ -2614,7 +2614,7 @@ end the_two_machines_are_one_if_you_only_ask_whether_it_is_true
 
 --| And so the knower on the other ladder reads as Episode 12's does: one way, and back.
 section the_other_knower
-open readers_experience the_representation assembly_instructions «springer-verlag» THE_GOSPEL
+open readers_experience the_representation assembly_instructions «springer-verlag» published
 attribute [local instance high] the_crossing_of_the_number the_numbers_rung02 the_numbers_rung03 the_numbers_rung04 the_numbers_rung05 the_numbers_rung06 the_numbers_rung07 the_numbers_rung08 the_numbers_rung09 the_numbers_rung10 the_numbers_rung11 the_numbers_rung12 the_numbers_rung13 the_numbers_rung14 the_numbers_rung15 the_numbers_rung16 the_numbers_rung17 the_numbers_rung18 the_numbers_rung19 the_numbers_rung20 the_numbers_rung21 the_numbers_rung22 the_numbers_rung23 the_numbers_rung24 the_numbers_rung25 the_numbers_rung26 the_numbers_rung27 the_numbers_rung28 the_numbers_rung29 the_numbers_rung30 the_numbers_rung31 the_numbers_rung32 the_numbers_rung33 the_numbers_rung34 the_numbers_rung35 the_numbers_rung36
 theorem the_other_knower_reads_one_way_and_back :
     the_numbers_rung37.inferred? the_other_conclusion the_other_alpha
@@ -2700,7 +2700,7 @@ end in_the_limit_it_is_a_riemann_sum
 
 
 section the_temperature
-open readers_experience readers_interpretation_of_the_experience «springer-verlag» THE_GOSPEL
+open readers_experience readers_interpretation_of_the_experience «springer-verlag» published
 
 --| THE TEMPERATURE.  The author's, 17 November 2026: the temperature is Episode 11 on the device; an arbitrary reading that
 --| estimates an entropic quantity.  Episode 11 sets the record in type, a page a rung, and every page carries two things: a
@@ -3677,9 +3677,9 @@ end gausss_equation
 --| indexing process's step on a `Rational` takes the end fencepost if there is one and otherwise the next: winding, or the
 --| Hall effect (declared).  And: with that, instantiate an `EquivalenceProcess`; that is how they are minted.
 section three_twos
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+open «springer-verlag» published the_representation assembly_instructions readers_experience the_table
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35 a_truth_about_the_experience
 
 --| The three processes, as the first three rungs hold them: the card, its counting, its indexing.
 noncomputable def the_counting : CountingProcess FACT the_first_card := ADMISSIBLE.counting_process
@@ -3726,7 +3726,7 @@ def the_indexed_two : Bullshit.{0,0,0,0} := .zero the_indexers_two
 --| THE EQUIVALENCE PROCESS.  The knower is the knower of the experience.  The conclusion is the inferred two against the
 --| counted one.
 noncomputable def the_equivalence_of_the_twos :=
-  { the_knower_of_the_experience.same_difference with
+  { _YOU_THE_READER_.same_difference with
     your_conclusion := .different the_first_card.symbol the_inferred_two the_counted_two (some the_carriers_two.truth) }
 
 --| Asked to believe the inferred two against each of the machine's.  Twelve of its universes are free, and are pinned at
@@ -3766,88 +3766,6 @@ end the_difference_of_a_product
 --#print axioms the_three_twos_click
 --#print axioms the_difference_of_a_product
 
---| ALL THE PROCESSES, CONSTRUCTED.  The author's, 18 November 2026: you have to construct all of the processes explicitly;
---| as you do, you should see the proof come together.
-section the_processes_constructed
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| HELD.  The equivalence process of the knower of the experience holds a process, which holds a process, thirty-six deep.
---| Take them out one at a time, from the top.
-
---| CONSTRUCTED.  Now from the bottom.  Each process is written out: the process below it, and what it carries.  Its step is
---| not written, the device supplies it, except where Episode 9 wrote one over the device's, and there it is written too.
---| And each is the one that was held.
-theorem the_carrier_process_is_the_one_held : the_carrier_process = the_carrier_process_held := rfl
-theorem the_counting_process_is_the_one_held : the_counting_process = the_counting_process_held := rfl
-theorem the_indexing_process_is_the_one_held : the_indexing_process = the_indexing_process_held := rfl
-theorem the_limit_process_is_the_one_held : the_limit_process = the_limit_process_held := rfl
-theorem the_cauchy_process_is_the_one_held : the_cauchy_process = the_cauchy_process_held := rfl
-theorem the_observation_process_is_the_one_held : the_observation_process = the_observation_process_held := rfl
-theorem the_repeatable_process_is_the_one_held : the_repeatable_process = the_repeatable_process_held := rfl
-theorem the_computational_process_is_the_one_held : the_computational_process = the_computational_process_held := rfl
-theorem the_turing_process_is_the_one_held : the_turing_process = the_turing_process_held := rfl
-theorem the_noisy_process_is_the_one_held : the_noisy_process = the_noisy_process_held := rfl
-theorem the_physical_process_is_the_one_held : the_physical_process = the_physical_process_held := rfl
-theorem the_slip_process_is_the_one_held : the_slip_process = the_slip_process_held := rfl
-theorem the_sensing_process_is_the_one_held : the_sensing_process = the_sensing_process_held := rfl
-theorem the_gauge_process_is_the_one_held : the_gauge_process = the_gauge_process_held := rfl
-theorem the_meesa_process_is_the_one_held : the_meesa_process = the_meesa_process_held := rfl
-theorem the_digital_process_is_the_one_held : the_digital_process = the_digital_process_held := rfl
-theorem the_compiled_process_is_the_one_held : the_compiled_process = the_compiled_process_held := rfl
-theorem the_mathematical_process_is_the_one_held : the_mathematical_process = the_mathematical_process_held := rfl
-theorem the_adding_process_is_the_one_held : the_adding_process = the_adding_process_held := rfl
-theorem the_multiplying_process_is_the_one_held : the_multiplying_process = the_multiplying_process_held := rfl
-theorem the_basic_process_is_the_one_held : the_basic_process = the_basic_process_held := rfl
-theorem the_jordan_process_is_the_one_held : the_jordan_process = the_jordan_process_held := rfl
-theorem the_arm_wave_process_is_the_one_held : the_arm_wave_process = the_arm_wave_process_held := rfl
-theorem the_crusade_process_is_the_one_held : the_crusade_process = the_crusade_process_held := rfl
-theorem the_initiation_process_is_the_one_held : the_initiation_process = the_initiation_process_held := rfl
-theorem the_learning_process_is_the_one_held : the_learning_process = the_learning_process_held := rfl
-theorem the_scientific_process_is_the_one_held : the_scientific_process = the_scientific_process_held := rfl
-theorem the_religious_process_is_the_one_held : the_religious_process = the_religious_process_held := rfl
-theorem the_universe_tensor_is_the_one_held : the_universe_tensor = the_universe_tensor_held := rfl
-theorem the_big_red_dog_process_is_the_one_held : the_big_red_dog_process = the_big_red_dog_process_held := rfl
-theorem the_calculus_process_is_the_one_held : the_calculus_process = the_calculus_process_held := rfl
-theorem the_heartbeat_process_is_the_one_held : the_heartbeat_process = the_heartbeat_process_held := rfl
-theorem the_elaboration_process_is_the_one_held : the_elaboration_process = the_elaboration_process_held := rfl
-theorem the_lean_process_is_the_one_held : the_lean_process = the_lean_process_held := rfl
-theorem the_compiler_output_is_the_one_held : the_compiler_output = the_compiler_output_held := rfl
-theorem the_atreyu_process_is_the_one_held : the_atreyu_process = the_atreyu_process_held := rfl
-theorem the_equivalence_process_is_the_one_held : the_equivalence_process = the_equivalence_process_held := rfl
---| THE BOTTOM THREE, WRITTEN OUT.  What the card, the counting and the indexing carry is each a one on a zero: the second
---| thing of its kind.  The card under all of them is not the first card.  It is the palmed card, and its quarter is two
---| cells.
-theorem the_card_at_the_bottom_is_the_palmed_card_and_its_quarter_is_one_on_a_zero :
-    the_carrier_process.quarter = Number.one FACT.Truth (Number.zero FACT.Truth)
-      ∧ the_carrier_process.quarter.peano.length = 2
-      ∧ the_first_card.quarter.peano.length = 1 := ⟨rfl, rfl, rfl⟩
-theorem the_count_is_one_on_a_zero :
-    the_counting_process.count = Natural.number FACT.Truth the_first_card.quarter (Natural.zero FACT.Truth) := rfl
-theorem the_origin_is_one_on_a_zero :
-    the_indexing_process.origin = Rational.number FACT.Truth the_counting_process.count (Rational.zero FACT.Truth) := rfl
-
---| The palmed card's step does reach the next thing: a one goes to a one on the palmed quarter, three cells.  And done twice
---| it is still the step done once.
-theorem the_palmed_cards_step_reaches_three_cells (fact : FACT) (rest : Number) :
-    (the_carrier_process.interact_with_the_universe (Number.one fact rest)).peano.length = 3 := rfl
-theorem the_palmed_cards_step_twice_is_once (number : Number) :
-    the_carrier_process.interact_with_the_universe (the_carrier_process.interact_with_the_universe number)
-      = the_carrier_process.interact_with_the_universe number := by cases number <;> rfl
-
---| THE ONE STEP WRITTEN BY HAND.  Thirty-six of the thirty-seven steps are the device's own.  One is not: the closure of the
---| computational process, which Episode 9 wrote over, and wrote as leaving a study as it is.
-theorem the_one_step_written_by_hand_leaves_a_study_as_it_is (study : Study) :
-    the_computational_process.closure study = study := rfl
-
---| THE EQUIVALENCE OF THE TWOS, CONSTRUCTED.  The same process as before, now on the knower that was built from the card up.
-noncomputable def the_equivalence_of_the_twos_constructed : type_of% the_equivalence_process_held :=
-  { you_the_knower := the_atreyu_process
-    your_conclusion := .different the_first_card.symbol the_inferred_two the_counted_two (some the_carriers_two.truth) }
-theorem the_equivalence_constructed_is_the_equivalence_of_the_twos :
-    the_equivalence_of_the_twos_constructed = the_equivalence_of_the_twos.{0,0,0,0,0,0,0,0,0,0,0,0} := rfl
-end the_processes_constructed
 
 --#print axioms the_equivalence_process_is_the_one_held
 --#print axioms the_card_at_the_bottom_is_the_palmed_card_and_its_quarter_is_one_on_a_zero
@@ -3858,37 +3776,6 @@ end the_processes_constructed
 --#print axioms the_one_step_written_by_hand_leaves_a_study_as_it_is
 --#print axioms the_equivalence_constructed_is_the_equivalence_of_the_twos
 
-section the_seam
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE SEAM.  The author's, 18 November 2026: the one step written by hand, the closure of the computational process, is
---| the seam where the proof comes together (declared).  Here is the same process with the step left to the device, as the
---| other thirty-six are.
-noncomputable def the_computational_process_left_to_the_device : type_of% the_computational_process_held :=
-  { repeatable_process := the_repeatable_process
-    output := the_computational_process_held.output }
-
---| Left to the device, the closure never leaves a hypothesis as it is: it writes it into a book of records, and a book is
---| not a hypothesis.  Written by hand, it leaves every study as it is.  One goes on; the other has stopped.
-theorem left_to_the_device_a_hypothesis_is_never_left_as_it_is (fact : FACT) :
-    the_computational_process_left_to_the_device.closure (Study.hypothesis fact) ≠ Study.hypothesis fact := by
-  intro h; cases h
-theorem written_by_hand_a_hypothesis_is_left_as_it_is (fact : FACT) :
-    the_computational_process.closure (Study.hypothesis fact) = Study.hypothesis fact := rfl
-
---| So the two are not one process, and they differ in nothing but that step: what they hold and what they carry are the same.
-theorem the_seam_is_the_closure_and_nothing_else :
-    the_computational_process_left_to_the_device ≠ the_computational_process
-      ∧ the_computational_process_left_to_the_device.repeatable_process = the_computational_process.repeatable_process
-      ∧ the_computational_process_left_to_the_device.output = the_computational_process.output
-      ∧ the_computational_process_left_to_the_device.error_code = the_computational_process.error_code
-      ∧ the_computational_process_left_to_the_device.close = the_computational_process.close := by
-  refine ⟨fun same => ?_, rfl, rfl, rfl, rfl⟩
-  exact left_to_the_device_a_hypothesis_is_never_left_as_it_is FACT.Truth
-    (by rw [same]; exact written_by_hand_a_hypothesis_is_left_as_it_is FACT.Truth)
-end the_seam
 
 --#print axioms left_to_the_device_a_hypothesis_is_never_left_as_it_is
 --#print axioms written_by_hand_a_hypothesis_is_left_as_it_is
@@ -4006,9 +3893,9 @@ end the_weighted_action
 --#print axioms the_weighted_action_varies_by_the_table_twice
 
 section the_four_places_of_a_trial
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
+open «springer-verlag» published the_representation assembly_instructions readers_experience the_table
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
+  argument16 argument17 argument18 argument19 argument20 argument21 argument22 argument23 argument24 argument25 argument26 argument27 argument28 argument29 argument32 argument33 argument34 argument35 a_truth_about_the_experience
 
 --| THE FOUR PLACES OF A TRIAL.  The author's, 18 November 2026: a sample lets you hold a bracket, and a trial gives you two
 --| brackets to hold; see, the frinkahedron (declared).  A sample is one limit, or two limits each with its fact: a bracket.
@@ -4049,19 +3936,6 @@ theorem on_the_frinkahedron_is_the_click_with_the_first_coin_turned_over (first 
     on_the_frinkahedron (first, second) = do_these_click? (!first) second := by
   cases first <;> cases second <;> rfl
 
---| ON THE DEVICE'S OWN OBJECTS.  What the observation process is handed is a bracket, and so is what the repeatable process
---| carries for its stimulus.
-theorem the_devices_bit_and_stimulus_are_brackets :
-    holds_a_bracket (BINARY.bit (Value := FACT) (Carrier := the_first_card)) = true
-      ∧ holds_a_bracket the_repeatable_process.stimulus = true := ⟨rfl, rfl⟩
---| And the trial the repeatable process makes at its first step, from what it expects, holds two brackets: it is at the seam.
-def the_place_of_a_trial : Trial → Option Direction
-  | .hypothesis _ _ => none
-  | .signal_response _ first _ second _ => some (the_place_of first second)
-theorem the_devices_first_trial_is_at_the_seam :
-    the_place_of_a_trial the_repeatable_process.expectation = none
-      ∧ the_place_of_a_trial (the_repeatable_process.iterate the_repeatable_process.expectation) = some (true, true) :=
-  ⟨rfl, rfl⟩
 end the_four_places_of_a_trial
 
 --#print axioms a_trial_has_four_places
@@ -4070,36 +3944,6 @@ end the_four_places_of_a_trial
 --#print axioms the_devices_bit_and_stimulus_are_brackets
 --#print axioms the_devices_first_trial_is_at_the_seam
 
-section twos_carried_and_threes_reached
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| TWOS CARRIED, THREES REACHED.  Read by Episode 8's readers, what each of the bottom processes carries is two cells.
-theorem what_the_bottom_processes_carry_is_two_cells :
-    the_carrier_process.quarter.peano.length = 2
-      ∧ the_counting_process.count.induct.length = 2
-      ∧ the_indexing_process.origin.diagonalize.length = 2
-      ∧ the_limit_process.limit.diagonalize.length = 2
-      ∧ the_limit_process.sequence.enumerate.length = 2
-      ∧ the_cauchy_process.accumulation.converge.length = 2
-      ∧ the_observation_process.before.converge.length = 2 := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
---| One step of each, on what it carries, is three cells.  Three is what is approached.
-theorem one_step_of_each_reaches_three_cells :
-    (the_counting_process.iterate the_counting_process.count).induct.length = 3
-      ∧ (the_indexing_process.iterate the_indexing_process.origin).diagonalize.length = 3
-      ∧ (the_limit_process.iterate the_limit_process.sequence).enumerate.length = 3
-      ∧ (the_cauchy_process.iterate the_cauchy_process.accumulation).converge.length = 3
-      ∧ the_cauchy_process.value.diagonalize.length = 3
-      ∧ the_observation_process.after.converge.length = 3 := ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
-
---| The bit is three compute_the_area_of, and the observation's step on it is five: two facts a step.
-theorem the_observations_step_on_the_bit_is_five_cells :
-    (BINARY.bit (Value := FACT) (Carrier := the_first_card)).taste.length = 3
-      ∧ (the_observation_process.iterate (BINARY.bit (Value := FACT) (Carrier := the_first_card))).taste.length = 5 :=
-  ⟨rfl, rfl⟩
-end twos_carried_and_threes_reached
 
 section the_experience_and_the_law
 open readers_experience the_table
@@ -4202,134 +4046,6 @@ end the_ladder_of_twos
 --#print axioms sixteen_of_the_phrases_say_something_false
 --#print axioms eight_cannot_click_and_the_eight_between_are_false_on_true
 
---| THE PLAN, CARRIED OUT.  The author's, 18 November 2026: proceed with full implementation.  What follows is the finite
---| part: the device's residual, table, action and step on its own inductives, each with the reading that recovers it.
-section the_variation_of_the_residual
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table an_interpretation
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE VARIATION OF THE RESIDUAL.  Episode 4's `Variation` has three constructors, named for Newton, for Gateaux and for
---| Frechet, holding one, two and three statements.  Its own order sets a Newton's statement against the second statement
---| of the other two, so the second seat is the first variation; the first is the place, and the third the second
---| variation.  Three statements about the device's residual, each a receipt already or here.
-
---| The place: the residual steps by its slope and the coefficient by the step squared, at every place and for every step.
-def the_first_variation_of_the_residual : Prop :=
-  ∀ y h : an_interpretation, by_propositional_extension (some_arbitrary_implication_of (y + h) - some_arbitrary_implication_of y)
-    (the_slope_on_the_account y * h + assume an_exclusive_choice * (h * h))
---| Here: the slope steps by twice the coefficient by the step.
-def the_slope_of_the_residual_steps : Prop :=
-  ∀ y h : an_interpretation, by_propositional_extension (the_slope_on_the_account (y + h) - the_slope_on_the_account y) (assume an_apparent_product_of_arbitrary_numbers * h)
---| The second variation: the step by one, taken after a step by another and taken before it, differ by twice the
---| coefficient by the two steps.
-def the_second_variation_of_the_residual : Prop :=
-  ∀ y h k : an_interpretation,
-    by_propositional_extension ((some_arbitrary_implication_of (y + k + h) - some_arbitrary_implication_of (y + k))
-                - (some_arbitrary_implication_of (y + h) - some_arbitrary_implication_of y))
-             (assume an_apparent_product_of_arbitrary_numbers * k * h)
-
-theorem the_first_variation_of_the_residual_holds : the_first_variation_of_the_residual :=
-  the_residual_could_be_a_pointing_unit_vector
-theorem the_slope_of_the_residual_steps_holds : the_slope_of_the_residual_steps :=
-  the_slope_steps_by_twice_the_coefficient_exactly
-
---| The three, in the three constructors, on one gospel.
-def the_gospel_of_the_residual : Gospel := .the_proof the_first_variation_of_the_residual
-def the_newton_of_the_residual : Variation :=
-  .the_newton the_gospel_of_the_residual the_first_variation_of_the_residual
-def the_gateaux_of_the_residual : Variation :=
-  .the_gateaux the_gospel_of_the_residual the_slope_of_the_residual_steps the_first_variation_of_the_residual
-    the_newton_of_the_residual
-def the_frechet_of_the_residual : Variation :=
-  .the_frechet the_gospel_of_the_residual the_slope_of_the_residual_steps the_first_variation_of_the_residual
-    the_second_variation_of_the_residual the_gateaux_of_the_residual the_newton_of_the_residual
-
---| Every statement held is true.
-
---| Episode 8's two readers read the shape and not the statements: one, two and three by Newton's; one, two and four by
---| Krylov's, who follows both branches.
-theorem the_two_readers_read_the_shape :
-    (the_newton_of_the_residual.newton.length, the_gateaux_of_the_residual.newton.length,
-        the_frechet_of_the_residual.newton.length) = (1, 2, 3)
-      ∧ (the_newton_of_the_residual.krylov.length, the_gateaux_of_the_residual.krylov.length,
-        the_frechet_of_the_residual.krylov.length) = (1, 2, 4) := ⟨rfl, rfl⟩
-
---| THE PROCESS KEEPS THE STEP.  The process that steps a variation is the big red dog's.  Handed the Newton of the residual
---| it gives a Gateaux on the same gospel whose second statement is still the residual's first variation; handed that, a
---| Frechet whose second statement is still it.  What the readers forget, the process keeps.
-theorem the_process_keeps_the_first_variation :
-    (∃ (place : Prop), the_big_red_dog_process.transmute the_newton_of_the_residual
-        = .the_gateaux the_gospel_of_the_residual place the_first_variation_of_the_residual the_big_red_dog_process.Du)
-      ∧ the_big_red_dog_process.transmute the_gateaux_of_the_residual
-        = .the_frechet the_gospel_of_the_residual the_slope_of_the_residual_steps the_first_variation_of_the_residual
-            (the_slope_of_the_residual_steps ∧ ¬ the_first_variation_of_the_residual) the_newton_of_the_residual
-            the_big_red_dog_process.Du :=
-  ⟨⟨_, rfl⟩, rfl⟩
-
---| And the third statement the process writes for itself, the first and not the second, is false: it is a truth read as a
---| falsehood, since the second is true.
-theorem what_the_process_writes_third_is_false :
-    ¬ (the_slope_of_the_residual_steps ∧ ¬ the_first_variation_of_the_residual) :=
-  fun both => both.2 the_first_variation_of_the_residual_holds
---| IN THE ORDER.  Episode 4's order puts a Newton under a Gateaux or a Frechet exactly when they are on one gospel and the
---| Newton's statement is their second.
-theorem a_newton_is_under_a_gateaux_exactly_when_its_statement_is_second (model statement place seat : Prop)
-    (tail : Variation) :
-    Variation.le (.the_newton (.the_proof model) statement) (.the_gateaux (.the_proof model) place seat tail)
-      ↔ statement = seat := by
-  simp only [Variation.le, Gospel.le, true_and]
-theorem a_newton_is_under_a_frechet_exactly_when_its_statement_is_second (model statement place seat third : Prop)
-    (this that : Variation) :
-    Variation.le (.the_newton (.the_proof model) statement) (.the_frechet (.the_proof model) place seat third this that)
-      ↔ statement = seat := by
-  simp only [Variation.le, Gospel.le, true_and]
-
-theorem the_newton_is_under_the_other_two :
-    Variation.le the_newton_of_the_residual the_gateaux_of_the_residual
-      ∧ Variation.le the_newton_of_the_residual the_frechet_of_the_residual :=
-  ⟨(a_newton_is_under_a_gateaux_exactly_when_its_statement_is_second _ _ _ _ _).2 rfl,
-   (a_newton_is_under_a_frechet_exactly_when_its_statement_is_second _ _ _ _ _ _ _).2 rfl⟩
-
---| TURNED AGAIN.  What three turns of the process make of the Newton of the residual.
-theorem three_turns_of_the_process :
-    ∃ (place : Prop),
-      the_big_red_dog_process.transmute the_newton_of_the_residual
-          = .the_gateaux the_gospel_of_the_residual place the_first_variation_of_the_residual the_big_red_dog_process.Du
-        ∧ the_big_red_dog_process.transmute (the_big_red_dog_process.transmute the_newton_of_the_residual)
-          = .the_frechet the_gospel_of_the_residual place the_first_variation_of_the_residual
-              (place ∧ ¬ the_first_variation_of_the_residual) the_big_red_dog_process.Du the_big_red_dog_process.Du
-        ∧ the_big_red_dog_process.transmute (the_big_red_dog_process.transmute
-            (the_big_red_dog_process.transmute the_newton_of_the_residual))
-          = .the_gateaux the_gospel_of_the_residual (place ∧ place)
-              (the_first_variation_of_the_residual = (place ∧ ¬ the_first_variation_of_the_residual))
-              the_big_red_dog_process.Du :=
-  ⟨_, rfl, rfl, rfl⟩
-
---| Two turns keep the first variation in the seat the order reads.
-theorem two_turns_of_the_process_keep_the_first_variation :
-    Variation.le the_newton_of_the_residual (the_big_red_dog_process.transmute the_newton_of_the_residual)
-      ∧ Variation.le the_newton_of_the_residual
-          (the_big_red_dog_process.transmute (the_big_red_dog_process.transmute the_newton_of_the_residual)) := by
-  obtain ⟨place, one, two, _⟩ := three_turns_of_the_process
-  rw [two, one]
-  exact ⟨(a_newton_is_under_a_gateaux_exactly_when_its_statement_is_second _ _ _ _ _).2 rfl,
-         (a_newton_is_under_a_frechet_exactly_when_its_statement_is_second _ _ _ _ _ _ _).2 rfl⟩
-
---| The third turn does not.  The process writes into that seat that the first variation is the same statement as the
---| place and not the first variation; and that is false.  Three turns, and the slip is on the third.
-theorem the_third_turn_of_the_process_does_not_keep_it :
-    ¬ Variation.le the_newton_of_the_residual
-        (the_big_red_dog_process.transmute (the_big_red_dog_process.transmute
-          (the_big_red_dog_process.transmute the_newton_of_the_residual))) := by
-  obtain ⟨place, _, _, three⟩ := three_turns_of_the_process
-  rw [three]
-  intro under
-  have the_seat := (a_newton_is_under_a_gateaux_exactly_when_its_statement_is_second _ _ _ _ _).1 under
-  have it_holds := the_first_variation_of_the_residual_holds
-  have the_same_statement := Eq.mp the_seat it_holds
-  exact (Eq.mp the_same_statement it_holds).2 it_holds
-end the_variation_of_the_residual
 section the_two_directions_of_the_table
 open readers_experience
 
@@ -5295,7 +5011,7 @@ end the_reviewers_named_rung
 
 
 section counted_down_and_counted_up
-open readers_experience «springer-verlag» THE_GOSPEL
+open readers_experience «springer-verlag» published
 
 --| COUNTED DOWN AND COUNTED UP.  Episode 10 counts down: a page is made from the page after it, by `rebut`, and holds two
 --| facts, the one handed in and the one searched for.  Episode 11 counts up: a page is set in type on the page below it, and
@@ -5380,7 +5096,7 @@ theorem in_pages_each_computation_is_thirty_five :
 
 --| And the ascent stands on the review: its first page is the reviewer's first page.
 theorem the_ascent_stands_on_the_review :
-    (THE_GOSPEL.TYPESET_Episode1_FACT FACT the_representation.the_first_card (the_naotrino_theory := page01)).the_page
+    (published.TYPESET_Episode1_FACT FACT the_representation.the_first_card (the_naotrino_theory := page01)).the_page
       = page01.rebuttal := rfl
 end two_computations_on_one_encoding
 
@@ -5522,65 +5238,6 @@ theorem a_difference_summed_is_the_end_less_the_first (reading : Nat → Int) :
 end three_bridges_on_the_row_of_steps
 
 
-section four_gawks_and_three_closures
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| FOUR GAWKS AND THREE CLOSURES.  The author's, 18 November 2026: starting from the zero that is the same-difference
---| quantum, the knower's interpretation of the reader's interpretation of the experience, call the Atreyu process's gawk
---| four times; that makes three closures (declared).  Here it is, on the processes written out from the bottom.
-
---| The quantum: a zero on the same difference.
-def the_same_difference_quantum : Bullshit.{0,0,0,0} := .zero SAME_DIFFERENCE
-
---| Gawked at once, twice, three times and four.
-noncomputable def gawked_at_once : Bullshit.{0,0,0,0} := the_atreyu_process.gawk_at the_same_difference_quantum
-noncomputable def gawked_at_twice : Bullshit.{0,0,0,0} := the_atreyu_process.gawk_at gawked_at_once
-noncomputable def gawked_at_three_times : Bullshit.{0,0,0,0} := the_atreyu_process.gawk_at gawked_at_twice
-noncomputable def gawked_at_four_times : Bullshit.{0,0,0,0} := the_atreyu_process.gawk_at gawked_at_three_times
-
---| Once, it is the first page: a one.
-theorem gawked_at_once_it_is_the_first_page :
-    ∃ (fact : FACT) (page : Number) (proof book : ThePreprint) (constant : Bullshit),
-      gawked_at_once = .one fact page proof book constant := ⟨_, _, _, _, _, rfl⟩
-
---| Twice, three times, four: each is the rest of the call.
-theorem gawked_at_again_it_is_the_rest_of_the_call :
-    (∃ f g p a b c s t x y, gawked_at_twice = Bullshit.rest_call f g p a b c s t x y)
-      ∧ (∃ f g p a b c s t x y, gawked_at_three_times = Bullshit.rest_call f g p a b c s t x y)
-      ∧ (∃ f g p a b c s t x y, gawked_at_four_times = Bullshit.rest_call f g p a b c s t x y) :=
-  ⟨⟨_, _, _, _, _, _, _, _, _, _, rfl⟩, ⟨_, _, _, _, _, _, _, _, _, _, rfl⟩, ⟨_, _, _, _, _, _, _, _, _, _, rfl⟩⟩
-
---| Four gawks, and three places between them.  At each the equivalence process is asked whether it believes the one
---| against the next: three closures.
-noncomputable def the_first_closure : Closure := the_equivalence_process.do_you_believe_it? gawked_at_once gawked_at_twice
-noncomputable def the_second_closure : Closure :=
-  the_equivalence_process.do_you_believe_it? gawked_at_twice gawked_at_three_times
-noncomputable def the_third_closure : Closure :=
-  the_equivalence_process.do_you_believe_it? gawked_at_three_times gawked_at_four_times
-
---| Each is a difference, with the proposition that the one is under the next.
-theorem the_three_closures_are_differences :
-    (∃ fact, the_first_closure = .different fact gawked_at_once gawked_at_twice (some (gawked_at_once < gawked_at_twice)))
-      ∧ (∃ fact, the_second_closure
-          = .different fact gawked_at_twice gawked_at_three_times (some (gawked_at_twice < gawked_at_three_times)))
-      ∧ (∃ fact, the_third_closure
-          = .different fact gawked_at_three_times gawked_at_four_times
-              (some (gawked_at_three_times < gawked_at_four_times))) :=
-  ⟨⟨_, rfl⟩, ⟨_, rfl⟩, ⟨_, rfl⟩⟩
-
---| And each reads as one cell: three closures, three cells.
-theorem three_closures_three_cells :
-    the_first_closure.infer.length + the_second_closure.infer.length + the_third_closure.infer.length = 3 := rfl
---| What each holds, read all the way down: the quantum one fact, the first gawk twenty-two, and then thirty-nine,
---| thirty-eight, thirty-nine.  After the second gawk it goes down one and up one.
-set_option maxRecDepth 100000 in
-theorem what_the_four_gawks_hold :
-    [the_same_difference_quantum, gawked_at_once, gawked_at_twice, gawked_at_three_times, gawked_at_four_times].map
-        (fun gawk => gawk.all_the_way_down.length)
-      = [1, 22, 39, 38, 39] := by decide
-end four_gawks_and_three_closures
 
 
 section the_agreements_on_the_ledger
@@ -5616,87 +5273,6 @@ theorem every_rebuttal_clicks_twice_and_the_manuscript_is_true_on_false :
       ∧ how_the_rebuttals_click theManuscript = [(true, false)] := by decide
 end the_agreements_on_the_ledger
 
-section the_fixed_point_and_both_branches
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE FIXED POINT.  The author's, 18 November 2026: the third and fourth closures' residue should be exactly the same,
---| meaning a fixed point; the second and third should click, yet their values should be different; and it takes exactly
---| five quanta to send a nowtrino back and forth between the two closest distances (declared).  Gawk a fifth time.
-
-noncomputable def gawked_at_five_times : Bullshit.{0,0,0,0} := the_atreyu_process.gawk_at gawked_at_four_times
-
---| The fifth is the fourth.
-theorem gawked_at_five_times_is_gawked_at_four : gawked_at_five_times = gawked_at_four_times := rfl
-
-noncomputable def the_fourth_closure : Closure :=
-  the_equivalence_process.do_you_believe_it? gawked_at_four_times gawked_at_five_times
-
---| What the third closure stores is what the fourth stores; and the second stores it too.  The first does not.
-theorem the_second_third_and_fourth_closures_store_one_proposition :
-    (gawked_at_twice < gawked_at_three_times) = (gawked_at_three_times < gawked_at_four_times)
-      ∧ (gawked_at_three_times < gawked_at_four_times) = (gawked_at_four_times < gawked_at_five_times) := ⟨rfl, rfl⟩
-
---| That proposition cannot hold: nothing is under itself.
-theorem nothing_is_under_itself : ¬ (gawked_at_four_times < gawked_at_five_times) := fun under => under.2 under.1
-
-theorem what_three_closures_store_cannot_hold :
-    ¬ (gawked_at_twice < gawked_at_three_times) ∧ ¬ (gawked_at_three_times < gawked_at_four_times)
-      ∧ ¬ (gawked_at_four_times < gawked_at_five_times) :=
-  have the_third : ¬ (gawked_at_three_times < gawked_at_four_times) :=
-    the_second_third_and_fourth_closures_store_one_proposition.2 ▸ nothing_is_under_itself
-  ⟨the_second_third_and_fourth_closures_store_one_proposition.1 ▸ the_third, the_third, nothing_is_under_itself⟩
-
---| What the first closure stores holds: the first page is under the rest of the call.
-theorem what_the_first_closure_stores_holds : gawked_at_once < gawked_at_twice := ⟨trivial, fun over => over⟩
-
---| And all four click.
-set_option maxRecDepth 100000 in
-theorem all_four_closures_click :
-    [the_first_closure, the_second_closure, the_third_closure, the_fourth_closure].map
-        (fun closure => closure.infer.map FACT.bit)
-      = [[true], [true], [true], [true]] := by decide
-
---| Yet the values differ: twice is not three times, and three times is not four.
-set_option maxRecDepth 100000 in
-theorem the_values_differ :
-    gawked_at_twice ≠ gawked_at_three_times ∧ gawked_at_three_times ≠ gawked_at_four_times :=
-  ⟨fun same => absurd (congrArg (fun gawk => gawk.all_the_way_down.length) same) (by decide),
-   fun same => absurd (congrArg (fun gawk => gawk.all_the_way_down.length) same) (by decide)⟩
-
---| BOTH BRANCHES.  The author's: that one step does not matter; it is computed on both branches, in the opposite order
---| (declared).  Take the first page and call its fact false, and gawk on.
-noncomputable def the_first_page_called_false : Bullshit.{0,0,0,0} :=
-  match gawked_at_once with
-  | .one _ page proof book constant => .one (bitFACT false) page proof book constant
-  | other => other
-noncomputable def called_false_and_gawked_at_once : Bullshit.{0,0,0,0} :=
-  the_atreyu_process.gawk_at the_first_page_called_false
-noncomputable def called_false_and_gawked_at_twice : Bullshit.{0,0,0,0} :=
-  the_atreyu_process.gawk_at called_false_and_gawked_at_once
-noncomputable def called_false_and_gawked_at_three_times : Bullshit.{0,0,0,0} :=
-  the_atreyu_process.gawk_at called_false_and_gawked_at_twice
-
---| After one step more the branch called false is the branch called true, and it stops where that one stops.
-theorem after_one_step_the_two_branches_are_one :
-    called_false_and_gawked_at_twice = gawked_at_three_times
-      ∧ called_false_and_gawked_at_three_times = gawked_at_four_times
-      ∧ the_atreyu_process.gawk_at called_false_and_gawked_at_three_times = called_false_and_gawked_at_three_times :=
-  ⟨rfl, rfl, rfl⟩
-
---| WHAT A FIRST PAGE HOLDS.  Twenty-two facts: its own, and those of its page number, its proof, its book and its
---| constant.
-def the_parts_of_a_first_page : Bullshit → List Nat
-  | .one _ page proof book constant =>
-      [1, page.all_the_way_down.length, proof.all_the_way_down.length, book.all_the_way_down.length,
-       constant.all_the_way_down.length]
-  | _ => []
-
-set_option maxRecDepth 100000 in
-theorem the_first_page_holds_one_two_four_three_and_twelve :
-    the_parts_of_a_first_page gawked_at_once = [1, 2, 4, 3, 12] := by decide
-end the_fixed_point_and_both_branches
 
 
 section the_action_of_light_and_matter
@@ -5818,23 +5394,23 @@ end inflated_twice
 
 section pushed_through_the_sixteenth_page
 open «springer-verlag» the_representation readers_experience the_table the_review_on_the_ledger
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
+attribute [local instance high] argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15
 
 --| PUSHED THROUGH.  The author's, 18 November 2026: push the missed number back through the stack; on the way back it is
 --| the other root, one; these will be scaled later (declared).  The reviewer's sixteenth page is the page that draws a fact
 --| out of an equivalation: out of a physics its fact, out of a zero-like its fact, out of a one-like the carrier's symbol.
 --| It asks its source for the equivalation.  So hand it a source whose one is the physics of the constant, and then the
 --| zero-like on it, and then the one-like on it, and see what page comes back.
-noncomputable def the_source_with_the_physics : type_of% rung16 := { rung16 with one := the_physics_of_the_constant }
-noncomputable def the_source_with_the_zero_like : type_of% rung16 := { rung16 with one := zero_like_on_the_constant }
-noncomputable def the_source_with_the_one_like : type_of% rung16 := { rung16 with one := one_like_on_the_constant }
+noncomputable def the_source_with_the_physics : type_of% argument16 := { argument16 with one := the_physics_of_the_constant }
+noncomputable def the_source_with_the_zero_like : type_of% argument16 := { argument16 with one := zero_like_on_the_constant }
+noncomputable def the_source_with_the_one_like : type_of% argument16 := { argument16 with one := one_like_on_the_constant }
 
 noncomputable def the_sixteenth_page_on_the_physics : REVIEWED FACT the_first_card 16 :=
-  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 the_source_with_the_physics (argument := page17)
+  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 the_source_with_the_physics (argument := page17)
 noncomputable def the_sixteenth_page_on_the_zero_like : REVIEWED FACT the_first_card 16 :=
-  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 the_source_with_the_zero_like (argument := page17)
+  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 the_source_with_the_zero_like (argument := page17)
 noncomputable def the_sixteenth_page_on_the_one_like : REVIEWED FACT the_first_card 16 :=
-  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15 the_source_with_the_one_like (argument := page17)
+  REVIEWER_2_REFUSES_TO_ENTERTAIN_ABSURD_SOURCES_OF_NOISE FACT the_first_card argument01 argument02 argument03 argument04 argument05 argument06 argument07 argument08 argument09 argument10 argument11 argument12 argument13 argument14 argument15 the_source_with_the_one_like (argument := page17)
 
 --| The same page, all three times.  The constant went in and the page did not move: the jar vanished on the way.
 theorem pushed_through_the_page_is_the_page :
@@ -5882,71 +5458,8 @@ theorem the_state_and_the_state_owed_give_one_action {n : Nat} (state : Site4 n 
 end the_sign_the_record_cannot_see
 
 
-section the_one_that_goes_out_and_comes_back
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE ONE THAT GOES OUT AND COMES BACK.  The author's, 18 November 2026: one, twenty-two, thirty-nine, thirty-eight,
---| thirty-nine; the photon is the one between thirty-eight and thirty-nine, going both ways; this is emission and reception
---| (declared).  Take a rest of the call apart: the facts of its last page, of its two preprints, and of its two constants.
-def the_parts_of_a_rest_of_the_call : Bullshit → List Nat
-  | .rest_call _ _ _ last_page _ _ the_one_preprint the_other_preprint this_constant that_constant =>
-      [last_page.all_the_way_down.length, the_one_preprint.all_the_way_down.length,
-       the_other_preprint.all_the_way_down.length, this_constant.all_the_way_down.length,
-       that_constant.all_the_way_down.length]
-  | _ => []
-
---| Twice, three times, four.  Going out, the last page gives up a cell and one fact passes from the one preprint to the
---| other.  Coming back, the one preprint has it again.  The two constants do not move.
-set_option maxRecDepth 100000 in
-theorem one_goes_out_and_one_comes_back :
-    the_parts_of_a_rest_of_the_call gawked_at_twice = [2, 4, 3, 12, 12]
-      ∧ the_parts_of_a_rest_of_the_call gawked_at_three_times = [1, 3, 4, 12, 12]
-      ∧ the_parts_of_a_rest_of_the_call gawked_at_four_times = [1, 4, 4, 12, 12] := by decide
-
---| And after that nothing goes anywhere: the fifth is the fourth, and the two preprints stand level.
-theorem after_it_comes_back_the_two_stand_level :
-    the_parts_of_a_rest_of_the_call gawked_at_five_times = the_parts_of_a_rest_of_the_call gawked_at_four_times :=
-  congrArg the_parts_of_a_rest_of_the_call gawked_at_five_times_is_gawked_at_four
-end the_one_that_goes_out_and_comes_back
 
 
-section told_apart_when_there_are_two
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| TOLD APART WHEN THERE ARE TWO.  The author's, 18 November 2026: seven is the fact that you can tell things apart if
---| there are two of them (declared).  The seventh kind is the trial.  A sample holds one limit, or it holds a bracket: two
---| limits, each with its fact.  Put a hypothesis, one fact, on each.
-theorem a_fact_on_one_is_three_and_a_fact_on_two_is_seven :
-    one_limit.all_the_way_down.length = 2 ∧ a_bracket.all_the_way_down.length = 6
-      ∧ (Trial.hypothesis FACT.Truth one_limit).all_the_way_down.length = 3
-      ∧ (Trial.hypothesis FACT.Truth a_bracket).all_the_way_down.length = 7 := by decide
-
---| ON THE TWO BRANCHES.  There are two of them, the first page as it is and the first page with its fact called false.  One
---| step on, they can be told apart: ask each how its first fact clicks.
-def how_the_first_fact_clicks : Bullshit → Bool
-  | .zero fact => fact.bit
-  | .one fact _ _ _ _ => fact.bit
-  | .rest_call fact _ _ _ _ _ _ _ _ _ => fact.bit
-
-set_option maxRecDepth 100000 in
-theorem one_step_on_the_two_branches_are_told_apart :
-    how_the_first_fact_clicks gawked_at_twice = true
-      ∧ how_the_first_fact_clicks called_false_and_gawked_at_once = false
-      ∧ called_false_and_gawked_at_once ≠ gawked_at_twice :=
-  have the_one : how_the_first_fact_clicks gawked_at_twice = true := by decide
-  have the_other : how_the_first_fact_clicks called_false_and_gawked_at_once = false := by decide
-  ⟨the_one, the_other, fun same => Bool.noConfusion ((congrArg how_the_first_fact_clicks same).symm.trans the_other ▸ the_one)⟩
-
---| And one step after that there are not two of them: no reader of any kind returns one thing for the one and another for
---| the other.
-theorem after_that_no_reader_tells_them_apart {what_is_read : Sort any} (reader : Bullshit → what_is_read) :
-    reader called_false_and_gawked_at_twice = reader gawked_at_three_times :=
-  congrArg reader after_one_step_the_two_branches_are_one.1
-end told_apart_when_there_are_two
 
 
 section the_three_term_machine
@@ -6185,41 +5698,6 @@ theorem the_residual_at_the_zero_the_one_and_past_it :
 end the_residual_at_the_zero_and_at_the_one
 
 
-section the_residue_is_the_comparison
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE RESIDUE IS THE COMPARISON.  The author's, 19 November 2026: the coincidences are being moved round the device until
---| they all fall on the same comparison fact; there are four models and four blockers that do not commute, and these need
---| only an ordering; the circle does one model, then the next, then the next; and the residue is the comparison operator
---| necessary to separate the two values (declared).  Episode 5 has a residue: asked of two values, it returns the
---| proposition that the one, looked at, is under the other, looked at.  Its margin says it is the comparison operator that
---| had been missing.
-
---| ONE FACT.  The four closures hold one and the same fact.  They differ in the two values and in what stands between.
-theorem the_four_closures_hold_one_fact :
-    the_second_closure.infer = the_first_closure.infer ∧ the_third_closure.infer = the_first_closure.infer
-      ∧ the_fourth_closure.infer = the_first_closure.infer := ⟨rfl, rfl, rfl⟩
-
---| AN ORDERING.  The residue of one pair is what the next closure stores: each closure's comparison is the residue of the
---| one before.  Round it goes, one and then the next and then the next.
-theorem the_residue_of_one_is_the_comparison_of_the_next :
-    the_atreyu_process.residue? gawked_at_once gawked_at_twice = some (gawked_at_twice < gawked_at_three_times)
-      ∧ the_atreyu_process.residue? gawked_at_twice gawked_at_three_times
-          = some (gawked_at_three_times < gawked_at_four_times)
-      ∧ the_atreyu_process.residue? gawked_at_three_times gawked_at_four_times
-          = some (gawked_at_four_times < gawked_at_five_times) := ⟨rfl, rfl, rfl⟩
-
---| And it comes round to itself: at the fixed point the residue is the comparison it already was.
-theorem at_the_fixed_point_the_residue_is_its_own_comparison :
-    the_atreyu_process.residue? gawked_at_four_times gawked_at_five_times
-      = the_atreyu_process.residue? gawked_at_three_times gawked_at_four_times := rfl
-
---| Two values with nothing to separate them have no residue: of two zeros it returns nothing at all.
-theorem two_zeros_have_no_residue :
-    the_atreyu_process.residue? the_same_difference_quantum the_same_difference_quantum = none := rfl
-end the_residue_is_the_comparison
 
 
 section sixteen_abstractions_of_the_integer
@@ -6288,44 +5766,6 @@ open readers_experience the_table
 --| So no reader of the count returns which it was.
 end one_across_or_two_from_the_middle
 
-section the_four_ways_that_can_be_run
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE FOUR WAYS THAT CAN BE RUN.  The gawk branches on the first page's fact, and again on the rest of the call's second
---| fact, each against the nowtrino's.  On this process the nowtrino's fact clicks, so of the sixteen ways four can be run:
---| each of the two facts called true or called false.  Two were run before, on the first page.  Here are the other two.
-noncomputable def with_its_second_fact_called_false (rest : Bullshit.{0,0,0,0}) : Bullshit.{0,0,0,0} :=
-  match rest with
-  | .rest_call fact _ held last here total one other this that =>
-      .rest_call fact (bitFACT false) held last here total one other this that
-  | other => other
-
-noncomputable def true_then_false_gawked_at_once : Bullshit.{0,0,0,0} :=
-  the_atreyu_process.gawk_at (with_its_second_fact_called_false gawked_at_twice)
-noncomputable def true_then_false_gawked_at_twice : Bullshit.{0,0,0,0} :=
-  the_atreyu_process.gawk_at true_then_false_gawked_at_once
-noncomputable def false_then_false_gawked_at_once : Bullshit.{0,0,0,0} :=
-  the_atreyu_process.gawk_at (with_its_second_fact_called_false called_false_and_gawked_at_once)
-noncomputable def false_then_false_gawked_at_twice : Bullshit.{0,0,0,0} :=
-  the_atreyu_process.gawk_at false_then_false_gawked_at_once
-
---| All four stop in one place, and stay there.
-theorem the_four_ways_stop_in_one_place :
-    true_then_false_gawked_at_twice = gawked_at_four_times
-      ∧ false_then_false_gawked_at_twice = gawked_at_four_times
-      ∧ called_false_and_gawked_at_three_times = gawked_at_four_times
-      ∧ the_atreyu_process.gawk_at true_then_false_gawked_at_twice = true_then_false_gawked_at_twice
-      ∧ the_atreyu_process.gawk_at false_then_false_gawked_at_twice = false_then_false_gawked_at_twice :=
-  ⟨rfl, rfl, after_one_step_the_two_branches_are_one.2.1, rfl, rfl⟩
-
---| And on the way each holds what the others hold: thirty-eight facts and then thirty-nine.
-set_option maxRecDepth 100000 in
-theorem the_two_new_ways_hold_thirty_eight_and_thirty_nine :
-    [true_then_false_gawked_at_once, true_then_false_gawked_at_twice, false_then_false_gawked_at_once,
-      false_then_false_gawked_at_twice].map (fun gawk => gawk.all_the_way_down.length) = [38, 39, 38, 39] := by decide
-end the_four_ways_that_can_be_run
 
 section sixteen_names_and_sixteen_devices
 open readers_experience the_table an_interpretation
@@ -6356,56 +5796,6 @@ theorem a_name_reads_what_its_second_mark_reads :
 end sixteen_names_and_sixteen_devices
 
 
-section the_two_variations_matched
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE TWO VARIATIONS, MATCHED.  The author's, 19 November 2026: bullshit to bullshit to closure is the first variation;
---| the experience is spatial and the interpretation temporal, and that is switched on the daisy; closure to closure to prop
---| is the second variation; there is
---| an option of a proposition already, and the two might be matched; and setting them equal is the proposal that true on
---| false is false on true, in two places (declared).  The first variation is `do_you_believe_it?`, and what it leaves in
---| a closure is an option.  The second is the closure's own order, and the part of it that reads the options is Episode
---| 5's implying implication: of two options, that the one implies the other.
-def the_option_a_closure_holds : Closure → Option Prop
-  | .same _ _ => none
-  | .different _ _ _ option => option
-  | .inferred _ _ _ _ option _ => option
-
-theorem what_the_four_closures_hold_as_options :
-    the_option_a_closure_holds the_first_closure = some (gawked_at_once < gawked_at_twice)
-      ∧ the_option_a_closure_holds the_second_closure = some (gawked_at_twice < gawked_at_three_times)
-      ∧ the_option_a_closure_holds the_third_closure = some (gawked_at_three_times < gawked_at_four_times)
-      ∧ the_option_a_closure_holds the_fourth_closure = some (gawked_at_four_times < gawked_at_five_times) :=
-  ⟨rfl, rfl, rfl, rfl⟩
-
---| MATCHED.  The first closure's option holds and the second's cannot.  So set the two against each other the four ways.
---| True on true, the first on itself: it goes.  False on false, the second on the third: it goes.  False on true, the
---| second on the first: it goes.  True on false, the first on the second: it does not.
-theorem three_of_the_implications_go_and_one_does_not :
-    Closure.implying_implication (the_option_a_closure_holds the_first_closure) (the_option_a_closure_holds the_first_closure)
-      ∧ Closure.implying_implication (the_option_a_closure_holds the_second_closure)
-          (the_option_a_closure_holds the_third_closure)
-      ∧ Closure.implying_implication (the_option_a_closure_holds the_second_closure)
-          (the_option_a_closure_holds the_first_closure)
-      ∧ ¬ Closure.implying_implication (the_option_a_closure_holds the_first_closure)
-          (the_option_a_closure_holds the_second_closure) :=
-  ⟨fun held => held,
-   fun held => the_second_third_and_fourth_closures_store_one_proposition.1 ▸ held,
-   fun held => absurd held what_three_closures_store_cannot_hold.1,
-   fun goes => what_three_closures_store_cannot_hold.1 (goes what_the_first_closure_stores_holds)⟩
-
---| THE TWO PLACES.  True on false is the first against the second; false on true is the second against the first.  The one
---| does not go and the other does, so the two are not one proposition.  Setting them equal is not done here.
-theorem true_on_false_and_false_on_true_are_two_places :
-    ¬ (Closure.implying_implication (the_option_a_closure_holds the_first_closure)
-          (the_option_a_closure_holds the_second_closure)
-        ↔ Closure.implying_implication (the_option_a_closure_holds the_second_closure)
-          (the_option_a_closure_holds the_first_closure)) :=
-  fun by_propositional_extension =>
-    three_of_the_implications_go_and_one_does_not.2.2.2 (by_propositional_extension.mpr three_of_the_implications_go_and_one_does_not.2.2.1)
-end the_two_variations_matched
 
 section the_two_first_variations
 open readers_experience readers_interpretation_of_the_experience
@@ -6634,27 +6024,10 @@ open readers_experience readers_interpretation_of_the_experience
 --| variations and the whole part of the current are nothing together, for every move, the move enters only squared.
 end the_equation_in_a_link_over_the_other_ways
 
-section the_second_variation_stops
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 a_truth_about_the_experience
-
---| THE SECOND VARIATION STOPS.  In the closure's own order the first closure is not under the second: its option holds and
---| the second's cannot, and the order asks that the one imply the other.  True on false does not go.
-theorem the_first_closure_is_not_under_the_second : ¬ (the_first_closure ≤ the_second_closure) := by
-  intro under
-  have unfolded : Closure.le the_first_closure the_second_closure := under
-  have parts : Closure.le (.different (the_first_closure.infer.headD FACT.Truth) gawked_at_once gawked_at_twice
-        (some (gawked_at_once < gawked_at_twice)))
-      (.different (the_second_closure.infer.headD FACT.Truth) gawked_at_twice gawked_at_three_times
-        (some (gawked_at_twice < gawked_at_three_times))) := unfolded
-  simp only [Closure.le] at parts
-  exact three_of_the_implications_go_and_one_does_not.2.2.2 parts.2.2.2
-end the_second_variation_stops
 
 
 section the_carriers_step_five_times
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
+open «springer-verlag» published the_representation assembly_instructions readers_experience the_table
 
 --| THE CARRIER'S STEP, FIVE TIMES.  The author's, 19 November 2026: `INFERRED` is the matter's interface, and should have
 --| the result in the place it is needed; because this is 3SAT, one solution is enough; and the repeated value and the
@@ -6729,18 +6102,6 @@ theorem with_the_devices_step_twice_is_once (box : Type) (symbol : FACT) (quarte
       = (a_card_with_the_devices_step box symbol quarter).interact_with_the_universe n := by
   cases n <;> rfl
 
-theorem every_card_steps_twice_as_once (n : Number) :
-    elaborated_by_lean.interact_with_the_universe (elaborated_by_lean.interact_with_the_universe n)
-        = elaborated_by_lean.interact_with_the_universe n
-      ∧ the_first_card.interact_with_the_universe (the_first_card.interact_with_the_universe n)
-        = the_first_card.interact_with_the_universe n
-      ∧ the_card_between.interact_with_the_universe (the_card_between.interact_with_the_universe n)
-        = the_card_between.interact_with_the_universe n
-      ∧ the_card_three_deep.interact_with_the_universe (the_card_three_deep.interact_with_the_universe n)
-        = the_card_three_deep.interact_with_the_universe n
-      ∧ the_carrier_process.interact_with_the_universe (the_carrier_process.interact_with_the_universe n)
-        = the_carrier_process.interact_with_the_universe n := by
-  cases n <;> exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem from_three_deep_five_times_is_once (n : Number) :
     the_card_three_deep.interact_with_the_universe (the_card_three_deep.interact_with_the_universe
@@ -6868,7 +6229,7 @@ open readers_experience the_table an_interpretation
 --| the device's, of Card 3's action, as a FACT: its truth is that the two are one integer, its click decides it, and it holds.
 --| A fact that holds is the truth itself: one glyph.
 def the_native_and_the_device_are_one (env : Nat → an_interpretation) : FACT :=
-  { truth := quotient_soundness (the_response_action.onTheDevice env) = the_response_action.native (fun i => quotient_soundness (env i)),
+  { truth := pick_some_meaning (the_response_action.onTheDevice env) = the_response_action.native (fun i => pick_some_meaning (env i)),
     click := inferInstance }
 
 theorem the_native_and_the_device_are_the_truth (env : Nat → an_interpretation) :
@@ -7950,37 +7311,6 @@ end A_WHOLLY_REMARKABLE_BOOK
 
 namespace Measurement
 
-section the_last_thirteen_steps_and_the_fencepost
-open «springer-verlag» THE_GOSPEL the_representation assembly_instructions readers_experience the_table
-attribute [local instance high] rung01 rung02 rung03 rung04 rung05 rung06 rung07 rung08 rung09 rung10 rung11 rung12 rung13 rung14 rung15
-  rung16 rung17 rung18 rung19 rung20 rung21 rung22 rung23 rung24 rung25 rung26 rung27 rung28 rung29 rung32 rung33 rung34 rung35 what_the_reader_figured_out
-
-theorem on_the_last_machine_step_by_step :
-    the_last_thirteen_steps_on_the_last_machine.map List.length = [2, 2, 1, 2, 1, 1, 2, 2, 2, 0, 2, 2, 1] := rfl
-
-theorem in_the_argument_step_by_step :
-    (the_steps_of_the_argument.reverse.take bent_card).reverse.map List.length = [4, 4, 2, 2, 2, 2, 4, 4, 5, 2, 3, 5, 3] := by decide
-
---| The depths, from the inferred end, at which it holds.  Thirteen is the last.
-def it_holds_at_this_depth (depth : Nat) : Bool :=
-  (([2, 2, 1, 2, 1, 1, 2, 2, 2, 0, 2, 2, 1].reverse.take depth).sum + 1) * 2
-    == ([4, 4, 2, 2, 2, 2, 4, 4, 5, 2, 3, 5, 3].reverse.take depth).sum
-theorem the_depths_at_which_it_holds : (List.range 14).filter it_holds_at_this_depth = [2, 10, 11, 12, 13] := by decide
-theorem the_fourteenth_from_the_end :
-    (the_arm_wave_process.guess).approx.length = 1 ∧ is_the_undeniably_correct_answer.approx.length = 4 := ⟨rfl, rfl⟩
-
---| BETWEEN NUMBER AND NATURAL.  The counting process holds one card and counts on another's quarter.
-theorem the_counting_process_holds_one_card_and_counts_on_anothers_quarter :
-    the_counting_process.palmed_card = the_carrier_process
-      ∧ the_counting_process.count = Natural.number FACT.Truth the_first_card.quarter (Natural.zero FACT.Truth)
-      ∧ the_carrier_process.quarter.peano.length = 2
-      ∧ the_first_card.quarter.peano.length = 1
-      ∧ the_carrier_process ≠ the_first_card := by
-  refine ⟨rfl, rfl, rfl, rfl, fun same => ?_⟩
-  have : the_carrier_process.quarter.peano.length = the_first_card.quarter.peano.length := by rw [same]
-  exact absurd this (by decide)
-
-end the_last_thirteen_steps_and_the_fencepost
 
 section the_three_written_by_hand
 universe i
@@ -7998,47 +7328,6 @@ theorem episode_sevens_second_path (Box : Type i) (Pigeon : CarrierProcess Box) 
 
 end the_three_written_by_hand
 
-section at_rest_at_every_depth
-open readers_experience readers_interpretation_of_the_experience readers_interpretation_of_the_pair the_table an_interpretation
-
---| A TAPE READ AS A PLACE.  What it spells is a fencepost after as many halvings as it is long; there the element is exactly
---| right, and that fencepost is never the third.  There are two to the thirty-seven tapes of thirty-seven.
-theorem whatever_the_tape_says (any_round_trip : Int) (a_card : Int × Int) (the_tape : List Bool) :
-    Meanings.what_a_tape_spells the_tape < 2 ^ the_tape.length
-      ∧ quotient_soundness
-          (what_is_there_at_the_middle (the_panel_between_a_card_and_its_opposite any_round_trip a_card) the_tape.length
-              (Meanings.what_a_tape_spells the_tape)
-            - what_the_element_says_is_there (the_panel_between_a_card_and_its_opposite any_round_trip a_card) the_tape.length
-              (Meanings.what_a_tape_spells the_tape)) = 0
-      ∧ ¬ the_banach_tarski_false_shuffle (a_fencepost_as_a_place the_tape.length (Meanings.what_a_tape_spells the_tape)) a_third_as_a_place :=
-  ⟨Meanings.what_a_tape_spells_is_under_two_to_its_length the_tape,
-   after_any_halvings_that_panel_says_exactly_what_is_there any_round_trip a_card _ _
-     (Meanings.what_a_tape_spells_is_under_two_to_its_length the_tape),
-   a_real_third_is_never_a_real_fencepost _ _⟩
-
-theorem the_tapes_of_thirty_seven : (Meanings.the_tapes_of_length 37).length = 2 ^ 37 :=
-  Meanings.there_are_two_to_the_length_of_them 37
-
-theorem once_around_through_the_bent_card_and_twice_around :
-    once_around_the_integral = 4 ∧ through_the_bent_card = 7 ∧ twice_around_the_integral = 8 ∧ the_fencepost_bug = 1 := by decide
-
---| To the scale a dog-eared card takes seventy-seven halvings.  The panel between the root and its opposite takes none.
-theorem to_the_scale_a_dog_eared_card_is_at_rest_from_seventy_seven_halvings (halvings : Nat) :
-    (is_it_at_rest? (what_the_mesh_sees a_dog_eared_card) all_possible_variables halvings).truth ↔ 77 ≤ halvings := by
-  rw [a_dog_eared_card_is_at_rest_exactly_when, show all_possible_variables = 10 ^ 24 from by decide]
-  constructor
-  · intro within
-    refine Decidable.byContradiction fun sooner => ?_
-    have fewer : halvings ≤ 76 := by omega
-    have : 2 ^ halvings ≤ 2 ^ 76 := Nat.pow_le_pow_right (by decide) fewer
-    have big : 8 * 2 ^ 76 < 10 ^ 24 := by decide
-    omega
-  · intro later
-    have : 2 ^ 77 ≤ 2 ^ halvings := Nat.pow_le_pow_right (by decide) later
-    have big : 10 ^ 24 ≤ 8 * 2 ^ 77 := by decide
-    omega
-
-end at_rest_at_every_depth
 
 section the_join
 open readers_experience the_table an_interpretation

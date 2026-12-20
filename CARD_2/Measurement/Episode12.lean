@@ -1473,7 +1473,7 @@ end ComputerProgram
 
 --| THE DEVICE, MAPPED ONTO THE OTHER MACHINE, AND CRANKED.
 def the_other_count (tape : List FACT) : Nat := (ComputerProgram.ofTape tape).read.length
-def the_other_pair : Nat × Nat := bent_card.fenceposts_must_be_preserved Nat the_other_count all_possible_variables
+def the_other_pair : Nat × Nat := bent_card.perform_the_rite Nat the_other_count all_possible_variables
 set_option maxRecDepth 100000 in -- the elaborator needs room to unfold both cranks side by side; the kernel needs nothing
 theorem the_other_machine_agrees : the_other_pair = arrange_the_information_appropriately := rfl
 
@@ -1528,7 +1528,7 @@ def what_would_you_call_this_number? : String :=
 --| computed from what the cells said.
 def relettered (tape : List FACT) : List FACT := tape.map fun _ => FACT.Truth
 def the_relettered_count (tape : List FACT) : Nat := (relettered tape).length
-def the_relettered_pair : Nat × Nat := bent_card.fenceposts_must_be_preserved Nat the_relettered_count all_possible_variables
+def the_relettered_pair : Nat × Nat := bent_card.perform_the_rite Nat the_relettered_count all_possible_variables
 set_option maxRecDepth 100000 in
 theorem relettering_is_free : the_relettered_pair = arrange_the_information_appropriately := rfl
 --#print axioms relettering_is_free
@@ -1557,7 +1557,7 @@ theorem a_representative_is_a_choice :
 --| is `funext`, which is `Quot.sound`.  So here is the fork the device has been pointing at all along.  A symbol identity is
 --| propext.  A value identity is Quot.sound.  The number is a symbol fact; "for all readers" is a value fact.  The bill says which.
 theorem any_count_of_the_lengths (count : List FACT → Nat) (h : ∀ tape, count tape = tape.length) :
-    bent_card.fenceposts_must_be_preserved Nat count all_possible_variables = arrange_the_information_appropriately := by
+    bent_card.perform_the_rite Nat count all_possible_variables = arrange_the_information_appropriately := by
   have hc : count = List.length := funext h
   subst hc
   rfl
@@ -1622,8 +1622,13 @@ theorem the_discriminant_is_the_clock_times_the_coupling :
 def do_these_click? : Bool → Bool → Bool
   | true,  false => false    -- T=F: `gawk_at` stores `False`
   | _,     _     => true     -- T=T and F=F store a comparison; F=T stores `True`
+--| Four times, five posts.
+def the_fencepost_of (a b c d e : FACT) : List FACT := ([a] ++ [b]) ++ [c] ++ ([d] ++ [e])
+def the_posts_in_the_fence : Nat := (the_fencepost_of FACT.Truth FACT.Truth FACT.Truth FACT.Truth FACT.Truth).length
+theorem the_fence_has_five_posts : ∀ (a b c d e : FACT), (the_fencepost_of a b c d e).length = 5 := fun _ _ _ _ _ => rfl
+theorem the_fence_is_the_frame : the_posts_in_the_fence = the_dimensions_of_universe := rfl
 def the_arm_weight (a b : Bool) : Nat :=
-  (if do_these_click? a b then readers_experience.bent_card else 0) + the_dimensions_of_universe
+  (if do_these_click? a b then readers_experience.bent_card else 0) + the_posts_in_the_fence
 def the_derived_click_table : (Nat × Nat) × (Nat × Nat) :=
   ((the_arm_weight true true, the_arm_weight true false), (the_arm_weight false true, the_arm_weight false false))
 theorem the_click_table_is_derived : the_derived_click_table = the_click_table := rfl
@@ -4804,7 +4809,7 @@ theorem the_printed_reading_is_the_natural : the_printed_reading = the_other_nat
   have h : bent_card.proportional_laws_accumulate_commutation_projections_called_TERM_LAMBDAS Nat List.length all_possible_variables = theNewtonPoint := the_crank_is_its_ledger
   unfold the_printed_reading the_other_natural
   rw [the_other_machine_agrees]
-  unfold arrange_the_information_appropriately make_sure_there_is_a_delimiter_between bent_card.fenceposts_must_be_preserved the_first_step_of_the_proof_is_to_eschew_the_naturals_unless_proven_to_exist_without_peano
+  unfold arrange_the_information_appropriately make_sure_there_is_a_delimiter_between bent_card.perform_the_rite the_first_step_of_the_proof_is_to_eschew_the_naturals_unless_proven_to_exist_without_peano
   rw [h]
 
 --| THE OPERATIONAL IFF.  The raw successor is `the_truth_inferred_by_the_device`; the tolerance is the halting test inside it; the two are separated by
@@ -5147,7 +5152,7 @@ theorem no_reader_counts_the_false_meaning_trues (t u : List FACT)
 --#print axioms no_reader_counts_the_false_meaning_trues
 --#print axioms the_knower_cannot_count_the_false_meaning_trues
 --#print axioms a_false_meaning_true_is_the_truth
-def the_click_pair : Nat × Nat := bent_card.fenceposts_must_be_preserved Nat the_click_count all_possible_variables
+def the_click_pair : Nat × Nat := bent_card.perform_the_rite Nat the_click_count all_possible_variables
 set_option maxRecDepth 100000 in
 theorem the_clicks_agree : the_click_pair = arrange_the_information_appropriately := rfl
 def the_click_natural : Nat := the_click_pair.1 * all_possible_variables / the_click_pair.2
@@ -5179,13 +5184,13 @@ theorem read_past_quarter_is_length (C : CarrierProcess (CarrierProcess FACT)) (
     read_past_quarter C t = t.length := by
   unfold read_past_quarter; rw [peano_fold, List.length_append, Nat.add_sub_cancel]
 theorem outer_reader_agrees :
-    bent_card.fenceposts_must_be_preserved Nat (read_past_quarter the_card_between) all_possible_variables
+    bent_card.perform_the_rite Nat (read_past_quarter the_card_between) all_possible_variables
       = arrange_the_information_appropriately := by
   rw [show read_past_quarter the_card_between = List.length from funext (read_past_quarter_is_length _)]; rfl
 theorem outer_reader_reads_the_number :
-    (bent_card.fenceposts_must_be_preserved Nat (read_past_quarter the_card_between) all_possible_variables).1
+    (bent_card.perform_the_rite Nat (read_past_quarter the_card_between) all_possible_variables).1
       * all_possible_variables
-      / (bent_card.fenceposts_must_be_preserved Nat (read_past_quarter the_card_between) all_possible_variables).2
+      / (bent_card.perform_the_rite Nat (read_past_quarter the_card_between) all_possible_variables).2
       = the_other_natural := by
   rw [outer_reader_agrees, ← the_other_machine_agrees]; rfl
 --#print axioms peano_fold
@@ -5193,7 +5198,7 @@ theorem outer_reader_reads_the_number :
 --#print axioms outer_reader_agrees
 --#print axioms outer_reader_reads_the_number
 theorem the_card_between_never_reads_it :
-    (bent_card.fenceposts_must_be_preserved Nat (read_past_quarter the_card_between) all_possible_variables).2 ≠ 0 := by
+    (bent_card.perform_the_rite Nat (read_past_quarter the_card_between) all_possible_variables).2 ≠ 0 := by
   rw [outer_reader_agrees]; exact the_post_at_zero_is_never_read
 --#print axioms the_card_between_never_reads_it
 
@@ -5218,16 +5223,16 @@ noncomputable def top_one : REVIEWED (CarrierProcess FACT) deck_one 36 :=
 noncomputable def top_two : REVIEWED (CarrierProcess FACT) deck_two 36 :=
   REVIEWER_2_ASKS_WHERE_THE_RECORD_BEGINS (CarrierProcess FACT) deck_two theManuscript
 theorem deck_one_reads_the_walk :
-    bent_card.fenceposts_must_be_preserved Nat (read_past_quarter deck_one) all_possible_variables
+    bent_card.perform_the_rite Nat (read_past_quarter deck_one) all_possible_variables
       = arrange_the_information_appropriately := by
   rw [show read_past_quarter deck_one = List.length from funext (read_past_quarter_is_length _)]; rfl
 theorem deck_two_reads_the_walk :
-    bent_card.fenceposts_must_be_preserved Nat (read_past_quarter deck_two) all_possible_variables
+    bent_card.perform_the_rite Nat (read_past_quarter deck_two) all_possible_variables
       = arrange_the_information_appropriately := by
   rw [show read_past_quarter deck_two = List.length from funext (read_past_quarter_is_length _)]; rfl
 theorem one_deck_to_the_measure :
-    bent_card.fenceposts_must_be_preserved Nat (read_past_quarter deck_one) all_possible_variables
-      = bent_card.fenceposts_must_be_preserved Nat (read_past_quarter deck_two) all_possible_variables :=
+    bent_card.perform_the_rite Nat (read_past_quarter deck_one) all_possible_variables
+      = bent_card.perform_the_rite Nat (read_past_quarter deck_two) all_possible_variables :=
   deck_one_reads_the_walk.trans deck_two_reads_the_walk.symm
 theorem deck_one_is_one_cell : deck_one.quarter.peano.length = 1 := rfl
 theorem deck_two_is_three_cells : deck_two.quarter.peano.length = 3 := rfl
@@ -5294,11 +5299,11 @@ noncomputable def card_two : CarrierProcess (CarrierProcess FACT) :=
   { symbol := the_alpha.infer.getLastD FACT.Truth, quarter := the_card_between.quarter }
 theorem one_quarter_under_both : card_one.quarter = card_two.quarter := rfl
 theorem card_one_reads_the_walk :
-    bent_card.fenceposts_must_be_preserved Nat (read_past_quarter card_one) all_possible_variables
+    bent_card.perform_the_rite Nat (read_past_quarter card_one) all_possible_variables
       = arrange_the_information_appropriately := by
   rw [show read_past_quarter card_one = List.length from funext (read_past_quarter_is_length _)]; rfl
 theorem card_two_reads_the_walk :
-    bent_card.fenceposts_must_be_preserved Nat (read_past_quarter card_two) all_possible_variables
+    bent_card.perform_the_rite Nat (read_past_quarter card_two) all_possible_variables
       = arrange_the_information_appropriately := by
   rw [show read_past_quarter card_two = List.length from funext (read_past_quarter_is_length _)]; rfl
 theorem card_one_clicks : the_click card_one.symbol = true := rfl
@@ -5329,8 +5334,8 @@ noncomputable def nowtrino_detector := the_crossing_between                     
 noncomputable def naotrino          := A_SMOOTH_MODEL (CarrierProcess FACT) the_card_between  -- Episode 10: carried as a description
 noncomputable def naotrino_model    := theTop                                                 -- Episode 11: the Berry description
 def naotrino_detector : Nat :=                                                                -- Episode 12: the number, through the slot
-  (bent_card.fenceposts_must_be_preserved Nat (read_past_quarter the_card_between) all_possible_variables).1 * all_possible_variables
-    / (bent_card.fenceposts_must_be_preserved Nat (read_past_quarter the_card_between) all_possible_variables).2
+  (bent_card.perform_the_rite Nat (read_past_quarter the_card_between) all_possible_variables).1 * all_possible_variables
+    / (bent_card.perform_the_rite Nat (read_past_quarter the_card_between) all_possible_variables).2
 theorem naotrino_detector_reads_the_number : naotrino_detector = the_other_natural := outer_reader_reads_the_number
 --#print axioms naotrino_detector_reads_the_number
 
@@ -6010,8 +6015,8 @@ theorem read_past_the_pair_is_length (C : CarrierProcess TwoCarriers) (t : List 
     read_past_the_pair C t = t.length := by
   unfold read_past_the_pair; rw [peano_fold, List.length_append, Nat.add_sub_cancel]
 def naotrino_detector : Nat :=
-  (bent_card.fenceposts_must_be_preserved Nat (read_past_the_pair the_pair_between) all_possible_variables).1 * all_possible_variables
-    / (bent_card.fenceposts_must_be_preserved Nat (read_past_the_pair the_pair_between) all_possible_variables).2
+  (bent_card.perform_the_rite Nat (read_past_the_pair the_pair_between) all_possible_variables).1 * all_possible_variables
+    / (bent_card.perform_the_rite Nat (read_past_the_pair the_pair_between) all_possible_variables).2
 theorem two_carriers_print_one_number :
     naotrino_detector = readers_interpretation_of_the_experience.naotrino_detector := by
   unfold naotrino_detector readers_interpretation_of_the_experience.naotrino_detector
@@ -6047,8 +6052,8 @@ theorem read_past_the_carrier_is_length (c : CarrierProcess FACT) (t : List FACT
     read_past_the_carrier c t = t.length := by
   unfold read_past_the_carrier; rw [peano_fold, List.length_append, Nat.add_sub_cancel]
 def the_click_through (c : CarrierProcess FACT) : Nat :=
-  (bent_card.fenceposts_must_be_preserved Nat (read_past_the_carrier c) all_possible_variables).1 * all_possible_variables
-    / (bent_card.fenceposts_must_be_preserved Nat (read_past_the_carrier c) all_possible_variables).2
+  (bent_card.perform_the_rite Nat (read_past_the_carrier c) all_possible_variables).1 * all_possible_variables
+    / (bent_card.perform_the_rite Nat (read_past_the_carrier c) all_possible_variables).2
 theorem each_carrier_reads_the_card_between (c : CarrierProcess FACT) :
     the_click_through c = readers_interpretation_of_the_experience.naotrino_detector := by
   unfold the_click_through readers_interpretation_of_the_experience.naotrino_detector
@@ -6091,9 +6096,9 @@ theorem every_carrier_reads_a_natural (c : CarrierProcess FACT) (t : List FACT) 
     read_past_the_carrier c t = the_tally_of (Quot.mk _ t) := read_past_the_carrier_is_length c t
 theorem the_number_is_computed_from_naturals (c : CarrierProcess FACT) :
     the_click_through c
-      = (bent_card.fenceposts_must_be_preserved Nat (fun t => the_tally_of (Quot.mk the_same_tally t)) all_possible_variables).1
+      = (bent_card.perform_the_rite Nat (fun t => the_tally_of (Quot.mk the_same_tally t)) all_possible_variables).1
           * all_possible_variables
-        / (bent_card.fenceposts_must_be_preserved Nat (fun t => the_tally_of (Quot.mk the_same_tally t)) all_possible_variables).2 := by
+        / (bent_card.perform_the_rite Nat (fun t => the_tally_of (Quot.mk the_same_tally t)) all_possible_variables).2 := by
   unfold the_click_through
   rw [show read_past_the_carrier c = (fun t => the_tally_of (Quot.mk the_same_tally t)) from funext (every_carrier_reads_a_natural c)]
 --#print axioms the_tally_of_the_numeral

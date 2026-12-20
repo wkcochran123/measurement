@@ -1268,7 +1268,7 @@ def proportional_laws_accumulate_commutation_projections_called_TERM_LAMBDAS : T
 --| This is the _IMPLIED OTHER_ unary operator. The other two cards are merely applications of linear operators.
 
 --| Finally we state *The First Bullshit Law:* *The Variational Solution of Real Equations Can be Made To Look Like Spinors*
-def fenceposts_must_be_preserved : Term × Term :=
+def perform_the_rite : Term × Term :=
   ((proportional_laws_accumulate_commutation_projections_called_TERM_LAMBDAS Term lambda scale).1 * (fencepost Term lambda).1,
    (proportional_laws_accumulate_commutation_projections_called_TERM_LAMBDAS Term lambda scale).2 * (fencepost Term lambda).2)
 end
@@ -1305,7 +1305,7 @@ def build_the_list_of_variables_by_name := the_naming_of_the_term_lambdas all_po
 
 --| In order to record data, there needs to be a delimiter between the numbers. This _fencepost_ is the end of the _counting_ cycle of whichever
 --| λ needs evaluating at this point of the computation: aka the _quaternion_:
-def make_sure_there_is_a_delimiter_between := bent_card.fenceposts_must_be_preserved Nat List.length
+def make_sure_there_is_a_delimiter_between := bent_card.perform_the_rite Nat List.length
 def arrange_the_information_appropriately := make_sure_there_is_a_delimiter_between all_possible_variables
 
 --| So, this is what the device is doing, trying to compute the computational requirements of a set of numbers determined by how hard it is to

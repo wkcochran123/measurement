@@ -33,6 +33,221 @@ import Meanings.Exponential      -- e to the θ by e to the θ owed is one at ev
 
 namespace Measurement
 
+section what_the_device_dealt_once_and_took_back
+open readers_experience the_table an_interpretation readers_interpretation_of_the_experience the_representation assembly_instructions
+--| WHAT THE DEVICE DEALT ONCE AND TOOK BACK.  Episode 13 had these on 1 December 2026 and has not now: the fencepost, a card
+--| face down, the one proposition of two truths, the arms and the metric on them, matter on the links, the vacuum, the
+--| knower's triple, the number distinguished, and the product with any round trip.  Kept here under their old names so the
+--| receipts beside them still read.  `marks_sufficient_for_understanding` and `the_planted_polynomial` are the device's
+--| `descriptive_marks` and `the_planted_values` renamed; the length lemma is its `describes_a_natural_number`.
+def the_fencepost                := bent_card.fencepost Length the_length_of_the_argument
+def the_hidden_state_of_things   := the_fencepost.2
+abbrev marks_sufficient_for_understanding := descriptive_marks
+abbrev the_planted_polynomial    := the_planted_values
+theorem even_though_the_computation_can_have_another_interpretation (TTTTT : List FACT) :
+    compute_the_length_of (the_length_of_the_argument TTTTT) = TTTTT.length := describes_a_natural_number TTTTT
+
+theorem two_facts_that_are_true_are_one_fact (this that : FACT) (this_is_true : this.truth) (that_is_true : that.truth) :
+    this = that := by
+  obtain ⟨this_truth, this_click⟩ := this
+  obtain ⟨that_truth, that_click⟩ := that
+  have the_same_truth : this_truth = that_truth := propext ⟨fun _ => that_is_true, fun _ => this_is_true⟩
+  subst the_same_truth
+  exact congrArg _ (Subsingleton.elim _ _)
+
+def face_down (k : FACT) : FACT := { truth := ¬ k.truth, click := @instDecidableNot _ k.click }
+theorem the_opposite_clicks_the_other_way (k : FACT) :
+    the_representation.the_click (face_down k) = ! the_representation.the_click k := by
+  obtain ⟨t, c⟩ := k
+  cases c <;> rfl
+theorem the_force_is_with_us (k : FACT) :
+    the_representation.the_click (face_down k) ≠ the_representation.the_click k := by
+  rw [the_opposite_clicks_the_other_way]
+  cases the_representation.the_click k <;> decide
+def maybe_false_can_be_written_T (the_knowers_bit : FACT) : Prop :=
+  the_representation.the_click (face_down the_knowers_bit) ≠ the_representation.the_click the_knowers_bit
+
+def laid_face_down (a_card : Int × Int) : Int × Int := (a_card.1, - a_card.2)
+def the_two_cards_apart (a_card : Int × Int) : Int × Int :=
+  (a_card.1 - (laid_face_down a_card).1, a_card.2 - (laid_face_down a_card).2)
+def the_step_of_a_turn (n : Int) : Int × Int := (n, 1)
+def QED_by_RFL : an_interpretation := an_interpretation.assume ast₀
+
+def the_absurd_product_whatever_the_round_trip (any_round_trip : Int) (this_card that_card : Int × Int) : Int × Int :=
+  (this_card.1 * that_card.1 + any_round_trip * this_card.2 * that_card.2, this_card.1 * that_card.2 + this_card.2 * that_card.1)
+theorem the_absurd_product_is_the_one_with_the_devices_round_trip (this_card that_card : Int × Int) :
+    the_absurd_product this_card that_card = the_absurd_product_whatever_the_round_trip the_round_trip this_card that_card := rfl
+theorem do_the_rite_in_wave_numbers (any_round_trip : Int) (a_card : Int × Int) :
+    ((the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1
+          + (the_absurd_product_whatever_the_round_trip any_round_trip (laid_face_down a_card) (laid_face_down a_card)).1
+        = 2 * (a_card.1 * a_card.1) + 2 * (any_round_trip * a_card.2 * a_card.2)
+      ∧ (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).2
+          + (the_absurd_product_whatever_the_round_trip any_round_trip (laid_face_down a_card) (laid_face_down a_card)).2 = 0)
+      ∧ the_absurd_product_whatever_the_round_trip any_round_trip (the_two_cards_apart a_card) (the_two_cards_apart a_card)
+          = (4 * (any_round_trip * a_card.2 * a_card.2), 0)
+      ∧ (the_absurd_product_whatever_the_round_trip any_round_trip (the_two_cards_apart a_card) (the_two_cards_apart a_card)).1
+          = (the_absurd_product_whatever_the_round_trip any_round_trip a_card a_card).1
+            + (the_absurd_product_whatever_the_round_trip any_round_trip (laid_face_down a_card) (laid_face_down a_card)).1
+            - 2 * (the_absurd_product_whatever_the_round_trip any_round_trip a_card (laid_face_down a_card)).1 := by
+  obtain ⟨held_up, turned_over⟩ := a_card
+  simp only [the_absurd_product_whatever_the_round_trip, the_two_cards_apart, laid_face_down, Int.mul_neg, Int.neg_mul, Int.neg_neg,
+    Int.sub_self, Int.zero_mul, Int.mul_zero, Int.zero_add, Int.add_zero, Int.sub_neg, Int.mul_add, Int.add_mul,
+    Int.mul_comm turned_over held_up, Prod.mk.injEq]
+  generalize any_round_trip * turned_over * turned_over = turned_over_by_itself
+  generalize held_up * held_up = held_up_by_itself
+  generalize held_up * turned_over = the_one_by_the_other
+  refine ⟨⟨?_, ?_⟩, ⟨?_, trivial⟩, ?_⟩ <;> omega
+
+--| A formula of places and whole numbers: what a native run and the device both compute.
+inductive Formula where
+  | place : Nat → Formula
+  | whole : Int → Formula
+  | beside : Formula → Formula → Formula
+  | less : Formula → Formula → Formula
+  | eachForEach : Formula → Formula → Formula
+
+def what_the_jar_holds : Jar → Area
+  | .color _ inside            => inside
+  | .bang _ rest               => what_the_jar_holds rest
+  | .superposition _ before _  => what_the_jar_holds before
+
+def the_arms : List Direction := [(true, true), (true, false), (false, true), (false, false)]
+def along (table : Direction → Direction → Int) (direction : Direction → Int) : Int :=
+  (the_arms.map fun this => (the_arms.map fun that => table this that * direction this * direction that).sum).sum
+def the_metric_on_the_arms (this that : Direction) : Int :=
+  if this = that then (if do_these_click? this.1 this.2 then 1 else -1) else 0
+def the_source_on_the_arms (this that : Direction) : Int :=
+  if this = that then (the_arm_weight this.1 this.2 : Int) else 0
+def the_pairs_of_arms : List (Direction × Direction) :=
+  [((true, true), (true, false)), ((true, true), (false, true)), ((true, true), (false, false)),
+   ((true, false), (false, true)), ((true, false), (false, false)), ((false, true), (false, false))]
+
+--| Matter on the links: a state at every site, carried back along a link and set against the near state, or against itself.
+def boom_shakalaka {n : Nat} (state : Site4 n → Turns) (U : Torus4 n) (way : Direction) (x : Site4 n) : Turns :=
+  the_turns_product (the_turns_conjugate (state x)) (the_turns_product (U way x) (state (the_step way x)))
+def the_state_against_itself {n : Nat} (state : Site4 n → Turns) (x : Site4 n) : Turns :=
+  the_turns_product (the_turns_conjugate (state x)) (state x)
+def the_gauged_state {n : Nat} (state : Site4 n → Turns) (g : Site4 n → Turns) : Site4 n → Turns :=
+  fun x => the_turns_product (g x) (state x)
+theorem the_state_carried_back_is_gauge_invariant {n : Nat} (state : Site4 n → Turns) (U : Torus4 n) (g : Site4 n → Turns)
+    (unit : ∀ x, the_turns_norm (g x) = 1) (way : Direction) (x : Site4 n) :
+    boom_shakalaka (the_gauged_state state g) (the_gauged_torus4 U g) way x = boom_shakalaka state U way x := by
+  simp only [boom_shakalaka, the_gauged_state, the_gauged_torus4, the_conjugate_reverses_the_product,
+    the_product_is_associative, a_unit_turn_cancels _ _ (unit _)]
+theorem the_state_against_itself_is_gauge_invariant {n : Nat} (state : Site4 n → Turns) (g : Site4 n → Turns)
+    (unit : ∀ x, the_turns_norm (g x) = 1) (x : Site4 n) :
+    the_state_against_itself (the_gauged_state state g) x = the_state_against_itself state x := by
+  simp only [the_state_against_itself, the_gauged_state, the_conjugate_reverses_the_product,
+    the_product_is_associative, a_unit_turn_cancels _ _ (unit _)]
+def the_current_in_the_link {n : Nat} (state : Site4 n → Turns) (way : Direction) (x : Site4 n) (X : Turns) : Turns :=
+  the_turns_product (the_turns_conjugate (state x)) (the_turns_product X (state (the_step way x)))
+def the_whole_turn_on_every_link {n : Nat} : Torus4 n := fun _ _ => the_whole_turn 1
+def no_state {n : Nat} : Site4 n → Turns := fun _ => (0, 0, 0, 0)
+def what_multiplies_the_move_of_the_squares {n : Nat} (U : Torus4 n) (way : Direction) (x : Site4 n) (X : Turns) :
+    List (Direction × Site4 n) → Int
+  | [] => 0
+  | (other, behind) :: rest =>
+      the_first_variation_of_the_turns (the_square4 U way other x)
+          (the_turns_holonomy X (U other (the_step way x)) (U way (the_step other x)) (U other x))
+        + the_first_variation_of_the_turns (the_square4 U other way behind)
+          (the_turns_holonomy (U other behind) X (U other (the_step way behind)) (U way behind))
+        + what_multiplies_the_move_of_the_squares U way x X rest
+def what_multiplies_the_move_of_the_state {n : Nat} (state : Site4 n → Turns) (U : Torus4 n) (way : Direction) (x : Site4 n)
+    (Y : Turns) : Int :=
+  (the_turns_product (the_turns_conjugate Y) (the_turns_product (U way x) (state (the_step way x)))).1
+    + (the_turns_product (the_turns_conjugate (state x)) Y).1 + (the_turns_product (the_turns_conjugate Y) (state x)).1
+def the_state_stands_still_at_the_site {n : Nat} (state : Site4 n → Turns) (U : Torus4 n) (way : Direction) (x : Site4 n) : Prop :=
+  ∀ Y : Turns, what_multiplies_the_move_of_the_state state U way x Y = 0
+
+--| The knower's triple: three coins in four clauses, and the two schedules of signs.
+def the_third_coin : Area := varAt 2
+def a_triple : Sum := .add cookFACT varA varB (.add cookFACT the_third_coin the_third_coin (.zero True varA))
+def four_triples : Product := .mul cookFACT a_triple a_triple (.mul cookFACT a_triple a_triple (.origin cookFACT))
+def the_knowers_triple : Basis := .basis cookFACT four_triples phi_accept (.null_space cookFACT)
+def by_the_signs (signs : List Bool) : Schedule := fun slot => if signs.getD slot true then .euclidean else .negated
+def an_odd_number_are_true : Schedule :=
+  by_the_signs [true, true, true, true,   false, false, true, true,   false, true, false, false,   true, false, false, false]
+def an_even_number_are_true : Schedule :=
+  by_the_signs [false, false, false, false,   false, true, true, true,   true, false, true, true,   true, true, false, false]
+
+--| A number is distinguished: the polynomial has a root when the reader is the count, and none when it reads one cell everywhere.
+def there_is_a_root_for (reader : List FACT → Nat) : Bool :=
+  decide (4 * (bent_card.the_exact_Taylor_series_degree Nat reader * bent_card.the_length_of_the_path_from_here_to_there Nat reader)
+            ≤ bent_card.the_measurement_degrees_of_freedom Nat reader * bent_card.the_measurement_degrees_of_freedom Nat reader)
+def a_number_is_distinguished : FACT :=
+  IT_CLICKS (there_is_a_root_for List.length = true ∧ there_is_a_root_for (fun _ => [FACT.Truth].length) = false)
+
+--| What is kept of a decision, and that the same is kept of both.
+def what_is_kept_of_a_decision (decision : Bool) : Basis × Bool × (Int × Int) × Int :=
+  (the_knowers_triple,
+   satSearch the_knowers_triple (if decision then an_odd_number_are_true else an_even_number_are_true) 3,
+   ((the_absurd_product (you_re_a_daisy_if_you_do (bitFACT decision)) (you_re_a_daisy_if_you_do (bitFACT decision))).1
+        - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do (bitFACT decision)).1 + this_looks_like_a_hilbert_operator,
+    (the_absurd_product (you_re_a_daisy_if_you_do (bitFACT decision)) (you_re_a_daisy_if_you_do (bitFACT decision))).2
+        - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do (bitFACT decision)).2),
+   (you_re_a_daisy_if_you_do (bitFACT decision)).1)
+theorem the_same_is_kept_of_both_decisions :
+    what_is_kept_of_a_decision true = what_is_kept_of_a_decision false := by
+  have the_solver : satSearch the_knowers_triple an_odd_number_are_true 3
+      = satSearch the_knowers_triple an_even_number_are_true 3 := by decide
+  have the_receipts :
+      ((the_absurd_product (you_re_a_daisy_if_you_do (bitFACT true)) (you_re_a_daisy_if_you_do (bitFACT true))).1
+            - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do (bitFACT true)).1 + this_looks_like_a_hilbert_operator,
+        (the_absurd_product (you_re_a_daisy_if_you_do (bitFACT true)) (you_re_a_daisy_if_you_do (bitFACT true))).2
+            - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do (bitFACT true)).2)
+      = ((the_absurd_product (you_re_a_daisy_if_you_do (bitFACT false)) (you_re_a_daisy_if_you_do (bitFACT false))).1
+            - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do (bitFACT false)).1 + this_looks_like_a_hilbert_operator,
+        (the_absurd_product (you_re_a_daisy_if_you_do (bitFACT false)) (you_re_a_daisy_if_you_do (bitFACT false))).2
+            - this_looks_like_a_hilbert_vector * (you_re_a_daisy_if_you_do (bitFACT false)).2) := by
+    simp only [(you_re_a_daisy_either_way_in_words (bitFACT true)).1, (you_re_a_daisy_either_way_in_words (bitFACT true)).2,
+      (you_re_a_daisy_either_way_in_words (bitFACT false)).1, (you_re_a_daisy_either_way_in_words (bitFACT false)).2]
+  have the_first_of_the_pair : (you_re_a_daisy_if_you_do (bitFACT true)).1 = (you_re_a_daisy_if_you_do (bitFACT false)).1 := by
+    decide
+  show (the_knowers_triple, satSearch the_knowers_triple an_odd_number_are_true 3, _, _)
+      = (the_knowers_triple, satSearch the_knowers_triple an_even_number_are_true 3, _, _)
+  rw [the_solver, the_receipts, the_first_of_the_pair]
+
+--| Raising, the sixteen tables, the deviation, and the first step on the number distinguished.
+def more_power_baby! : Area → Area → Area
+  | _, .tree _      => ast₁
+  | monomial, .dt _ _ the_rest_of_the_terms => monomial * more_power_baby! monomial the_rest_of_the_terms
+theorem the_cromulence_of_the_truth (T : Area) : does_the_compiler_know? T = true ↔ 0 < compute_the_length_of T := by
+  cases T with
+  | tree _ => exact ⟨fun obviously_true => Bool.noConfusion obviously_true,
+                     fun obviously_false => absurd obviously_false (Nat.lt_irrefl 0)⟩
+  | dt _three_ _card_ _monte_ => exact ⟨fun _heads_ => Nat.succ_pos _, fun _tails_ => rfl⟩
+def reading_peoples_tables : List ((Bool × Bool) × (Bool × Bool)) :=
+  [true, false].flatMap fun t0 => [true, false].flatMap fun t1 => [true, false].flatMap fun t2 => [true, false].map fun t3 =>
+    ((t0, t1), (t2, t3))
+def knowing_what_their_models_were (step : (Bool × Bool) × (Bool × Bool)) : Area := the_proposed_behavior_of_the_device step.1.1 step.1.2
+def knowing_what_they_keep (step : (Bool × Bool) × (Bool × Bool)) : Area := the_proposed_behavior_of_the_device step.2.1 step.2.2
+def the_deviation (here there : Area × Area) : Area :=
+  (here.1 * there.2 - there.1 * here.2) + (there.1 * here.2 - here.1 * there.2)
+def under_the_resolution (scale : Area) (here there : Area × Area) : Prop :=
+  the_deviation here there * scale * the_fencepost.1 < here.2 * there.2 * the_fencepost.2
+instance (scale : Area) (here there : Area × Area) : Decidable (under_the_resolution scale here there) :=
+  inferInstanceAs (Decidable (_ < _))
+def an_apparent_product_of_arbitrary_numbers : Area := the_length_of_the_argument the_basis.the_reading * an_exclusive_choice
+
+abbrev TheReadersSeat := List FACT → Nat
+def the_card_of_the_number : CarrierProcess TheReadersSeat := { symbol := a_number_is_distinguished, quarter := .zero FACT.Truth }
+instance the_mark_of_the_number : DISTINGUISHABLE TheReadersSeat the_card_of_the_number :=
+  { fact := a_number_is_distinguished
+    symbol := a_distinct_truth.symbol
+    different? := fun _ => there_is_a_root_for List.length = true ∧ there_is_a_root_for (fun _ => [FACT.Truth].length) = false
+    not_the_same := fun _ => inferInstance }
+noncomputable def the_crossing_of_the_number :=
+  STEP1_NAME_THE_LEDGER_AND_MARK_IT_WITH_THE_SYMBOL_OF_THE_NOWTRINO TheReadersSeat the_card_of_the_number the_first_card
+    a_number_is_distinguished
+instance : Inhabited (@DISTINGUISHABLE.symbol FACT the_first_card the_crossing_of_the_number) := instInhabitedProp
+
+--| Gauss's equation: the table against itself on two pairs of arms, and its contraction by the signs of three and one.
+def the_curvature_across (table : Direction → Direction → Int) (a b c d : Direction) : Int :=
+  table a c * table b d - table a d * table b c
+def the_contraction_of (table : Direction → Direction → Int) (b d : Direction) : Int :=
+  (the_arms.map fun a => the_metric_on_the_arms a a * the_curvature_across table a b a d).sum
+end what_the_device_dealt_once_and_took_back
+
 section the_walls_of_the_jar
 --| THE WALLS OF THE JAR, as fractions over sixty-five.  The printed number's: the natural read, and that and the twenty-nine.
 --| The other root's: the natural inferred, and that and the twenty-nine.
@@ -1359,9 +1574,9 @@ def the_different_on_the_tape : Area := the_hidden_state_of_things + marks_suffi
 def the_turn_on_the_tape      : Area := marks_sufficient_for_understanding - the_hidden_state_of_things
 
 theorem the_different_squared_less_the_turn_squared_is_the_gap_squared :
-    these_are_apparently_the_same (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape)
+    no_reflexive_difference_between (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape)
             (the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading * the_hidden_state_of_things * marks_sufficient_for_understanding)
-      ∧ these_are_apparently_the_same (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape)
+      ∧ no_reflexive_difference_between (the_different_on_the_tape * the_different_on_the_tape - the_turn_on_the_tape * the_turn_on_the_tape)
             (the_trace_of_the_arms * the_trace_of_the_arms
                - the_length_of_the_argument the_basis.the_reading * the_length_of_the_argument the_basis.the_reading * the_determinant_of_the_arms) := by
   have different : compute_the_length_of the_different_on_the_tape = 23 := by decide
@@ -2016,13 +2231,13 @@ def Formula.onTheDevice (env : Nat → an_interpretation) : Formula → an_inter
   | .eachForEach a b => a.onTheDevice env * b.onTheDevice env
 
 theorem the_device_computes_what_lean_computes (env : Nat → an_interpretation) (f : Formula) :
-    quotient_soundness (f.onTheDevice env) = f.native (fun i => quotient_soundness (env i)) := by
+    pick_some_meaning (f.onTheDevice env) = f.native (fun i => pick_some_meaning (env i)) := by
   induction f with
   | place i => rfl
-  | whole z => exact a_proof_of_quotient_soundness z
-  | beside a b iha ihb => show quotient_soundness (_ + _) = _; rw [quotient_soundness_of_palm_the_quarter, iha, ihb]; rfl
-  | less a b iha ihb => show quotient_soundness (_ - _) = _; rw [quotient_soundness_of_less, iha, ihb]; rfl
-  | eachForEach a b iha ihb => show quotient_soundness (_ * _) = _; rw [quotient_soundness_of_false_shuffle, iha, ihb]; rfl
+  | whole z => exact is_obviously_an_integer z
+  | beside a b iha ihb => show pick_some_meaning (_ + _) = _; rw [the_meaning_of_addition, iha, ihb]; rfl
+  | less a b iha ihb => show pick_some_meaning (_ - _) = _; rw [the_meaning_of_subtraction, iha, ihb]; rfl
+  | eachForEach a b iha ihb => show pick_some_meaning (_ * _) = _; rw [the_meaning_of_multiplication, iha, ihb]; rfl
 
 def the_momentum_residual : Formula :=
   .less (.beside (.beside (.less (.less (.place 3) (.place 0))
@@ -2035,7 +2250,7 @@ def the_response_action : Formula :=
   .beside (.eachForEach (.place 8) the_momentum_residual) (.eachForEach (.place 9) (.less (.place 1) (.place 2)))
 
 theorem cards_three_action_is_computed_alike_on_the_device (env : Nat → an_interpretation) :
-    quotient_soundness (the_response_action.onTheDevice env) = the_response_action.native (fun i => quotient_soundness (env i)) :=
+    pick_some_meaning (the_response_action.onTheDevice env) = the_response_action.native (fun i => pick_some_meaning (env i)) :=
   the_device_computes_what_lean_computes env the_response_action
 
 theorem the_exact_taylor_series_degree_is_the_bent_card : an_exact_polynomial_description = 13 := by decide
@@ -3096,7 +3311,7 @@ theorem what_was_carried_cannot_be_recovered_after_the_card_betweens_step :
     (.one FACT.Truth (.zero FACT.Truth)) (.one FACT.Truth (.one FACT.Truth (.zero FACT.Truth))) trivial trivial rfl (by decide)
 
 theorem no_reader_tells_the_native_from_the_device {α : Sort _} (reader : Int → α) (env : Nat → an_interpretation) (f : Formula) :
-    reader (quotient_soundness (f.onTheDevice env)) = reader (f.native (fun i => quotient_soundness (env i))) := by
+    reader (pick_some_meaning (f.onTheDevice env)) = reader (f.native (fun i => pick_some_meaning (env i))) := by
   rw [the_device_computes_what_lean_computes]
 
 --| THE VECTOR AND THE OPERATOR, AND WHICH CARD.  The author's, 28 November 2026: the sum of the roots looks like a Hilbert
@@ -3275,7 +3490,7 @@ theorem the_roots_apart_by_themselves_are_four_round_trips (the_knowers_bit : FA
     decide
 
 theorem an_exclusive_choice_makes_two_roots (the_knowers_bit : FACT) :
-    cromulence_of an_exclusive_choice = true
+    does_the_compiler_know? an_exclusive_choice = true
       ∧ the_absurd_product (you_re_a_daisy_if_you_do the_knowers_bit) (you_re_a_daisy_if_you_do (face_down the_knowers_bit))
           = (pick_the_middle_card * pick_the_middle_card * (pick_the_bent_card * (compute_the_length_of an_exclusive_choice : Int)), 0)
       ∧ pick_the_middle_card * pick_the_middle_card * (pick_the_bent_card * (compute_the_length_of an_exclusive_choice : Int)) ≠ 0
@@ -3608,45 +3823,45 @@ def sixteen_of_the_action_of_light_and_the_electron : Formula :=
 --| LEAN CANNOT TELL.  A whole model worked on the device and read is the model worked on Lean's integers; so no reader of
 --| the numbers tells the one from the other.
 theorem a_whole_model_is_computed_alike_on_the_device (on_the_device : Nat → an_interpretation) (some_model : List Formula) :
-    some_model.map (fun a_formula => quotient_soundness (a_formula.onTheDevice on_the_device))
-      = some_model.map (fun a_formula => a_formula.native (fun place => quotient_soundness (on_the_device place))) := by
+    some_model.map (fun a_formula => pick_some_meaning (a_formula.onTheDevice on_the_device))
+      = some_model.map (fun a_formula => a_formula.native (fun place => pick_some_meaning (on_the_device place))) := by
   induction some_model with
   | nil => rfl
   | cons the_first the_rest so_far =>
-    show quotient_soundness (the_first.onTheDevice on_the_device) :: _
-      = the_first.native (fun place => quotient_soundness (on_the_device place)) :: _
+    show pick_some_meaning (the_first.onTheDevice on_the_device) :: _
+      = the_first.native (fun place => pick_some_meaning (on_the_device place)) :: _
     rw [the_device_computes_what_lean_computes, so_far]
 
 theorem no_reader_tells_a_native_model_from_the_device {anything : Sort _} (some_reader : List Int → anything)
     (on_the_device : Nat → an_interpretation) (some_model : List Formula) :
-    some_reader (some_model.map (fun a_formula => quotient_soundness (a_formula.onTheDevice on_the_device)))
-      = some_reader (some_model.map (fun a_formula => a_formula.native (fun place => quotient_soundness (on_the_device place)))) := by
+    some_reader (some_model.map (fun a_formula => pick_some_meaning (a_formula.onTheDevice on_the_device)))
+      = some_reader (some_model.map (fun a_formula => a_formula.native (fun place => pick_some_meaning (on_the_device place)))) := by
   rw [a_whole_model_is_computed_alike_on_the_device]
 
 theorem lean_cannot_tell_the_fluid_from_the_device {anything : Sort _} (some_reader : List Int → anything) (on_the_device : Nat → an_interpretation) :
-    some_reader (the_model_of_the_fluid.map (fun a_formula => quotient_soundness (a_formula.onTheDevice on_the_device)))
-      = some_reader (the_model_of_the_fluid.map (fun a_formula => a_formula.native (fun place => quotient_soundness (on_the_device place)))) :=
+    some_reader (the_model_of_the_fluid.map (fun a_formula => pick_some_meaning (a_formula.onTheDevice on_the_device)))
+      = some_reader (the_model_of_the_fluid.map (fun a_formula => a_formula.native (fun place => pick_some_meaning (on_the_device place)))) :=
   no_reader_tells_a_native_model_from_the_device some_reader on_the_device the_model_of_the_fluid
 
 theorem lean_cannot_tell_light_and_the_electron_from_the_device {anything : Sort _} (some_reader : List Int → anything)
     (on_the_device : Nat → an_interpretation) :
-    some_reader (the_model_of_light_and_the_electron.map (fun a_formula => quotient_soundness (a_formula.onTheDevice on_the_device)))
-      = some_reader (the_model_of_light_and_the_electron.map (fun a_formula => a_formula.native (fun place => quotient_soundness (on_the_device place)))) :=
+    some_reader (the_model_of_light_and_the_electron.map (fun a_formula => pick_some_meaning (a_formula.onTheDevice on_the_device)))
+      = some_reader (the_model_of_light_and_the_electron.map (fun a_formula => a_formula.native (fun place => pick_some_meaning (on_the_device place)))) :=
   no_reader_tells_a_native_model_from_the_device some_reader on_the_device the_model_of_light_and_the_electron
 
 theorem lean_cannot_tell_either_action_from_the_device {anything : Sort _} (some_reader : Int → anything) (on_the_device : Nat → an_interpretation) :
-    some_reader (quotient_soundness (the_action_of_the_fluid.onTheDevice on_the_device))
-        = some_reader (the_action_of_the_fluid.native (fun place => quotient_soundness (on_the_device place)))
-      ∧ some_reader (quotient_soundness (sixteen_of_the_action_of_light_and_the_electron.onTheDevice on_the_device))
-        = some_reader (sixteen_of_the_action_of_light_and_the_electron.native (fun place => quotient_soundness (on_the_device place))) :=
+    some_reader (pick_some_meaning (the_action_of_the_fluid.onTheDevice on_the_device))
+        = some_reader (the_action_of_the_fluid.native (fun place => pick_some_meaning (on_the_device place)))
+      ∧ some_reader (pick_some_meaning (sixteen_of_the_action_of_light_and_the_electron.onTheDevice on_the_device))
+        = some_reader (sixteen_of_the_action_of_light_and_the_electron.native (fun place => pick_some_meaning (on_the_device place))) :=
   ⟨no_reader_tells_the_native_from_the_device some_reader on_the_device _, no_reader_tells_the_native_from_the_device some_reader on_the_device _⟩
 
 --| Handed Lean's own numbers as proofs, the device hands back what Lean computes from them.
 theorem handed_leans_numbers_the_device_hands_back_what_lean_computes (leans_numbers : Nat → Int) (some_model : List Formula) :
-    some_model.map (fun a_formula => quotient_soundness (a_formula.onTheDevice (fun place => a_proof_of (leans_numbers place))))
+    some_model.map (fun a_formula => pick_some_meaning (a_formula.onTheDevice (fun place => a_proof_of (leans_numbers place))))
       = some_model.map (fun a_formula => a_formula.native leans_numbers) := by
   rw [a_whole_model_is_computed_alike_on_the_device]
-  simp only [a_proof_of_quotient_soundness]
+  simp only [is_obviously_an_integer]
 
 --| THE MODELS ARE THE MODELS.  So that what is not told apart is worth not telling apart: fields the models should balance,
 --| and do, on Lean's integers.  A flow between plates: the velocity along the first way is the second way squared, the
@@ -3681,7 +3896,7 @@ theorem light_and_the_electron_balance_where_they_should :
 
 --| And on the device, by the theorem and without working it there: the flow between plates balances.
 theorem on_the_device_the_flow_between_plates_balances :
-    the_model_of_the_fluid.map (fun a_formula => quotient_soundness (a_formula.onTheDevice (fun place => a_proof_of (a_flow_between_plates place))))
+    the_model_of_the_fluid.map (fun a_formula => pick_some_meaning (a_formula.onTheDevice (fun place => a_proof_of (a_flow_between_plates place))))
       = [0, 0, 0, 0] := by
   rw [handed_leans_numbers_the_device_hands_back_what_lean_computes, the_flow_between_plates_balances]
 
